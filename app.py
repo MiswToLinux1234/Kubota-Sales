@@ -144,7 +144,7 @@ database = {
     "GT1": {
         "cat": "Τρυγητικές Μηχανές",
         "series": "GREGOIRE GT",
-        "price": 0.0,
+        "price": 84070.80,
         "info": "Συρόμενη Τρυγητική Αμπέλων — 2x1650L (3300L), 2x800cm3",
         "desc": (
             "Μία καινούργια και αμεταχείριστη συρόμενη μηχανή συγκομιδής αμπέλων (τρυγητική) "
@@ -153,7 +153,14 @@ database = {
             "αφαίρεσης φύλλων και 2 κάθετους εκτροπείς αφαίρεσης ξυλοειδών, υδραυλική μονάδα "
             "προσαρμόσιμη στα 3 σημεία ζεύξης του ελκυστήρα και σπαστή υδραυλική κοτσαδούρα. "
             "Όλες οι λειτουργίες και ρυθμίσεις ταχύτητας λειτουργειών πραγματοποιούνται από ένα "
-            "Joystick και έγχρωμη οθόνη μέσα από τον ελκυστήρα."
+            "Joystick και έγχρωμη οθόνη μέσα από τον ελκυστήρα.\n"
+            "Περιλαμβάνει:\n"
+            "- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
+            "- Τροχούς (360/70R20)\n"
+            "- 14 δάκτυλα συλλογής\n"
+            "- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
+            "- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
+            "- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
         )
     }
 }
@@ -237,20 +244,41 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                     f"with 2 hydraulic wheel motors of 800cm3, two tanks of 1650 liters (3300l total), "
                     f"2 leaf removal blowers and 2 vertical wood/cane deflectors, hydraulic unit adaptable to the "
                     f"3-point linkage of the tractor and folding hydraulic drawbar. All functions and operating speed "
-                    f"adjustments are carried out from a Joystick and color screen inside the tractor."
+                    f"adjustments are carried out from a Joystick and color screen inside the tractor.\n"
+                    f"Includes:\n"
+                    f"- Automatic height adjustment (according to ground morphology)\n"
+                    f"- Wheels (360/70R20)\n"
+                    f"- 14 harvesting fingers\n"
+                    f"- 2 conveyors 320mm wide with 15 buckets each\n"
+                    f"- Motorized augers in both hoppers for grape distribution\n"
+                    f"- Upper platform with ladder"
                 )
             elif company_gr == "Φίλης":
                 base = (
                     f"A brand new and unused GREGOIRE {model_key} trailed grape harvester with dual 800cm3 wheel hydraulic drive, "
                     f"total tank capacity of 3300 liters (2x1650l), cleaning system with 2 leaf blowers and 2 vertical "
                     f"wood deflectors, 3-point hydraulic unit and folding hydraulic drawbar, operated via Joystick and "
-                    f"color display inside the tractor cab."
+                    f"color display inside the tractor cab.\n"
+                    f"Includes:\n"
+                    f"- Automatic height adjustment (according to ground morphology)\n"
+                    f"- Wheels (360/70R20)\n"
+                    f"- 14 harvesting fingers\n"
+                    f"- 2 conveyors 320mm wide with 15 buckets each\n"
+                    f"- Motorized augers in both hoppers for grape distribution\n"
+                    f"- Upper platform with ladder"
                 )
             else:  # Σούρτζης
                 base = (
                     f"Brand new and unused GREGOIRE {model_key} trailed vineyard harvester with 800cm3 wheel motors, "
                     f"2x1650l tanks (3300l), 2 leaf blowers and 2 vertical wood deflectors, 3-point hydraulic unit, "
-                    f"folding hydraulic drawbar and control/speed adjustment from Joystick and color screen in the tractor."
+                    f"folding hydraulic drawbar and control/speed adjustment from Joystick and color screen in the tractor.\n"
+                    f"Includes:\n"
+                    f"- Automatic height adjustment (according to ground morphology)\n"
+                    f"- Wheels (360/70R20)\n"
+                    f"- 14 harvesting fingers\n"
+                    f"- 2 conveyors 320mm wide with 15 buckets each\n"
+                    f"- Motorized augers in both hoppers for grape distribution\n"
+                    f"- Upper platform with ladder"
                 )
         else:
             if company_gr == "Πετρόπουλος":
@@ -261,7 +289,14 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                     f"αφαίρεσης φύλλων και 2 κάθετους εκτροπείς αφαίρεσης ξυλοειδών, υδραυλική μονάδα "
                     f"προσαρμόσιμη στα 3 σημεία ζεύξης του ελκυστήρα και σπαστή υδραυλική κοτσαδούρα. "
                     f"Όλες οι λειτουργίες και ρυθμίσεις ταχύτητας λειτουργειών πραγματοποιούνται από ένα "
-                    f"Joystick και έγχρωμη οθόνη μέσα από τον ελκυστήρα."
+                    f"Joystick και έγχρωμη οθόνη μέσα από τον ελκυστήρα.\n"
+                    f"Περιλαμβάνει:\n"
+                    f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
+                    f"- Τροχούς (360/70R20)\n"
+                    f"- 14 δάκτυλα συλλογής\n"
+                    f"- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
+                    f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
+                    f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
                 )
             elif company_gr == "Φίλης":
                 base = (
@@ -269,14 +304,28 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                     f"με υδραυλική κίνηση τροχών 800cm3, συνολική χωρητικότητα δεξαμενών 3300 λίτρων (2x1650l), "
                     f"σύστημα καθαρισμού με 2 φυσητήρες αφαίρεσης φύλλων και 2 κάθετους εκτροπείς ξυλοειδών, "
                     f"υδραυλική μονάδα τριών σημείων και σπαστή υδραυλική κοτσαδούρα, με χειριστήριο Joystick "
-                    f"και έγχρωμη οθόνη ελέγχου μέσα από τον ελκυστήρα."
+                    f"και έγχρωμη οθόνη ελέγχου μέσα από τον ελκυστήρα.\n"
+                    f"Περιλαμβάνει:\n"
+                    f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
+                    f"- Τροχούς (360/70R20)\n"
+                    f"- 14 δάκτυλα συλλογής\n"
+                    f"- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
+                    f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
+                    f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
                 )
             else:  # Σούρτζης
                 base = (
                     f"Καινούργια συρόμενη τρυγητική αμπέλων GREGOIRE τύπου {model_key} με υδραυλικούς κινητήρες "
                     f"800cm3 στους τροχούς, δεξαμενές 2x1650l (3300l), 2 φυσητήρες φύλλων και 2 κάθετους "
                     f"εκτροπείς ξυλοειδών, υδραυλική μονάδα 3 σημείων, σπαστή υδραυλική κοτσαδούρα και "
-                    f"χειρισμό/ρύθμιση ταχύτητας λειτουργιών από Joystick και έγχρωμη οθόνη μέσα από το τρακτέρ."
+                    f"χειρισμό/ρύθμιση ταχύτητας λειτουργιών από Joystick και έγχρωμη οθόνη μέσα από το τρακτέρ.\n"
+                    f"Περιλαμβάνει:\n"
+                    f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
+                    f"- Τροχούς (360/70R20)\n"
+                    f"- 14 δάκτυλα συλλογής\n"
+                    f"- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
+                    f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
+                    f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
                 )
 
         if has_front_linkage:
@@ -535,6 +584,22 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
 
     page_num = 1
 
+    def draw_company_divider(x1, y_pos, x2):
+        c.saveState()
+        if company == "Φίλης":
+            c.setStrokeColorRGB(0.08, 0.24, 0.48)
+            c.setLineWidth(1.3)
+            c.line(x1, y_pos, x2, y_pos)
+        elif company == "Σούρτζης":
+            c.setStrokeColorRGB(0.80, 0.15, 0.05)
+            c.setLineWidth(0.9)
+            c.line(x1, y_pos, x2, y_pos)
+        else:
+            c.setStrokeColorRGB(0.35, 0.42, 0.52)
+            c.setLineWidth(0.75)
+            c.line(x1, y_pos, x2, y_pos)
+        c.restoreState()
+
     def draw_header_footer():
         nonlocal page_num
 
@@ -554,13 +619,11 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
                 formatted_date_str = offer_date.strftime("Αθήνα, %d %B %Y") if not is_english else offer_date.strftime("Athens, %B %d, %Y")
                 c.drawRightString(width - 155, height - 56, formatted_date_str)
 
-                c.setStrokeColorRGB(0.2, 0.3, 0.5)
-                c.setLineWidth(1)
-                c.line(50, height - 78, width - 50, height - 78)
+                draw_company_divider(50, height - 78, width - 50)
 
             elif company == "Φίλης":
                 c.setFont(font_bld, 13)
-                c.setFillColorRGB(0.1, 0.2, 0.45)
+                c.setFillColorRGB(0.08, 0.24, 0.48)
                 c.drawString(50, height - 42, "ΦΙΛΗΣ - ΓΕΩΡΓΙΚΟΣ ΕΞΟΠΛΙΣΜΟΣ" if not is_english else "FILIS - AGRICULTURAL EQUIPMENT")
                 c.setFillColorRGB(0, 0, 0)
 
@@ -572,9 +635,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
                 if seller_data['email']:
                     c.drawRightString(width - 50, height - 60, f"Email: {seller_data['email']}")
 
-                c.setStrokeColorRGB(0.1, 0.2, 0.45)
-                c.setLineWidth(1.2)
-                c.line(50, height - 74, width - 50, height - 74)
+                draw_company_divider(50, height - 74, width - 50)
 
             else:  # Σούρτζης
                 sourtzis_top_logo = None
@@ -603,13 +664,9 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
                     date_line += f"   |   {extra_contact}"
                 c.drawRightString(width - 50, height - 83, date_line)
 
-                c.setStrokeColorRGB(0.8, 0.15, 0.05)
-                c.setLineWidth(0.9)
-                c.line(50, height - 88, width - 50, height - 88)
+                draw_company_divider(50, height - 88, width - 50)
         else:
-            c.setStrokeColorRGB(0.7, 0.7, 0.7)
-            c.setLineWidth(0.5)
-            c.line(50, height - 40, width - 50, height - 40)
+            draw_company_divider(50, height - 40, width - 50)
 
         # Υποσέλιδο ανά εταιρεία
         if company == "Σούρτζης":
@@ -623,9 +680,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
                     sourtzis_sig_logo = candidate_sig
                     break
 
-            c.setStrokeColorRGB(0.7, 0.7, 0.7)
-            c.setLineWidth(0.5)
-            c.line(50, 82, width - 50, 82)
+            draw_company_divider(50, 82, width - 50)
 
             if sourtzis_sig_logo:
                 c.drawImage(sourtzis_sig_logo, 50, 22, width=210, height=55, preserveAspectRatio=True, mask='auto')
@@ -636,9 +691,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
             c.setFont(font_reg, 7)
             c.drawRightString(width - 50, 32, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
         else:
-            c.setStrokeColorRGB(0.7, 0.7, 0.7)
-            c.setLineWidth(0.5)
-            c.line(50, 45, width - 50, 45)
+            draw_company_divider(50, 45, width - 50)
             c.setFont(font_reg, 7)
 
             if company == "Πετρόπουλος":
@@ -660,9 +713,11 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
         c.drawString(310, height - 134, f"Τηλ: {client_data['phone_client']} | Επ.: {client_data['profession'].upper()}" if not is_english else f"Tel: {client_data['phone_client']} | Prof.: {client_data['profession'].upper()}")
 
         y_sep = height - 148
-        c.setStrokeColorRGB(0.7, 0.7, 0.7)
-        c.setLineWidth(0.5)
+        c.saveState()
+        c.setStrokeColorRGB(0.65, 0.22, 0.16)
+        c.setLineWidth(0.65)
         c.line(50, y_sep, width - 50, y_sep)
+        c.restoreState()
 
         y = y_sep - 20
         c.setFont(font_bld, 12)
@@ -671,7 +726,29 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
         c.setFont(font_reg, 9)
         c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}, παρακάτω ακολουθούν οι επιλογές εξοπλισμού:" if not is_english else f"Dear {client_data['name']}, please find the equipment options below:")
         y -= 18
-    else:
+
+    elif company == "Φίλης":
+        y = height - 98
+        c.setFont(font_bld, 12)
+        c.setFillColorRGB(0.08, 0.24, 0.48)
+        c.drawCentredString(width / 2.0, y, "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ" if not is_english else "COMMERCIAL OFFER")
+        c.setFillColorRGB(0, 0, 0)
+
+        y -= 18
+        c.setFont(font_reg, 9)
+        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
+        y -= 14
+        c.drawString(50, y, "Κατόπιν επιθυμίας σας για την αγορά εξοπλισμού από την εταιρεία μας είμαστε στην ευχάριστη θέση να σας προσφέρουμε τα εξής:" if not is_english else "Following your request for equipment purchase, we are pleased to offer you the following:")
+
+        y -= 12
+        c.saveState()
+        c.setStrokeColorRGB(0.25, 0.45, 0.72)
+        c.setLineWidth(0.75)
+        c.line(50, y, width - 50, y)
+        c.restoreState()
+        y -= 16
+
+    else:  # Πετρόπουλος
         c.setFont(font_bld, 11)
         c.drawString(50, height - 98, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ:" if not is_english else "CLIENT DETAILS:")
         c.setFont(font_reg, 9)
@@ -685,9 +762,11 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
         c.drawString(50, y_client, f"ΕΠΑΓΓΕΛΜΑ: {client_data['profession'].upper()}" if not is_english else f"PROFESSION: {client_data['profession'].upper()}")
 
         y_client -= 14
-        c.setStrokeColorRGB(0.7, 0.7, 0.7)
-        c.setLineWidth(0.5)
+        c.saveState()
+        c.setStrokeColorRGB(0.45, 0.48, 0.55)
+        c.setLineWidth(0.6)
         c.line(50, y_client, width - 50, y_client)
+        c.restoreState()
 
         y = y_client - 18
         c.setFont(font_bld, 12)
@@ -799,8 +878,9 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
             y -= 35
 
         elif company == "Φίλης":
-            c.setStrokeColorRGB(0.75, 0.75, 0.75)
-            c.setLineWidth(0.6)
+            c.saveState()
+            c.setStrokeColorRGB(0.18, 0.42, 0.68)
+            c.setLineWidth(0.9)
             c.line(65, y + 4, width - 65, y + 4)
 
             c.setFont(font_bld, 9)
@@ -809,7 +889,10 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
             tot_lbl = "Σύνολο:" if not is_english else "Total:"
             c.drawString(65, y - 10, f"{net_lbl} {net_val:,.2f} €   |   {vat_lbl} {v_amount:,.2f} €   |   {tot_lbl} {tot_val:,.2f} €")
 
+            c.setStrokeColorRGB(0.55, 0.70, 0.85)
+            c.setLineWidth(0.5)
             c.line(65, y - 18, width - 65, y - 18)
+            c.restoreState()
             y -= 32
 
         else:  # Σούρτζης
