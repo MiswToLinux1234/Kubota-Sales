@@ -165,6 +165,57 @@ database = {
     }
 }
 
+# ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
+ATHENS_COMPANIES = ["Πετρόπουλος", "Φίλης", "Σούρτζης"]
+THESSALONIKI_PARTNERS = ["Τσιόγκα Αικατερίνη", "Μιμιλίδης Χρήστος", "Γεωργούλης Ιωάννης"]
+
+PARTNER_ASSETS_CONFIG = {
+    "Τσιόγκα Αικατερίνη": {
+        "slug": "tsiogka",
+        "logo_pos": "top_left",
+        "logo_candidates": ["tsiogka_logo.png", "tsiogka_logo.jpg", "tsiogka logo.png", "tsiogka logo.jpg"],
+        "sig_candidates": ["tsiogka_sig.png", "tsiogka_sig.jpg", "tsiogka_ypografh.png", "tsiogka_ypografh.jpg"],
+        "footer_gr": "Τσιόγκα Αικατερίνη — ΒΙΠΕ Οδός 10, 45500 Ιωάννινα | ΑΦΜ: 065061827",
+        "footer_en": "Katerina Tsiogka — VIPE St. 10, 45500 Ioannina | VAT: 065061827",
+        "color_rgb": (0.10, 0.36, 0.28),
+        "accent_rgb": (0.16, 0.52, 0.40),
+        "outline_style": "left_bar"
+    },
+    "Μιμιλίδης Χρήστος": {
+        "slug": "mimilidis",
+        "logo_pos": "top_center",
+        "logo_candidates": ["mimilidis_logo.png", "mimilidis_logo.jpg", "mimilidis logo.png", "mimilidis logo.jpg"],
+        "sig_candidates": ["mimilidis_sig.png", "mimilidis_sig.jpg", "mimilidis_ypografh.png", "mimilidis_ypografh.jpg"],
+        "footer_gr": "Χρήστος Μιμιλίδης — 7ης Νοεμβρίου 20, Φλώρινα | ΑΦΜ: 108216656",
+        "footer_en": "Christos Mimilidis — 7is Noemvriou 20, Florina | VAT: 108216656",
+        "color_rgb": (0.48, 0.22, 0.08),
+        "accent_rgb": (0.72, 0.36, 0.14),
+        "outline_style": "dashed_box"
+    },
+    "Γεωργούλης Ιωάννης": {
+        "slug": "georgoulis",
+        "logo_pos": "top_right",
+        "logo_candidates": ["georgoulis_logo.png", "georgoulis_logo.jpg", "georgoulis logo.png", "georgoulis logo.jpg"],
+        "sig_candidates": ["georgoulis_sig.png", "georgoulis_sig.jpg", "georgoulis_ypografh.png", "georgoulis_ypografh.jpg"],
+        "footer_gr": "Γεωργούλης Ιωάννης — Ελασσόνα 40200 | ΑΦΜ: 110834171",
+        "footer_en": "Ioannis Georgoulis — Elassona 40200 | VAT: 110834171",
+        "color_rgb": (0.28, 0.16, 0.46),
+        "accent_rgb": (0.45, 0.28, 0.68),
+        "outline_style": "double_line"
+    }
+}
+
+def resolve_partner_asset(uploaded_file, candidates):
+    if uploaded_file is not None:
+        temp_path = f"uploaded_{uploaded_file.name}"
+        with open(temp_path, "wb") as f:
+            f.write(uploaded_file.getbuffer())
+        return temp_path
+    for cand in candidates:
+        if os.path.exists(cand):
+            return cand
+    return None
+
 def is_narrow_tractor(model_key, item_data):
     if item_data.get("cat") != "Τρακτέρ":
         return False
@@ -267,7 +318,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                     f"- Motorized augers in both hoppers for grape distribution\n"
                     f"- Upper platform with ladder"
                 )
-            else:  # Σούρτζης
+            else:
                 base = (
                     f"Brand new and unused GREGOIRE {model_key} trailed vineyard harvester with 800cm3 wheel motors, "
                     f"2x1650l tanks (3300l), 2 leaf blowers and 2 vertical wood deflectors, 3-point hydraulic unit, "
@@ -313,12 +364,12 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                     f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
                     f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
                 )
-            else:  # Σούρτζης
+            else:
                 base = (
                     f"Καινούργια συρόμενη τρυγητική αμπέλων GREGOIRE τύπου {model_key} με υδραυλικούς κινητήρες "
                     f"800cm3 στους τροχούς, δεξαμενές 2x1650l (3300l), 2 φυσητήρες φύλλων και 2 κάθετους "
                     f"εκτροπείς ξυλοειδών, υδραυλική μονάδα 3 σημείων, σπαστή υδραυλική κοτσαδούρα και "
-                    f"χειρισμό/ρύθμιση ταχύτητας λειτουργιών από Joystick και έγχρωμη οθόνη μέσα από το τρακτέρ.\n"
+                    f"χειρισμό/ρύθμιση ταχύτητας λειτουργειών από Joystick και έγχρωμη οθόνη μέσα από το τρακτέρ.\n"
                     f"Περιλαμβάνει:\n"
                     f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
                     f"- Τροχούς (360/70R20)\n"
@@ -368,7 +419,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                         f"A brand new and unused KUBOTA agricultural tractor {model_key} with safety roll-bar, {hp_val} HP. "
                         f"With electro-hydraulic shuttle and PTO engagement. 36/36 speeds gearbox."
                     )
-            else:  # Σούρτζης
+            else:
                 if has_cab:
                     base = (
                         f"Brand new and unused KUBOTA tractor type {model_key} with {hp_val} HP engine, 36/36 speeds gearbox. "
@@ -417,7 +468,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                         f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key} με αψίδα προστασίας, ισχύος {hp_gr}. "
                         f"Με ηλεκτροϋδραυλική αλλαγή κατεύθυνσης (ρεβέρσα) και εμπλοκή PTO. Σασμάν 36/36 ταχυτήτων."
                     )
-            else:  # Σούρτζης
+            else:
                 if has_cab:
                     base = (
                         f"Καινούργιο και αμεταχείριστο τρακτέρ KUBOTA τύπου {model_key} με κινητήρα ισχύος {hp_gr}, σασμάν 36/36 ταχυτήτων. "
@@ -558,10 +609,10 @@ def register_fonts():
 def get_company_fonts(company):
     register_fonts()
     registered = pdfmetrics.getRegisteredFontNames()
-    if company in ["Πετρόπουλος", "Petropoulos"]:
+    if company in ["Πετρόπουλος", "Petropoulos", "Γεωργούλης Ιωάννης"]:
         reg = 'WinTimes' if 'WinTimes' in registered else 'WinArial'
         bld = 'WinTimes-Bold' if 'WinTimes-Bold' in registered else 'WinArial-Bold'
-    elif company in ["Φίλης", "Filis"]:
+    elif company in ["Φίλης", "Filis", "Τσιόγκα Αικατερίνη"]:
         reg = 'WinArial' if 'WinArial' in registered else 'WinTimes'
         bld = 'WinArial-Bold' if 'WinArial-Bold' in registered else 'WinTimes-Bold'
     else:
@@ -573,38 +624,121 @@ if "cart" not in st.session_state:
     st.session_state.cart = []
 
 # ==============================================================================
-# ΓΕΝΝΗΤΡΙΑ PDF ΜΕ ΔΙΑΦΟΡΕΤΙΚΗ ΔΟΜΗ ΑΝΑ ΕΤΑΙΡΕΙΑ
+# ΓΕΝΝΗΤΡΙΑ PDF ΜΕ ΞΕΧΩΡΙΣΤΟ OUTLINE / LAYOUT ΑΝΑ ΕΤΑΙΡΕΙΑ & ΣΥΝΕΡΓΑΤΗ
 # ==============================================================================
-def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english, offer_date):
+def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is_english, offer_date, partner_assets=None):
     pdf_filename = "temp_profora.pdf"
     font_reg, font_bld = get_company_fonts(company)
+    partner_assets = partner_assets or {}
 
     c = canvas.Canvas(pdf_filename, pagesize=letter)
     width, height = letter
 
     page_num = 1
+    is_thessaloniki = (region == "Θεσσαλονίκη")
+    p_cfg = PARTNER_ASSETS_CONFIG.get(company, {})
+    p_logo = partner_assets.get("logo")
+    p_sig = partner_assets.get("sig")
 
     def draw_company_divider(x1, y_pos, x2):
         c.saveState()
-        if company == "Φίλης":
-            c.setStrokeColorRGB(0.08, 0.24, 0.48)
-            c.setLineWidth(1.3)
-            c.line(x1, y_pos, x2, y_pos)
-        elif company == "Σούρτζης":
-            c.setStrokeColorRGB(0.80, 0.15, 0.05)
-            c.setLineWidth(0.9)
-            c.line(x1, y_pos, x2, y_pos)
+        if is_thessaloniki and p_cfg:
+            r, g, b = p_cfg["color_rgb"]
+            c.setStrokeColorRGB(r, g, b)
+            if p_cfg["outline_style"] == "left_bar":
+                c.setLineWidth(1.4)
+                c.line(x1, y_pos, x2, y_pos)
+            elif p_cfg["outline_style"] == "dashed_box":
+                c.setLineWidth(1.0)
+                c.setDash(4, 3)
+                c.line(x1, y_pos, x2, y_pos)
+            else:
+                c.setLineWidth(1.1)
+                c.line(x1, y_pos + 1.5, x2, y_pos + 1.5)
+                ar, ag, ab = p_cfg["accent_rgb"]
+                c.setStrokeColorRGB(ar, ag, ab)
+                c.setLineWidth(0.6)
+                c.line(x1, y_pos - 1.5, x2, y_pos - 1.5)
         else:
-            c.setStrokeColorRGB(0.35, 0.42, 0.52)
-            c.setLineWidth(0.75)
-            c.line(x1, y_pos, x2, y_pos)
+            if company == "Φίλης":
+                c.setStrokeColorRGB(0.08, 0.24, 0.48)
+                c.setLineWidth(1.3)
+                c.line(x1, y_pos, x2, y_pos)
+            elif company == "Σούρτζης":
+                c.setStrokeColorRGB(0.80, 0.15, 0.05)
+                c.setLineWidth(0.9)
+                c.line(x1, y_pos, x2, y_pos)
+            else:
+                c.setStrokeColorRGB(0.35, 0.42, 0.52)
+                c.setLineWidth(0.75)
+                c.line(x1, y_pos, x2, y_pos)
         c.restoreState()
 
     def draw_header_footer():
         nonlocal page_num
 
         if page_num == 1:
-            if company == "Πετρόπουλος":
+            if is_thessaloniki and p_cfg:
+                r, g, b = p_cfg["color_rgb"]
+                ar, ag, ab = p_cfg["accent_rgb"]
+                style_mode = p_cfg["outline_style"]
+                logo_pos = p_cfg.get("logo_pos", "top_left")
+                formatted_date_str = offer_date.strftime("%d/%m/%Y")
+
+                if logo_pos == "top_left":
+                    # Τσιόγκα Αικατερίνη: 1η φωτογραφία πάνω αριστερά
+                    if p_logo and os.path.exists(p_logo):
+                        c.drawImage(p_logo, 50, height - 74, width=215, height=46, preserveAspectRatio=True, mask='auto')
+                    else:
+                        c.setFont(font_bld, 11)
+                        c.setFillColorRGB(r, g, b)
+                        c.drawString(50, height - 48, company.upper())
+                        c.setFillColorRGB(0, 0, 0)
+
+                    c.setFont(font_reg, 8.5)
+                    c.drawRightString(width - 50, height - 38, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
+                    if seller_data['phone']:
+                        c.drawRightString(width - 50, height - 50, f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
+                    if seller_data['email']:
+                        c.drawRightString(width - 50, height - 62, f"Email: {seller_data['email']}")
+
+                elif logo_pos == "top_center":
+                    # Μιμιλίδης Χρήστος: 1η φωτογραφία στη μέση
+                    if p_logo and os.path.exists(p_logo):
+                        banner_w = 240
+                        banner_h = 48
+                        c.drawImage(p_logo, (width - banner_w) / 2.0, height - 74, width=banner_w, height=banner_h, preserveAspectRatio=True, mask='auto')
+                    else:
+                        c.setFont(font_bld, 11)
+                        c.setFillColorRGB(r, g, b)
+                        c.drawCentredString(width / 2.0, height - 48, company.upper())
+                        c.setFillColorRGB(0, 0, 0)
+
+                    c.setFont(font_reg, 8)
+                    c.drawRightString(width - 50, height - 79, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
+
+                else:
+                    # Γεωργούλης Ιωάννης: 1η φωτογραφία πάνω δεξιά
+                    if p_logo and os.path.exists(p_logo):
+                        banner_w = 245
+                        banner_h = 46
+                        c.drawImage(p_logo, width - 50 - banner_w, height - 74, width=banner_w, height=banner_h, preserveAspectRatio=True, mask='auto')
+                    else:
+                        c.setFont(font_bld, 11)
+                        c.setFillColorRGB(r, g, b)
+                        c.drawRightString(width - 50, height - 48, company.upper())
+                        c.setFillColorRGB(0, 0, 0)
+
+                    c.setFont(font_reg, 8.5)
+                    c.drawString(50, height - 38, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
+                    if seller_data['phone']:
+                        c.drawString(50, height - 50, f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
+                    if seller_data['email']:
+                        c.drawString(50, height - 62, f"Email: {seller_data['email']}")
+
+                draw_company_divider(50, height - 84, width - 50)
+
+            elif company == "Πετρόπουλος":
                 logo2_path = "PETROPOULOS_GROUP_Logo_Colour-1.jpg"
                 if os.path.exists(logo2_path):
                     c.drawImage(logo2_path, 50, height - 60, width=120, height=35, preserveAspectRatio=True, mask='auto')
@@ -668,7 +802,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
         else:
             draw_company_divider(50, height - 40, width - 50)
 
-        # Υποσέλιδο ανά εταιρεία
+        # Υποσέλιδο ανά εταιρεία / συνεργάτη
         if company == "Σούρτζης":
             sourtzis_sig_logo = None
             for candidate_sig in [
@@ -694,7 +828,10 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
             draw_company_divider(50, 45, width - 50)
             c.setFont(font_reg, 7)
 
-            if company == "Πετρόπουλος":
+            if is_thessaloniki and p_cfg:
+                footer_txt = p_cfg["footer_en"] if is_english else p_cfg["footer_gr"]
+                c.drawString(50, 32, footer_txt)
+            elif company == "Πετρόπουλος":
                 c.drawString(50, 32, "Πέτρος Πετρόπουλος ΑΕΒΕ   |   Ιερά Οδός 96-104, 10447 Αθήνα   |   Τηλ: 2103499200   |   ΑΦΜ: 094043269")
             elif company == "Φίλης":
                 c.drawString(50, 32, "Εταιρεία Φίλης — Εμπορία Αγροτικού Εξοπλισμού" if not is_english else "Filis — Agricultural Equipment")
@@ -703,7 +840,61 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
 
     draw_header_footer()
 
-    if company == "Σούρτζης":
+    # --- ΣΩΜΑ 1ΗΣ ΣΕΛΙΔΑΣ ΑΝΑ ΕΤΑΙΡΕΙΑ / ΣΥΝΕΡΓΑΤΗ ---
+    if is_thessaloniki and p_cfg:
+        r, g, b = p_cfg["color_rgb"]
+        ar, ag, ab = p_cfg["accent_rgb"]
+        style_mode = p_cfg["outline_style"]
+
+        if style_mode == "left_bar":
+            c.saveState()
+            c.setFillColorRGB(r, g, b)
+            c.rect(50, height - 154, 5, 56, stroke=0, fill=1)
+            c.setStrokeColorRGB(ar, ag, ab)
+            c.setLineWidth(0.9)
+            c.rect(55, height - 154, width - 105, 56, stroke=1, fill=0)
+            c.restoreState()
+        elif style_mode == "dashed_box":
+            c.saveState()
+            c.setFillColorRGB(0.99, 0.96, 0.93)
+            c.rect(50, height - 154, width - 100, 56, stroke=0, fill=1)
+            c.setStrokeColorRGB(r, g, b)
+            c.setLineWidth(0.9)
+            c.setDash(5, 3)
+            c.rect(50, height - 154, width - 100, 56, stroke=1, fill=0)
+            c.restoreState()
+        else:
+            c.saveState()
+            c.setFillColorRGB(0.96, 0.94, 0.99)
+            c.rect(50, height - 154, width - 100, 56, stroke=0, fill=1)
+            c.setStrokeColorRGB(r, g, b)
+            c.setLineWidth(1.1)
+            c.line(50, height - 98, width - 50, height - 98)
+            c.line(50, height - 154, width - 50, height - 154)
+            c.restoreState()
+
+        c.setFont(font_bld, 9.5)
+        c.drawString(62, height - 110, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CLIENT DETAILS")
+        c.setFont(font_reg, 8.8)
+        c.drawString(62, height - 124, f"{'Πελάτης' if not is_english else 'Client'}: {client_data['name'].upper()}")
+        c.drawString(62, height - 137, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data['address'].upper()}")
+        c.drawString(320, height - 124, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
+        c.drawString(320, height - 137, f"{'Τηλ' if not is_english else 'Tel'}: {client_data['phone_client']} | {'Επ.' if not is_english else 'Prof.'}: {client_data['profession'].upper()}")
+
+        y = height - 172
+        c.saveState()
+        c.setFont(font_bld, 11.5)
+        c.setFillColorRGB(r, g, b)
+        c.drawString(50, y, "ΠΡΟΤΑΣΗ ΕΞΟΠΛΙΣΜΟΥ" if not is_english else "EQUIPMENT PROPOSAL")
+        c.restoreState()
+        y -= 17
+        c.setFont(font_reg, 9)
+        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
+        y -= 13
+        c.drawString(50, y, "Παρακάτω σας παρουσιάζουμε την πρόταση εξοπλισμού:" if not is_english else "Below is our equipment proposal:")
+        y -= 16
+
+    elif company == "Σούρτζης":
         c.setFont(font_bld, 10)
         c.drawString(50, height - 104, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CLIENT DETAILS")
         c.setFont(font_reg, 9)
@@ -808,7 +999,15 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
     for idx, item in enumerate(cart_items, 1):
         check_new_page(130)
 
-        if company == "Φίλης":
+        if is_thessaloniki and p_cfg:
+            style_mode = p_cfg["outline_style"]
+            if style_mode == "left_bar":
+                model_title = f"Επιλογή {idx}: {item['model']}" if not is_english else f"Option {idx}: {item['model']}"
+            elif style_mode == "dashed_box":
+                model_title = f"• {idx}. Μοντέλο {item['model']}" if not is_english else f"• {idx}. Model {item['model']}"
+            else:
+                model_title = f"=== [{idx}] {item['model']} ==="
+        elif company == "Φίλης":
             model_title = f"Είδος {idx} — {item['model']}" if not is_english else f"Item {idx} — {item['model']}"
         elif company == "Σούρτζης":
             model_title = f"[{idx}] {item['model']}"
@@ -861,7 +1060,37 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
         v_amount = net_val * (item_vat / 100.0)
         tot_val = net_val + v_amount
 
-        if company == "Πετρόπουλος":
+        if is_thessaloniki and p_cfg:
+            r, g, b = p_cfg["color_rgb"]
+            ar, ag, ab = p_cfg["accent_rgb"]
+            style_mode = p_cfg["outline_style"]
+            c.saveState()
+            if style_mode == "left_bar":
+                c.setFillColorRGB(r, g, b)
+                c.rect(65, y - 18, 4, 22, stroke=0, fill=1)
+                c.setStrokeColorRGB(ar, ag, ab)
+                c.setLineWidth(0.7)
+                c.rect(69, y - 18, width - 134, 22, stroke=1, fill=0)
+            elif style_mode == "dashed_box":
+                c.setStrokeColorRGB(r, g, b)
+                c.setLineWidth(0.9)
+                c.setDash(3, 2)
+                c.rect(65, y - 18, width - 130, 22, stroke=1, fill=0)
+            else:
+                c.setFillColorRGB(0.96, 0.94, 0.99)
+                c.rect(65, y - 18, width - 130, 22, stroke=0, fill=1)
+                c.setStrokeColorRGB(r, g, b)
+                c.setLineWidth(1.0)
+                c.line(65, y + 4, width - 65, y + 4)
+                c.line(65, y - 18, width - 65, y - 18)
+
+            c.setFont(font_bld, 8.8)
+            c.setFillColorRGB(r, g, b)
+            c.drawString(76, y - 10, f"{'Καθαρή' if not is_english else 'Net'}: {net_val:,.2f} €   |   ΦΠΑ {item_vat}%: {v_amount:,.2f} €   |   {'Σύνολο' if not is_english else 'Total'}: {tot_val:,.2f} €")
+            c.restoreState()
+            y -= 34
+
+        elif company == "Πετρόπουλος":
             c.setStrokeColorRGB(0.3, 0.4, 0.6)
             c.setLineWidth(0.75)
             c.rect(65, y - 18, width - 130, 24)
@@ -915,12 +1144,22 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
     p_note = Paragraph(note_text, body_p_style)
     p_note.wrap(width - 100, 50)
     p_note.drawOn(c, 50, y - p_note.height)
+    y -= (p_note.height + 16)
 
-    y -= 30
-    check_new_page(50)
-    c.setFont(font_bld, 9)
     if seller_data['name'] or seller_data['title']:
+        check_new_page(40)
+        c.setFont(font_bld, 9)
         c.drawString(50, y, f"{seller_data['name']} - {seller_data['title']}".strip(" -"))
+        y -= 16
+
+    # --- ΥΠΟΓΡΑΦΗ / ΣΦΡΑΓΙΔΑ ΣΤΗΝ ΤΕΛΕΥΤΑΙΑ ΣΕΛΙΔΑ ΚΑΤΩ ΔΕΞΙΑ ΓΙΑ ΤΟΥΣ ΣΥΝΕΡΓΑΤΕΣ ΘΕΣΣΑΛΟΝΙΚΗΣ ---
+    if is_thessaloniki and p_sig and os.path.exists(p_sig):
+        sig_w = 185
+        sig_h = 54
+        sig_y_min = 56
+        check_new_page(sig_h + 24)
+        sig_y = max(y - sig_h, sig_y_min)
+        c.drawImage(p_sig, width - 50 - sig_w, sig_y, width=sig_w, height=sig_h, preserveAspectRatio=True, mask='auto')
 
     c.save()
     with open(pdf_filename, "rb") as f:
@@ -933,6 +1172,13 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, company, is_english
 st.title("🚜 " + ("Kubota Quotation System" if is_english else "Σύστημα Προσφορών Kubota"))
 st.markdown("Δημιουργήστε οικονομικές προσφορές εύκολα από το PC ή το κινητό σας!" if not is_english else "Easily create commercial offers from your PC or mobile!")
 
+# ΜΕΝΟΥ ΕΠΙΛΟΓΗΣ ΠΕΡΙΟΧΗΣ ΣΤΗΝ ΑΡΧΗ: ΑΘΗΝΑ / ΘΕΣΣΑΛΟΝΙΚΗ
+region_choice = st.radio(
+    "📍 Περιοχή / Branch" if is_english else "📍 Επιλογή Περιοχής / Υποκαταστήματος",
+    ["Αθήνα", "Θεσσαλονίκη"],
+    horizontal=True
+)
+
 with st.sidebar:
     st.header("👤 Στοιχεία Πωλητή / Συντάκτη" if not is_english else "👤 Salesperson Details")
     seller_name = st.text_input("Ονοματεπώνυμο Πωλητή" if not is_english else "Salesperson Name", value="")
@@ -941,13 +1187,40 @@ with st.sidebar:
     seller_phone = st.text_input("Τηλέφωνο / Κινητό Πωλητή" if not is_english else "Salesperson Mobile/Phone", value="")
     offer_date = st.date_input("Ημερομηνία Προσφοράς" if not is_english else "Offer Date", value=datetime.today())
 
-with st.expander("👤 1. Στοιχεία Πελάτη", expanded=True):
-    company_options = ["Πετρόπουλος", "Φίλης", "Σούρτζης"]
-    if is_english:
-        company_ui = st.selectbox("Company / Εταιρεία", ["Petropoulos", "Filis", "Sourtzis"])
-        company = "Πετρόπουλος" if company_ui == "Petropoulos" else ("Φίλης" if company_ui == "Filis" else "Σούρτζης")
+with st.expander("👤 1. Στοιχεία Πελάτη & Εταιρείας / Συνεργάτη", expanded=True):
+    if region_choice == "Αθήνα":
+        if is_english:
+            company_ui = st.selectbox("Company / Εταιρεία", ["Petropoulos", "Filis", "Sourtzis"])
+            company = "Πετρόπουλος" if company_ui == "Petropoulos" else ("Φίλης" if company_ui == "Filis" else "Σούρτζης")
+        else:
+            company = st.selectbox("Company / Εταιρεία", ATHENS_COMPANIES)
+        partner_logo_upload = None
+        partner_sig_upload = None
     else:
-        company = st.selectbox("Company / Εταιρεία", company_options)
+        company = st.selectbox(
+            "Partner / Συνεργάτης Θεσσαλονίκης" if is_english else "Συνεργάτης / Εταιρεία Θεσσαλονίκης",
+            THESSALONIKI_PARTNERS
+        )
+        p_cfg_ui = PARTNER_ASSETS_CONFIG.get(company, {})
+        found_logo = resolve_partner_asset(None, p_cfg_ui.get("logo_candidates", []))
+        found_sig = resolve_partner_asset(None, p_cfg_ui.get("sig_candidates", []))
+        st.caption(
+            f"Κεφαλίδα στον φάκελο: {'✅ ' + found_logo if found_logo else '⏳ Ανέβασε παρακάτω'} | "
+            f"Υπογραφή: {'✅ ' + found_sig if found_sig else '⏳ Ανέβασε παρακάτω'}"
+        )
+        col_u1, col_u2 = st.columns(2)
+        with col_u1:
+            partner_logo_upload = st.file_uploader(
+                f"Κεφαλίδα / Logo — {company}",
+                type=["png", "jpg", "jpeg"],
+                key=f"logo_up_{p_cfg_ui.get('slug', company)}"
+            )
+        with col_u2:
+            partner_sig_upload = st.file_uploader(
+                f"Υπογραφή — {company}",
+                type=["png", "jpg", "jpeg"],
+                key=f"sig_up_{p_cfg_ui.get('slug', company)}"
+            )
 
     client_name = st.text_input("Client Name / Όνομα Πελάτη", value="")
     client_profession = st.text_input("Profession / Επάγγελμα", value="")
@@ -1109,11 +1382,27 @@ if st.button("📄 " + ("Generate Summary PDF" if is_english else "Δημιου�
             "name": seller_name, "title": seller_title, "email": seller_email, "phone": seller_phone
         }
 
-        pdf_data = generate_pdf_bytes(client_data, seller_data, st.session_state.cart, company, is_english, offer_date)
+        p_cfg_run = PARTNER_ASSETS_CONFIG.get(company, {})
+        resolved_partner_assets = {
+            "logo": resolve_partner_asset(partner_logo_upload if region_choice == "Θεσσαλονίκη" else None, p_cfg_run.get("logo_candidates", [])),
+            "sig": resolve_partner_asset(partner_sig_upload if region_choice == "Θεσσαλονίκη" else None, p_cfg_run.get("sig_candidates", []))
+        }
+
+        pdf_data = generate_pdf_bytes(
+            client_data,
+            seller_data,
+            st.session_state.cart,
+            region_choice,
+            company,
+            is_english,
+            offer_date,
+            partner_assets=resolved_partner_assets
+        )
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        safe_company = (company if not is_english else ("Petropoulos" if company == "Πετρόπουλος" else ("Filis" if company == "Φίλης" else "Sourtzis"))).replace(" ", "_")
+        safe_region = "Athens" if region_choice == "Αθήνα" else "Thessaloniki"
+        safe_company = company.replace(" ", "_")
         safe_client = client_name.replace(" ", "_")
-        pdf_filename = f"Profora_{safe_company}_{safe_client}_{timestamp}.pdf"
+        pdf_filename = f"Profora_{safe_region}_{safe_company}_{safe_client}_{timestamp}.pdf"
 
         st.download_button(
             label="📥 " + ("Download PDF File" if is_english else "Λήψη Αρχείου PDF"),
