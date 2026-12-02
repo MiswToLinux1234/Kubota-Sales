@@ -45,13 +45,28 @@ ATHENS_COMPANY_PRESETS = {
     },
 }
 
-# --- 1. ΣΦΡΑΓΙΔΕΣ ΠΩΛΗΤΩΝ ΠΕΤΡΟΠΟΥΛΟΥ (ΑΝΑ EMAIL) ---
-PETROPOULOS_SELLER_STAMPS_BY_EMAIL = {
-    "nikolaosp@petropoulos.com": [
-        "nikolaosp_stamp.png", "nikolaosp_stamp.jpg",
-        "stamp_nikolaosp.png", "stamp_nikolaosp.jpg",
-        "nikolaosp.png", "nikolaosp.jpg"
-    ],
+# --- ΠΩΛΗΤΕΣ ΠΕΤΡΟΠΟΥΛΟΥ ΑΝΑ EMAIL ---
+PETROPOULOS_SELLERS_BY_EMAIL = {
+    "nikitasb@petropoulos.com": {
+        "name": "ΝΙΚΉΤΑΣ ΜΠ'ΑΡΛΑΣ",
+        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΉΣΕΩΝ",
+        "phone": "6947310772",
+        "stamps": [
+            "nikitasb_sig.jpg", "nikitasb_sig.jpeg", "nikitasb_sig.png",
+            "nikitasb_stamp.jpg", "nikitasb_stamp.png", "nikitasb.jpg", "nikitasb.png"
+        ],
+    },
+    "nikolaosp@petropoulos.com": {
+        "name": "",
+        "title": "",
+        "phone": "",
+        "stamps": [
+            "nikolaosp_sig.jpg", "nikolaosp_sig.png",
+            "nikolaosp_stamp.png", "nikolaosp_stamp.jpg",
+            "stamp_nikolaosp.png", "stamp_nikolaosp.jpg",
+            "nikolaosp.png", "nikolaosp.jpg"
+        ],
+    },
 }
 
 def resolve_petropoulos_seller_stamp(seller_email, uploaded_stamp=None):
@@ -65,7 +80,8 @@ def resolve_petropoulos_seller_stamp(seller_email, uploaded_stamp=None):
     if not email_clean:
         return None
 
-    for cand in PETROPOULOS_SELLER_STAMPS_BY_EMAIL.get(email_clean, []):
+    seller_cfg = PETROPOULOS_SELLERS_BY_EMAIL.get(email_clean, {})
+    for cand in seller_cfg.get("stamps", []):
         if os.path.exists(cand):
             return cand
 
@@ -73,6 +89,7 @@ def resolve_petropoulos_seller_stamp(seller_email, uploaded_stamp=None):
     safe_local = re.sub(r"[^a-z0-9_.-]", "", local_part)
     if safe_local:
         auto_candidates = [
+            f"{safe_local}_sig.jpg", f"{safe_local}_sig.jpeg", f"{safe_local}_sig.png",
             f"{safe_local}_stamp.png", f"{safe_local}_stamp.jpg", f"{safe_local}_stamp.jpeg",
             f"stamp_{safe_local}.png", f"stamp_{safe_local}.jpg", f"stamp_{safe_local}.jpeg",
             f"{safe_local}.png", f"{safe_local}.jpg", f"{safe_local}.jpeg"
@@ -82,7 +99,7 @@ def resolve_petropoulos_seller_stamp(seller_email, uploaded_stamp=None):
                 return cand
     return None
 
-# --- 2. ΚΩΔΙΚΟΠΟΙΗΜΕΝΕΣ ΕΤΟΙΜΕΣ ΕΠΙΛΟΓΕΣ ΠΡΟΑΙΡΕΤΙΚΟΥ ΕΞΟΠΛΙΣΜΟΥ ---
+# --- ΚΩΔΙΚΟΠΟΙΗΜΕΝΕΣ ΕΤΟΙΜΕΣ ΕΠΙΛΟΓΕΣ ΠΡΟΑΙΡΕΤΙΚΟΥ ΕΞΟΠΛΙΣΜΟΥ ---
 PRESET_OPTIONAL_EQUIPMENT = {
     "Ελεύθερο κείμενο": None,
     "Επιλογή Α": (
@@ -166,7 +183,7 @@ database = {
     "M5-092N36-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 94, "price": 67500, "info": "94 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου M5092N36-EC με αψίδα προστασίας εγκεκριμένου τύπου."},
     "M5-112NQ-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 115, "price": 78000, "info": "115 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36 (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-112NQ-EC."},
     "M4063 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 66, "price": 47500, "info": "66 HP - Ηλεκτρο-υδραυλική ρεβέρσα 18/18", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4063 DTH."},
-    "M4073 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 74, "price": 51500, "info": "74 HP - Ηλεκτρο-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4073 DTH."},
+    "M4073 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 74, "price": 51500, "info": "74 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4073 DTH."},
     "M5-092 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M5002 - Stage V", "hp": 94, "price": 64500, "info": "94 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-092 DTH."},
     "M5-112 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M5002 - Stage V", "hp": 107, "price": 65500, "info": "107 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-112 DTH."},
     "M6-121-DTC": {"cat": "Τρακτέρ", "series": "Σειρά M6 - Stage V", "hp": 131, "price": 89000, "info": "131 HP - Κιβώτιο Powershift, Καμπίνα", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M6-121-DTC."},
@@ -332,6 +349,104 @@ def format_hp_gr(hp_val):
     if isinstance(hp_val, float):
         return f"{hp_val:.2f}".replace(".", ",") + "hp"
     return f"{hp_val}hp"
+
+def _extract_niubo_specs(model_key, series_name, info_text, hp_val):
+    width_match = re.search(r"(\d+\s*mm)", info_text or "", re.IGNORECASE)
+    work_width = width_match.group(1).replace(" ", "") if width_match else ""
+
+    hp_raw = str(hp_val or "").strip()
+    if "-" in hp_raw:
+        min_hp_num = hp_raw.split("-")[0].strip()
+    else:
+        min_hp_num = hp_raw
+    min_hp_str = f"{min_hp_num}hp" if min_hp_num and not min_hp_num.lower().endswith("hp") else min_hp_num
+
+    full_type = f"{series_name} {model_key}".strip() if series_name else model_key
+    return full_type, work_width, min_hp_str
+
+def _build_niubo_text_by_style(style_key, model_key, series_name, info_text, hp_val, is_en=False):
+    full_type, work_width, min_hp_str = _extract_niubo_specs(model_key, series_name, info_text, hp_val)
+
+    if is_en:
+        width_en = f" Working width {work_width}." if work_width else ""
+        hp_en = f" Minimum required tractor power {min_hp_str}." if min_hp_str else ""
+
+        if style_key == "petropoulos":
+            return (
+                f"A brand new and unused shredder manufactured by Niubo Spain, type {full_type} with "
+                f"hydraulically opening rear door.{width_en}{hp_en}"
+            )
+        if style_key == "filis":
+            return (
+                f"A brand new and unused Niubo {full_type} flail shredder with hydraulically opening rear door."
+                f"{width_en}{hp_en}"
+            )
+        if style_key == "sourtzis":
+            return (
+                f"Brand new and unused Niubo {full_type} shredder with hydraulically opening rear door,"
+                f"{f' working width {work_width}' if work_width else ''}"
+                f"{f' and minimum tractor power {min_hp_str}' if min_hp_str else ''}."
+            )
+        if style_key == "tsiogka":
+            return (
+                f"Brand new and unused Niubo shredder from Spain, model {full_type}, equipped with a "
+                f"hydraulically operated rear door.{width_en}{hp_en}"
+            )
+        if style_key == "mimilidis":
+            return (
+                f"New and unused Niubo {full_type} shredder with hydraulic rear door opening."
+                f"{f' Cutting/working width: {work_width}.' if work_width else ''}"
+                f"{f' Min. tractor output: {min_hp_str}.' if min_hp_str else ''}"
+            )
+        return (
+            f"Brand new Niubo {full_type} agricultural shredder with hydraulically opening rear door."
+            f"{width_en}{hp_en}"
+        )
+
+    # --- ΕΛΛΗΝΙΚΑ ---
+    width_gr = f" Πλάτος εργασίας {work_width}." if work_width else ""
+    hp_gr_req = f" Ελάχιστη απαιτούμενη ισχύς κινητήρα ελκυστήρα {min_hp_str}." if min_hp_str else ""
+
+    if style_key == "petropoulos":
+        return (
+            f"Ένας καινούργιος και αμεταχείριστος καταστροφέας εργοστασίου κατασκευής Niubo Ισπανίας, "
+            f"τύπου {full_type} με υδραυλικά ανοιγόμενη πίσω πόρτα.{width_gr}{hp_gr_req}"
+        )
+
+    if style_key == "filis":
+        return (
+            f"Καινούργιος και αμεταχείριστος καταστροφέας Niubo τύπου {full_type} με υδραυλικά "
+            f"ανοιγόμενη πίσω πόρτα.{width_gr}{hp_gr_req}"
+        )
+
+    if style_key == "sourtzis":
+        parts_s = []
+        if work_width:
+            parts_s.append(f"πλάτος εργασίας {work_width}")
+        if min_hp_str:
+            parts_s.append(f"ελάχιστη απαιτούμενη ισχύς {min_hp_str}")
+        specs_suffix = f", {', '.join(parts_s)}" if parts_s else ""
+        return (
+            f"Καινούργιος και αμεταχείριστος καταστροφέας Niubo {full_type} με υδραυλικά "
+            f"ανοιγόμενη πίσω πόρτα{specs_suffix}."
+        )
+
+    if style_key == "tsiogka":
+        return (
+            f"Καινούργιος και αμεταχείριστος καταστροφέας Niubo Ισπανίας, μοντέλο {full_type}, "
+            f"με υδραυλικά ανοιγόμενη πίσω πόρτα.{width_gr}{hp_gr_req}"
+        )
+
+    if style_key == "mimilidis":
+        return (
+            f"Ένας καινούργιος καταστροφέας Niubo τύπου {full_type} εξοπλισμένος με υδραυλικά "
+            f"ανοιγόμενη πίσω πόρτα.{width_gr}{hp_gr_req}"
+        )
+
+    return (
+        f"Καινούργιος και αμεταχείριστος καταστροφέας εργοστασίου Niubo τύπου {full_type} με "
+        f"υδραυλικά ανοιγόμενη πίσω πόρτα.{width_gr}{hp_gr_req}"
+    )
 
 def get_front_linkage_text(company_gr, is_en=False):
     if is_en:
@@ -542,7 +657,7 @@ def _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is
         "αψίδα ασφαλείας εγκεκριμένου τύπου"
     )
     return (
-        f"Καινούργιος και αμεταχείριστος γεωργικός ελκυστήρας KUBOTA τύπου {model_key} Ιαπωνίας, ισχύος {hp_gr}, "
+        f"Καινούργιος και αμεταχείριστος γεωργικός ελκυστήρα KUBOTA τύπου {model_key} Ιαπωνίας, ισχύος {hp_gr}, "
         f"με τετρακύλινδρο υδρόψυκτο πετρελαιοκινητήρα Stage V και διπλό διαφορικό. Εξοπλίζεται με σασμάν 36/36 "
         f"(3 ομάδες x 6 ταχύτητες και Hi-Lo), ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλικό PTO και εμπλοκή "
         f"εμπρόσθιου διαφορικού, 2 μνήμες στροφών, σύστημα σταθεροποίησης στροφών και {cab_part}."
@@ -673,6 +788,14 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             base += f"\n{get_includes_block_text(False, is_en=is_en)}"
         return base
 
+    if cat_name == "Νιούμπο":
+        base = _build_niubo_text_by_style(style_key, model_key, series_name, info_text, hp_val, is_en=is_en)
+        if has_front_linkage:
+            base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+        if include_extras_block:
+            base += f"\n{get_includes_block_text(False, is_en=is_en)}"
+        return base
+
     if cat_name == "Τρακτέρ" and is_narrow_tractor(model_key, item_data):
         has_cab = is_cab_model(model_key, item_data)
         hp_gr = format_hp_gr(hp_val) if hp_val != "" else ""
@@ -698,9 +821,6 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             text = f"A brand new and unused KUBOTA excavation machine type {model_key} ({info_text})."
         elif cat_name == "Μανέζ Λοζάνο":
             text = f"A brand new and unused Manez Lozano sprayer type {model_key} ({info_text})."
-        elif cat_name == "Νιούμπο":
-            hp_req = f" This machine requires at least {hp_val} HP." if hp_val else ""
-            text = f"A brand new and unused Niubo shredder type {model_key} ({info_text}).{hp_req}"
         elif cat_name == "Κοπροδιανομείς ID DAVID":
             text = f"A brand new and unused ID DAVID manure spreader type {model_key} ({info_text})."
         else:
@@ -720,9 +840,6 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             text = f"Ένα καινούριο και αμεταχείριστό χωματουργικό μηχάνημα KUBOTA τύπου {model_key} ({info_text})."
         elif cat_name == "Μανέζ Λοζάνο":
             text = f"Ψεκαστικό μηχάνημα Manez Lozano τύπου {model_key} ({info_text})."
-        elif cat_name == "Νιούμπο":
-            hp_req = f" Το μηχάνημα απαιτεί τουλάχιστον {hp_val} ιππους." if hp_val else ""
-            text = f"Καταστροφέας Niubo τύπου {model_key} ({info_text}).{hp_req}"
         elif cat_name == "Κοπροδιανομείς ID DAVID":
             text = f"Κοπροδιανομέας ID DAVID τύπου {model_key} ({info_text})."
         else:
@@ -1435,37 +1552,71 @@ with st.expander("👤 1. Στοιχεία Πελάτη & Εταιρείας / �
         client_phone = st.text_input("Phone / Τηλέφωνο", value="")
     client_address = st.text_input("Address / Διεύθυνση", value="")
 
-# Συγχρονισμός προεπιλογών όταν αλλάζει η εταιρεία στην Αθήνα
+# Συγχρονισμός προεπιλογών όταν αλλάζει η εταιρεία
 preset_key = f"{region_choice}_{company}"
 if st.session_state.get("last_company_preset_key") != preset_key:
     st.session_state["last_company_preset_key"] = preset_key
     if region_choice == "Αθήνα" and company in ATHENS_COMPANY_PRESETS:
         c_preset = ATHENS_COMPANY_PRESETS[company]
         st.session_state["seller_name_input"] = c_preset["seller_name"]
+        st.session_state["seller_title_input"] = c_preset["seller_title"]
         st.session_state["seller_email_input"] = c_preset["seller_email"]
         st.session_state["seller_phone_input"] = c_preset["seller_phone"]
         st.session_state["seller_afm_input"] = c_preset["seller_afm"]
+        st.session_state["petro_email_dropdown"] = "Ελεύθερο email"
     elif region_choice == "Θεσσαλονίκη":
         st.session_state["seller_afm_input"] = ""
 
 base_offer_date = st.session_state.get("base_offer_date_val", datetime.today().date())
-computed_offer_date = get_company_offer_date(base_offer_date, region_choice, company)
 
 with st.sidebar:
     st.header("👤 Στοιχεία Πωλητή / Συντάκτη" if not is_english else "👤 Salesperson Details")
+
+    if region_choice == "Αθήνα" and company == "Πετρόπουλος":
+        petro_email_options = ["Ελεύθερο email"] + list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
+        selected_petro_email_opt = st.selectbox(
+            "Email Πωλητή Πετρόπουλου",
+            petro_email_options,
+            key="petro_email_dropdown"
+        )
+        if st.session_state.get("last_petro_email_opt") != selected_petro_email_opt:
+            st.session_state["last_petro_email_opt"] = selected_petro_email_opt
+            if selected_petro_email_opt != "Ελεύθερο email":
+                st.session_state["seller_email_input"] = selected_petro_email_opt
+                p_seller = PETROPOULOS_SELLERS_BY_EMAIL.get(selected_petro_email_opt, {})
+                if p_seller.get("name"):
+                    st.session_state["seller_name_input"] = p_seller["name"]
+                if p_seller.get("title"):
+                    st.session_state["seller_title_input"] = p_seller["title"]
+                if p_seller.get("phone"):
+                    st.session_state["seller_phone_input"] = p_seller["phone"]
+
     seller_name = st.text_input(
         "Ονοματεπώνυμο Πωλητή" if not is_english else "Salesperson Name",
         key="seller_name_input"
     )
     seller_title = st.text_input(
-        "Τίτλος Θέσης" if not is_english else "Job Title",
-        value=st.session_state.get("seller_title_input", ""),
+        "Τίτλος Θέσης / Επάγγελμα" if not is_english else "Job Title",
         key="seller_title_input"
     )
     seller_email = st.text_input(
         "Email Πωλητή" if not is_english else "Salesperson Email",
         key="seller_email_input"
     )
+
+    # Αν ο χρήστης πληκτρολογήσει απευθείας γνωστό email πωλητή Πετρόπουλου
+    if region_choice == "Αθήνα" and company == "Πετρόπουλος":
+        typed_email_clean = (seller_email or "").strip().lower()
+        if typed_email_clean in PETROPOULOS_SELLERS_BY_EMAIL and st.session_state.get("last_typed_petro_email") != typed_email_clean:
+            st.session_state["last_typed_petro_email"] = typed_email_clean
+            p_seller_typed = PETROPOULOS_SELLERS_BY_EMAIL[typed_email_clean]
+            if p_seller_typed.get("name"):
+                st.session_state["seller_name_input"] = p_seller_typed["name"]
+            if p_seller_typed.get("title"):
+                st.session_state["seller_title_input"] = p_seller_typed["title"]
+            if p_seller_typed.get("phone"):
+                st.session_state["seller_phone_input"] = p_seller_typed["phone"]
+
     seller_phone = st.text_input(
         "Τηλέφωνο / Κινητό Πωλητή" if not is_english else "Salesperson Mobile/Phone",
         key="seller_phone_input"
