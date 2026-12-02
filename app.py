@@ -1,5 +1,6 @@
 import os
-from datetime import datetime
+import re
+from datetime import datetime, timedelta
 import streamlit as st
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
@@ -15,6 +16,91 @@ st.set_page_config(page_title="Σύστημα Προσφορών Kubota", page_i
 # ΕΠΙΛΟΓΗ ΓΛΩΣΣΑΣ (UI & PDF)
 lang_option = st.selectbox("Επιλογή Γλώσσας / Language", ["Ελληνικά", "English"])
 is_english = (lang_option == "English")
+
+# --- ΠΡΟΕΠΙΛΟΓΕΣ ΕΤΑΙΡΕΙΩΝ ΑΘΗΝΑΣ (ΣΤΟΙΧΕΙΑ ΠΩΛΗΤΗ, ΑΦΜ & ΗΜΕΡΟΜΗΝΙΑ ΣΕ ΣΧΕΣΗ ΜΕ ΠΕΤΡΟΠΟΥΛΟ) ---
+ATHENS_COMPANY_PRESETS = {
+    "Πετρόπουλος": {
+        "seller_name": "",
+        "seller_title": "",
+        "seller_email": "",
+        "seller_phone": "",
+        "seller_afm": "",
+        "day_offset": 0,
+    },
+    "Φίλης": {
+        "seller_name": "ΦΙΛΗΣ ΒΑΣΙΛΕΙΟΣ",
+        "seller_title": "",
+        "seller_email": "filisvas@yahoo.gr",
+        "seller_phone": "27420 27200",
+        "seller_afm": "054430957",
+        "day_offset": -2,  # 2 ημέρες νωρίτερα από Πετρόπουλο
+    },
+    "Σούρτζης": {
+        "seller_name": "",
+        "seller_title": "",
+        "seller_email": "stsourtzis@hotmail.com",
+        "seller_phone": "22310 93045",
+        "seller_afm": "999352130",
+        "day_offset": -1,  # 1 ημέρα νωρίτερα από Πετρόπουλο
+    },
+}
+
+# --- 1. ΣΦΡΑΓΙΔΕΣ ΠΩΛΗΤΩΝ ΠΕΤΡΟΠΟΥΛΟΥ (ΑΝΑ EMAIL) ---
+PETROPOULOS_SELLER_STAMPS_BY_EMAIL = {
+    "nikolaosp@petropoulos.com": [
+        "nikolaosp_stamp.png", "nikolaosp_stamp.jpg",
+        "stamp_nikolaosp.png", "stamp_nikolaosp.jpg",
+        "nikolaosp.png", "nikolaosp.jpg"
+    ],
+}
+
+def resolve_petropoulos_seller_stamp(seller_email, uploaded_stamp=None):
+    if uploaded_stamp is not None:
+        temp_path = f"uploaded_stamp_{uploaded_stamp.name}"
+        with open(temp_path, "wb") as f:
+            f.write(uploaded_stamp.getbuffer())
+        return temp_path
+
+    email_clean = (seller_email or "").strip().lower()
+    if not email_clean:
+        return None
+
+    for cand in PETROPOULOS_SELLER_STAMPS_BY_EMAIL.get(email_clean, []):
+        if os.path.exists(cand):
+            return cand
+
+    local_part = email_clean.split("@")[0] if "@" in email_clean else email_clean
+    safe_local = re.sub(r"[^a-z0-9_.-]", "", local_part)
+    if safe_local:
+        auto_candidates = [
+            f"{safe_local}_stamp.png", f"{safe_local}_stamp.jpg", f"{safe_local}_stamp.jpeg",
+            f"stamp_{safe_local}.png", f"stamp_{safe_local}.jpg", f"stamp_{safe_local}.jpeg",
+            f"{safe_local}.png", f"{safe_local}.jpg", f"{safe_local}.jpeg"
+        ]
+        for cand in auto_candidates:
+            if os.path.exists(cand):
+                return cand
+    return None
+
+# --- 2. ΚΩΔΙΚΟΠΟΙΗΜΕΝΕΣ ΕΤΟΙΜΕΣ ΕΠΙΛΟΓΕΣ ΠΡΟΑΙΡΕΤΙΚΟΥ ΕΞΟΠΛΙΣΜΟΥ ---
+PRESET_OPTIONAL_EQUIPMENT = {
+    "Ελεύθερο κείμενο": None,
+    "Επιλογή Α": (
+        "Υδραυλική τιράντα\n"
+        "Υδραυλικό ραντάρ\n"
+        "Αντίβαρα στους πίσω τροχούς"
+    ),
+    "Επιλογή Β": (
+        "Εμπρόσθια ανάρτηση\n"
+        "Υδραυλική τιράντα\n"
+        "Αεροκάθισμα με ανάρτηση"
+    ),
+    "Επιλογή Γ": (
+        "Υδραυλικό ραντάρ\n"
+        "Επιπλέον υδραυλικές παροχές διπλής ενέργειας\n"
+        "Φίλτρα ενεργού άνθρακα καμπίνας"
+    ),
+}
 
 # ΠΛΗΡΗΣ ΚΑΙ ΕΝΙΑΙΑ ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ
 database = {
@@ -205,6 +291,22 @@ PARTNER_ASSETS_CONFIG = {
     }
 }
 
+def get_company_offer_date(base_date, region_gr, company_gr):
+    if region_gr == "Αθήνα":
+        offset = ATHENS_COMPANY_PRESETS.get(company_gr, {}).get("day_offset", 0)
+        return base_date + timedelta(days=offset)
+    return base_date
+
+def apply_petropoulos_numbering(text, is_en=False):
+    if is_en:
+        return text
+    return re.sub(
+        r"\bΈνα\s+(καινούριο\s+και\s+αμεταχείριστο\w*)",
+        r"Ένα (1) \1",
+        text,
+        count=1
+    )
+
 def resolve_partner_asset(uploaded_file, candidates):
     if uploaded_file is not None:
         temp_path = f"uploaded_{uploaded_file.name}"
@@ -237,15 +339,27 @@ def get_front_linkage_text(company_gr, is_en=False):
             return "With 3-stage front linkage."
         elif company_gr == "Φίλης":
             return "With front linkage."
-        else:
+        elif company_gr == "Σούρτζης":
             return "With adjustable front linkage."
+        elif company_gr == "Τσιόγκα Αικατερίνη":
+            return "Equipped with factory front linkage and front hydraulic connections."
+        elif company_gr == "Μιμιλίδης Χρήστος":
+            return "With front three-point linkage ready for front implements."
+        else:
+            return "Fitted with heavy-duty front linkage for orchard/vineyard work."
     else:
         if company_gr == "Πετρόπουλος":
             return "Με εμπρόσθια ανάρτηση 3ων σταδίων."
         elif company_gr == "Φίλης":
             return "Με εμπρόσθια ανάρτηση."
-        else:
+        elif company_gr == "Σούρτζης":
             return "Με ρυθμιζόμενη εμπρόσθια ανάρτηση."
+        elif company_gr == "Τσιόγκα Αικατερίνη":
+            return "Με εμπρόσθια ανάρτηση και υδραυλικές παροχές εμπρός για συνδυαστικές εργασίες."
+        elif company_gr == "Μιμιλίδης Χρήστος":
+            return "Διαθέτει εμπρόσθια ανάρτηση για ταυτόχρονη χρήση εμπρόσθιου και οπίσθιου παρελκομένου."
+        else:
+            return "Εξοπλισμένο με εμπρόσθια ανάρτηση βαρέος τύπου για άμεση εργασία με παρελκόμενα."
 
 def get_includes_block_text(has_cab, is_en=False):
     if is_en:
@@ -273,8 +387,169 @@ def get_includes_block_text(has_cab, is_en=False):
             lines.append("- Φίλτρα σκόνης και άνθρακα για την καμπίνα")
         return "\n".join(lines)
 
+def _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is_en=False):
+    if is_en:
+        if style_key == "petropoulos":
+            if has_cab:
+                return (
+                    f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key} with safety cabin. "
+                    f"Features twin differential, four-cylinder Stage V liquid-cooled diesel engine with {hp_val} HP, "
+                    f"6-speed transmission with 3 ranges and Hi-Lo for 36/36 total speeds (forward/reverse). "
+                    f"Electro-hydraulic shuttle, electro-hydraulic front differential lock and electro-hydraulic PTO engagement. "
+                    f"2 engine speed memories and engine speed stabilization system. With safety cabin with A/C, Bluetooth radio."
+                )
+            return (
+                f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key}. "
+                f"Features twin differential, four-cylinder Stage V liquid-cooled diesel engine with {hp_val} HP, "
+                f"6-speed gearbox with 3 ranges and Hi-Lo for 36/36 total speeds (forward/reverse). "
+                f"Electro-hydraulic shuttle, electro-hydraulic front differential lock and electro-hydraulic PTO engagement. "
+                f"2 engine speed memories and engine speed stabilization system. With approved type safety roll-bar."
+            )
+
+        if style_key == "filis":
+            if has_cab:
+                return (
+                    f"A brand new and unused KUBOTA agricultural tractor {model_key}, {hp_val} HP. "
+                    f"With electro-hydraulic shuttle and PTO engagement. 36/36 speeds gearbox, "
+                    f"with approved type safety cabin with Air Condition."
+                )
+            return (
+                f"A brand new and unused KUBOTA agricultural tractor {model_key} with safety roll-bar, {hp_val} HP. "
+                f"With electro-hydraulic shuttle and PTO engagement. 36/36 speeds gearbox."
+            )
+
+        if style_key == "sourtzis":
+            if has_cab:
+                return (
+                    f"Brand new and unused KUBOTA tractor type {model_key} with {hp_val} HP engine, 36/36 speeds gearbox. "
+                    f"With cabin and air-condition."
+                )
+            return (
+                f"Brand new and unused KUBOTA tractor type {model_key} with {hp_val} HP engine, 36/36 speeds gearbox. "
+                f"With approved safety bar."
+            )
+
+        if style_key == "tsiogka":
+            cab_part = (
+                "factory safety cabin with air conditioning, Bluetooth audio and high filtration"
+                if has_cab else
+                "approved folding safety roll-bar and ergonomic operator station"
+            )
+            return (
+                f"Brand new and unused KUBOTA {model_key} narrow tractor manufactured in Japan, powered by a {hp_val} HP "
+                f"4-cylinder Stage V liquid-cooled diesel engine with twin differential. Equipped with 6x3xHi-Lo (36F/36R) "
+                f"transmission, electro-hydraulic reverser, electro-hydraulic front differential lock and PTO engagement, "
+                f"2 RPM memories, engine speed stabilization and {cab_part}."
+            )
+
+        if style_key == "mimilidis":
+            cab_part = (
+                "cab with A/C and Bluetooth radio"
+                if has_cab else
+                "approved safety roll-bar"
+            )
+            return (
+                f"New and unused KUBOTA {model_key} specialty narrow tractor ({hp_val} HP, 4-cylinder Stage V liquid-cooled engine, "
+                f"twin differential) with 36/36 gearbox (6 gears x 3 ranges x Hi-Lo), electro-hydraulic shuttle, "
+                f"electro-hydraulic PTO & front diff-lock, 2 engine RPM memories, RPM stabilization and {cab_part}."
+            )
+
+        cab_part = (
+            "air-conditioned safety cabin with Bluetooth radio"
+            if has_cab else
+            "approved type-tested safety roll-bar"
+        )
+        return (
+            f"Brand new KUBOTA {model_key} narrow agricultural tractor from Japan featuring a {hp_val} HP Stage V "
+            f"4-cylinder diesel engine, twin differential and 36/36 transmission (3 ranges, 6 speeds, Hi-Lo). "
+            f"Includes electro-hydraulic shuttle, electro-hydraulic PTO and front differential lock, dual engine speed "
+            f"memories, speed stabilization and {cab_part}."
+        )
+
+    # --- ΕΛΛΗΝΙΚΑ ---
+    if style_key == "petropoulos":
+        if has_cab:
+            return apply_petropoulos_numbering(
+                f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} με θάλαμο ασφαλείας. "
+                f"Διαθέτει διπλό διαφορικό, τετρακύλινδρο κινητήρα diesel κατηγορίας ρύπων φάση V, υδρόψυκτο, με ισχύ κινητήρα {hp_gr}, "
+                f"σασμάν 6 ταχυτήτων με 3 ομάδες και Hi-Lo συνολικών ταχυτήτων 36/36 (εμπρός/πίσω). "
+                f"Ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλική εμπλοκή μπροστινού διαφορικού και ηλεκτρο-υδραυλική ενεργοποίηση δυναμοδότη (PTO). "
+                f"2 μνήμες στροφών και σύστημα σταθεροποίησης στροφών. Με θάλαμο ασφαλείας με A/C, ραδιόφωνο με Bluetooth.",
+                is_en=False
+            )
+        return apply_petropoulos_numbering(
+            f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key}. "
+            f"Διαθέτει διπλό διαφορικό, τετρακύλινδρο κινητήρα diesel κατηγορίας ρύπων φάση V, υδρόψυκτο, με ισχύ κινητήρα {hp_gr}, "
+            f"κιβώτιο 6 ταχυτήτων με 3 ομάδες και Hi-Lo συνολικών ταχυτήτων 36/36 (εμπρός/πίσω). "
+            f"Ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλική εμπλοκή μπροστινού διαφορικού και ηλεκτρο-υδραυλική ενεργοποίηση δυναμοδότη (PTO). "
+            f"2 μνήμες στροφών και σύστημα σταθεροποίησης στροφών. Με αψίδα προστασίας εγκεκριμένου τύπου.",
+            is_en=False
+        )
+
+    if style_key == "filis":
+        if has_cab:
+            return (
+                f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key}, ισχύος {hp_gr}. "
+                f"Με ηλεκτροϋδραυλική αλλαγή κατεύθυνσης (ρεβέρσα) και εμπλοκή PTO. Σασμάν 36/36 ταχυτήτων, "
+                f"Με καμπίνα ασφαλείας εγκεκριμένου τύπου με Air Condition."
+            )
+        return (
+            f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key} με αψίδα προστασίας, ισχύος {hp_gr}. "
+            f"Με ηλεκτροϋδραυλική αλλαγή κατεύθυνσης (ρεβέρσα) και εμπλοκή PTO. Σασμάν 36/36 ταχυτήτων."
+        )
+
+    if style_key == "sourtzis":
+        if has_cab:
+            return (
+                f"Καινούργιο και αμεταχείριστο τρακτέρ KUBOTA τύπου {model_key} με κινητήρα ισχύος {hp_gr}, σασμάν 36/36 ταχυτήτων. "
+                f"Με καμπίνα με air-condition."
+            )
+        return (
+            f"Καινούργιο και αμεταχείριστο τρακτέρ KUBOTA τύπου {model_key} με κινητήρα ισχύος {hp_gr}, σασμάν 36/36 ταχυτήτων. "
+            f"Με εγκεκριμένη μπάρα ασφαλείας."
+        )
+
+    if style_key == "tsiogka":
+        cab_part = (
+            "εργοστασιακή καμπίνα με κλιματισμό (A/C), ραδιόφωνο Bluetooth και ενισχυμένο φιλτράρισμα"
+            if has_cab else
+            "εγκεκριμένη αψίδα ασφαλείας και εργονομική θέση χειριστή"
+        )
+        return (
+            f"Καινούργιος και αμεταχείριστος στενός γεωργικός ελκυστήρας KUBOTA {model_key} κατασκευής Ιαπωνίας, "
+            f"με τετρακύλινδρο υδρόψυκτο κινητήρα diesel Stage V ισχύος {hp_gr} και διπλό διαφορικό. "
+            f"Φέρει κιβώτιο 36/36 ταχυτήτων (6 σχέσεις x 3 ομάδες και Hi-Lo), ηλεκτρο-υδραυλική ρεβέρσα, "
+            f"ηλεκτρο-υδραυλική εμπλοκή μπροστινού διαφορικού και PTO, 2 μνήμες στροφών κινητήρα, "
+            f"σύστημα σταθεροποίησης στροφών και {cab_part}."
+        )
+
+    if style_key == "mimilidis":
+        cab_part = (
+            "καμπίνα με A/C και Bluetooth"
+            if has_cab else
+            "εγκεκριμένη μπάρα ασφαλείας"
+        )
+        return (
+            f"Ένας καινούργιος και αμεταχείριστος ελκυστήρας στενού τύπου KUBOTA {model_key} ({hp_gr}), "
+            f"με τετρακύλινδρο υδρόψυκτο κινητήρα φάσης V, διπλό διαφορικό και κιβώτιο ταχυτήτων 36/36 "
+            f"(6 ταχύτητες, 3 ομάδες, Hi-Lo). Διαθέτει ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλική ενεργοποίηση "
+            f"PTO και εμπλοκή μπροστινού διαφορικού, 2 μνήμες στροφών, σταθεροποίηση στροφών και {cab_part}."
+        )
+
+    cab_part = (
+        "καμπίνα ασφαλείας με κλιματισμό και ραδιόφωνο Bluetooth"
+        if has_cab else
+        "αψίδα ασφαλείας εγκεκριμένου τύπου"
+    )
+    return (
+        f"Καινούργιος και αμεταχείριστος γεωργικός ελκυστήρας KUBOTA τύπου {model_key} Ιαπωνίας, ισχύος {hp_gr}, "
+        f"με τετρακύλινδρο υδρόψυκτο πετρελαιοκινητήρα Stage V και διπλό διαφορικό. Εξοπλίζεται με σασμάν 36/36 "
+        f"(3 ομάδες x 6 ταχύτητες και Hi-Lo), ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλικό PTO και εμπλοκή "
+        f"εμπρόσθιου διαφορικού, 2 μνήμες στροφών, σύστημα σταθεροποίησης στροφών και {cab_part}."
+    )
+
 # --- ΕΞΥΠΝΗ ΑΥΤΟΜΑΤΗ ΔΗΜΙΟΥΡΓΙΑ ΠΕΡΙΓΡΑΦΗΣ ---
-def generate_auto_description(model_key, item_data, company_gr="Πετρόπουλος", has_front_linkage=False, include_extras_block=False, is_en=False):
+def generate_auto_description(model_key, item_data, company_gr="Πετρόπουλος", has_front_linkage=False, include_extras_block=False, is_en=False, region_gr="Αθήνα"):
     cat_name = item_data.get("cat", "Μηχάνημα")
     series_name = item_data.get("series", "")
     info_text = item_data.get("info", "")
@@ -287,52 +562,72 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
     elif "T2A" in full_search_text:
         t_category = "T2a"
 
+    if region_gr == "Θεσσαλονίκη":
+        style_key = PARTNER_ASSETS_CONFIG.get(company_gr, {}).get("slug", "tsiogka")
+    else:
+        if company_gr == "Πετρόπουλος":
+            style_key = "petropoulos"
+        elif company_gr == "Φίλης":
+            style_key = "filis"
+        else:
+            style_key = "sourtzis"
+
+    harvester_includes_gr = (
+        "Περιλαμβάνει:\n"
+        "- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
+        "- Τροχούς (360/70R20)\n"
+        "- 14 δάκτυλα συλλογής\n"
+        "- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
+        "- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
+        "- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
+    )
+    harvester_includes_en = (
+        "Includes:\n"
+        "- Automatic height adjustment (according to ground morphology)\n"
+        "- Wheels (360/70R20)\n"
+        "- 14 harvesting fingers\n"
+        "- 2 conveyors 320mm wide with 15 buckets each\n"
+        "- Motorized augers in both hoppers for grape distribution\n"
+        "- Upper platform with ladder"
+    )
+
     if cat_name == "Τρυγητικές Μηχανές":
         if is_en:
-            if company_gr == "Πετρόπουλος":
+            if style_key == "petropoulos":
                 base = (
                     f"A brand new and unused trailed vineyard harvester manufactured by GREGOIRE France, type {model_key}, "
                     f"with 2 hydraulic wheel motors of 800cm3, two tanks of 1650 liters (3300l total), "
                     f"2 leaf removal blowers and 2 vertical wood/cane deflectors, hydraulic unit adaptable to the "
                     f"3-point linkage of the tractor and folding hydraulic drawbar. All functions and operating speed "
-                    f"adjustments are carried out from a Joystick and color screen inside the tractor.\n"
-                    f"Includes:\n"
-                    f"- Automatic height adjustment (according to ground morphology)\n"
-                    f"- Wheels (360/70R20)\n"
-                    f"- 14 harvesting fingers\n"
-                    f"- 2 conveyors 320mm wide with 15 buckets each\n"
-                    f"- Motorized augers in both hoppers for grape distribution\n"
-                    f"- Upper platform with ladder"
+                    f"adjustments are carried out from a Joystick and color screen inside the tractor.\n{harvester_includes_en}"
                 )
-            elif company_gr == "Φίλης":
+            elif style_key == "filis":
                 base = (
                     f"A brand new and unused GREGOIRE {model_key} trailed grape harvester with dual 800cm3 wheel hydraulic drive, "
                     f"total tank capacity of 3300 liters (2x1650l), cleaning system with 2 leaf blowers and 2 vertical "
                     f"wood deflectors, 3-point hydraulic unit and folding hydraulic drawbar, operated via Joystick and "
-                    f"color display inside the tractor cab.\n"
-                    f"Includes:\n"
-                    f"- Automatic height adjustment (according to ground morphology)\n"
-                    f"- Wheels (360/70R20)\n"
-                    f"- 14 harvesting fingers\n"
-                    f"- 2 conveyors 320mm wide with 15 buckets each\n"
-                    f"- Motorized augers in both hoppers for grape distribution\n"
-                    f"- Upper platform with ladder"
+                    f"color display inside the tractor cab.\n{harvester_includes_en}"
+                )
+            elif style_key == "tsiogka":
+                base = (
+                    f"Brand new and unused GREGOIRE {model_key} trailed grape harvester from France with twin 800cm3 "
+                    f"wheel hydraulic motors, two 1650L tanks (3300L total), 2 leaf blowers, 2 vertical cane deflectors, "
+                    f"3-point hydraulic unit, folding hydraulic drawbar and Joystick + color monitor speed/function control.\n{harvester_includes_en}"
+                )
+            elif style_key == "mimilidis":
+                base = (
+                    f"New and unused GREGOIRE {model_key} trailed vineyard harvester equipped with 800cm3 wheel motors, "
+                    f"3300L capacity (2x1650L), leaf removal blowers, vertical wood deflectors, 3-point hitch hydraulic "
+                    f"unit, folding hydraulic drawbar and full control from Joystick and color display inside the cab.\n{harvester_includes_en}"
                 )
             else:
                 base = (
-                    f"Brand new and unused GREGOIRE {model_key} trailed vineyard harvester with 800cm3 wheel motors, "
-                    f"2x1650l tanks (3300l), 2 leaf blowers and 2 vertical wood deflectors, 3-point hydraulic unit, "
-                    f"folding hydraulic drawbar and control/speed adjustment from Joystick and color screen in the tractor.\n"
-                    f"Includes:\n"
-                    f"- Automatic height adjustment (according to ground morphology)\n"
-                    f"- Wheels (360/70R20)\n"
-                    f"- 14 harvesting fingers\n"
-                    f"- 2 conveyors 320mm wide with 15 buckets each\n"
-                    f"- Motorized augers in both hoppers for grape distribution\n"
-                    f"- Upper platform with ladder"
+                    f"Brand new GREGOIRE {model_key} trailed harvester with dual 800cm3 wheel motors, 2x1650L tanks "
+                    f"(3300L), 2 leaf blowers and 2 vertical deflectors, 3-point hydraulic group, folding hydraulic drawbar "
+                    f"and Joystick + color screen operation from inside the tractor.\n{harvester_includes_en}"
                 )
         else:
-            if company_gr == "Πετρόπουλος":
+            if style_key == "petropoulos":
                 base = (
                     f"Μία καινούργια και αμεταχείριστη συρόμενη μηχανή συγκομιδής αμπέλων (τρυγητική) "
                     f"εργοστασίου κατασκευής GREGOIRE Γαλλίας, τύπου {model_key} με 2 υδραυλικούς κινητήρες "
@@ -340,43 +635,36 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
                     f"αφαίρεσης φύλλων και 2 κάθετους εκτροπείς αφαίρεσης ξυλοειδών, υδραυλική μονάδα "
                     f"προσαρμόσιμη στα 3 σημεία ζεύξης του ελκυστήρα και σπαστή υδραυλική κοτσαδούρα. "
                     f"Όλες οι λειτουργίες και ρυθμίσεις ταχύτητας λειτουργειών πραγματοποιούνται από ένα "
-                    f"Joystick και έγχρωμη οθόνη μέσα από τον ελκυστήρα.\n"
-                    f"Περιλαμβάνει:\n"
-                    f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
-                    f"- Τροχούς (360/70R20)\n"
-                    f"- 14 δάκτυλα συλλογής\n"
-                    f"- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
-                    f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
-                    f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
+                    f"Joystick και έγχρωμη οθόνη μέσα από τον ελκυστήρα.\n{harvester_includes_gr}"
                 )
-            elif company_gr == "Φίλης":
+            elif style_key == "filis":
                 base = (
                     f"Καινούργια και αμεταχείριστη συρόμενη τρυγητική μηχανή αμπέλων GREGOIRE {model_key} "
                     f"με υδραυλική κίνηση τροχών 800cm3, συνολική χωρητικότητα δεξαμενών 3300 λίτρων (2x1650l), "
                     f"σύστημα καθαρισμού με 2 φυσητήρες αφαίρεσης φύλλων και 2 κάθετους εκτροπείς ξυλοειδών, "
                     f"υδραυλική μονάδα τριών σημείων και σπαστή υδραυλική κοτσαδούρα, με χειριστήριο Joystick "
-                    f"και έγχρωμη οθόνη ελέγχου μέσα από τον ελκυστήρα.\n"
-                    f"Περιλαμβάνει:\n"
-                    f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
-                    f"- Τροχούς (360/70R20)\n"
-                    f"- 14 δάκτυλα συλλογής\n"
-                    f"- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
-                    f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
-                    f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
+                    f"και έγχρωμη οθόνη ελέγχου μέσα από τον ελκυστήρα.\n{harvester_includes_gr}"
+                )
+            elif style_key == "tsiogka":
+                base = (
+                    f"Καινούργια και αμεταχείριστη συρόμενη τρυγητική αμπέλων GREGOIRE Γαλλίας τύπου {model_key} "
+                    f"με 2 υδραυλικούς κινητήρες τροχών 800cm3, δύο δεξαμενές 1650l (3300l σύνολο), 2 φυσητήρες "
+                    f"αφαίρεσης φύλλων, 2 κάθετους εκτροπείς ξυλοειδών, υδραυλική μονάδα 3 σημείων, σπαστή υδραυλική "
+                    f"κοτσαδούρα και ρύθμιση/έλεγχο λειτουργιών από Joystick και έγχρωμη οθόνη από το τρακτέρ.\n{harvester_includes_gr}"
+                )
+            elif style_key == "mimilidis":
+                base = (
+                    f"Καινούργια συρόμενη μηχανή συγκομιδής αμπέλων GREGOIRE {model_key} με υδραυλικούς κινητήρες "
+                    f"800cm3 στους τροχούς, χωρητικότητα 2x1650l (3300l), φυσητήρες αποφυλλώσεως, κάθετους "
+                    f"εκτροπείς ξυλοειδών, υδραυλική μονάδα στα 3 σημεία, σπαστή υδραυλική κοτσαδούρα και χειρισμό "
+                    f"από Joystick και έγχρωμη οθόνη μέσα από την καμπίνα.\n{harvester_includes_gr}"
                 )
             else:
                 base = (
                     f"Καινούργια συρόμενη τρυγητική αμπέλων GREGOIRE τύπου {model_key} με υδραυλικούς κινητήρες "
                     f"800cm3 στους τροχούς, δεξαμενές 2x1650l (3300l), 2 φυσητήρες φύλλων και 2 κάθετους "
                     f"εκτροπείς ξυλοειδών, υδραυλική μονάδα 3 σημείων, σπαστή υδραυλική κοτσαδούρα και "
-                    f"χειρισμό/ρύθμιση ταχύτητας λειτουργειών από Joystick και έγχρωμη οθόνη μέσα από το τρακτέρ.\n"
-                    f"Περιλαμβάνει:\n"
-                    f"- Αυτόματη ρύθμιση ύψους (αναλόγως μορφολογία εδάφους)\n"
-                    f"- Τροχούς (360/70R20)\n"
-                    f"- 14 δάκτυλα συλλογής\n"
-                    f"- 2 ταινίες πλάτους 320mm με 15 «κουβαδάκια» έκαστη\n"
-                    f"- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
-                    f"- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
+                    f"χειρισμό/ρύθμιση ταχύτητας λειτουργειών από Joystick και έγχρωμη οθόνη μέσα από το τρακτέρ.\n{harvester_includes_gr}"
                 )
 
         if has_front_linkage:
@@ -388,105 +676,15 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
     if cat_name == "Τρακτέρ" and is_narrow_tractor(model_key, item_data):
         has_cab = is_cab_model(model_key, item_data)
         hp_gr = format_hp_gr(hp_val) if hp_val != "" else ""
+        base = _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is_en=is_en)
 
-        if is_en:
-            if company_gr == "Πετρόπουλος":
-                if has_cab:
-                    base = (
-                        f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key} with safety cabin. "
-                        f"Features twin differential, four-cylinder Stage V liquid-cooled diesel engine with {hp_val} HP, "
-                        f"6-speed transmission with 3 ranges and Hi-Lo for 36/36 total speeds (forward/reverse). "
-                        f"Electro-hydraulic shuttle, electro-hydraulic front differential lock and electro-hydraulic PTO engagement. "
-                        f"2 engine speed memories and engine speed stabilization system. With safety cabin with A/C, Bluetooth radio."
-                    )
-                else:
-                    base = (
-                        f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key}. "
-                        f"Features twin differential, four-cylinder Stage V liquid-cooled diesel engine with {hp_val} HP, "
-                        f"6-speed gearbox with 3 ranges and Hi-Lo for 36/36 total speeds (forward/reverse). "
-                        f"Electro-hydraulic shuttle, electro-hydraulic front differential lock and electro-hydraulic PTO engagement. "
-                        f"2 engine speed memories and engine speed stabilization system. With approved type safety roll-bar."
-                    )
-            elif company_gr == "Φίλης":
-                if has_cab:
-                    base = (
-                        f"A brand new and unused KUBOTA agricultural tractor {model_key}, {hp_val} HP. "
-                        f"With electro-hydraulic shuttle and PTO engagement. 36/36 speeds gearbox, "
-                        f"with approved type safety cabin with Air Condition."
-                    )
-                else:
-                    base = (
-                        f"A brand new and unused KUBOTA agricultural tractor {model_key} with safety roll-bar, {hp_val} HP. "
-                        f"With electro-hydraulic shuttle and PTO engagement. 36/36 speeds gearbox."
-                    )
-            else:
-                if has_cab:
-                    base = (
-                        f"Brand new and unused KUBOTA tractor type {model_key} with {hp_val} HP engine, 36/36 speeds gearbox. "
-                        f"With cabin and air-condition."
-                    )
-                else:
-                    base = (
-                        f"Brand new and unused KUBOTA tractor type {model_key} with {hp_val} HP engine, 36/36 speeds gearbox. "
-                        f"With approved safety bar."
-                    )
-
-            if t_category:
-                base += f" It is category {t_category}."
-            if has_front_linkage:
-                base += f" {get_front_linkage_text(company_gr, is_en=True)}"
-            if include_extras_block:
-                base += f"\n{get_includes_block_text(has_cab, is_en=True)}"
-            return base
-        else:
-            if company_gr == "Πετρόπουλος":
-                if has_cab:
-                    base = (
-                        f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} με θάλαμο ασφαλείας. "
-                        f"Διαθέτει διπλό διαφορικό, τετρακύλινδρο κινητήρα diesel κατηγορίας ρύπων φάση V, υδρόψυκτο, με ισχύ κινητήρα {hp_gr}, "
-                        f"σασμάν 6 ταχυτήτων με 3 ομάδες και Hi-Lo συνολικών ταχυτήτων 36/36 (εμπρός/πίσω). "
-                        f"Ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλική εμπλοκή μπροστινού διαφορικού και ηλεκτρο-υδραυλική ενεργοποίηση δυναμοδότη (PTO). "
-                        f"2 μνήμες στροφών και σύστημα σταθεροποίησης στροφών. Με θάλαμο ασφαλείας με A/C, ραδιόφωνο με Bluetooth."
-                    )
-                else:
-                    base = (
-                        f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key}. "
-                        f"Διαθέτει διπλό διαφορικό, τετρακύλινδρο κινητήρα diesel κατηγορίας ρύπων φάση V, υδρόψυκτο, με ισχύ κινητήρα {hp_gr}, "
-                        f"κιβώτιο 6 ταχυτήτων με 3 ομάδες και Hi-Lo συνολικών ταχυτήτων 36/36 (εμπρός/πίσω). "
-                        f"Ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλική εμπλοκή μπροστινού διαφορικού και ηλεκτρο-υδραυλική ενεργοποίηση δυναμοδότη (PTO). "
-                        f"2 μνήμες στροφών και σύστημα σταθεροποίησης στροφών. Με αψίδα προστασίας εγκεκριμένου τύπου."
-                    )
-            elif company_gr == "Φίλης":
-                if has_cab:
-                    base = (
-                        f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key}, ισχύος {hp_gr}. "
-                        f"Με ηλεκτροϋδραυλική αλλαγή κατεύθυνσης (ρεβέρσα) και εμπλοκή PTO. Σασμάν 36/36 ταχυτήτων, "
-                        f"Με καμπίνα ασφαλείας εγκεκριμένου τύπου με Air Condition."
-                    )
-                else:
-                    base = (
-                        f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key} με αψίδα προστασίας, ισχύος {hp_gr}. "
-                        f"Με ηλεκτροϋδραυλική αλλαγή κατεύθυνσης (ρεβέρσα) και εμπλοκή PTO. Σασμάν 36/36 ταχυτήτων."
-                    )
-            else:
-                if has_cab:
-                    base = (
-                        f"Καινούργιο και αμεταχείριστο τρακτέρ KUBOTA τύπου {model_key} με κινητήρα ισχύος {hp_gr}, σασμάν 36/36 ταχυτήτων. "
-                        f"Με καμπίνα με air-condition."
-                    )
-                else:
-                    base = (
-                        f"Καινούργιο και αμεταχείριστο τρακτέρ KUBOTA τύπου {model_key} με κινητήρα ισχύος {hp_gr}, σασμάν 36/36 ταχυτήτων. "
-                        f"Με εγκεκριμένη μπάρα ασφαλείας."
-                    )
-
-            if t_category:
-                base += f" Είναι κατηγορίας {t_category}."
-            if has_front_linkage:
-                base += f" {get_front_linkage_text(company_gr, is_en=False)}"
-            if include_extras_block:
-                base += f"\n{get_includes_block_text(has_cab, is_en=False)}"
-            return base
+        if t_category:
+            base += (f" It is category {t_category}." if is_en else f" Είναι κατηγορίας {t_category}.")
+        if has_front_linkage:
+            base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+        if include_extras_block:
+            base += f"\n{get_includes_block_text(has_cab, is_en=is_en)}"
+        return base
 
     # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---
     if is_en:
@@ -533,6 +731,8 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             text += f" {get_front_linkage_text(company_gr, is_en=False)}"
         if include_extras_block:
             text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=False)}"
+        if style_key == "petropoulos":
+            text = apply_petropoulos_numbering(text, is_en=False)
 
     return text
 
@@ -540,8 +740,12 @@ optional_equipment_translations = {
     "Υδραυλική τιράντα": "Hydraulic top link",
     "Υδραυλικό ραντάρ": "Hydraulic radar",
     "Αντίβαρα στους πίσω τροχούς": "Rear wheel ballast weights",
+    "Εμπρόσθια ανάρτηση": "Front linkage",
     "Εμπρόσθια Υδραυλικά": "Front linkage",
-    "Αεροκάθισμα": "Air suspension seat"
+    "Αεροκάθισμα με ανάρτηση": "Air suspension seat",
+    "Αεροκάθισμα": "Air suspension seat",
+    "Επιπλέον υδραυλικές παροχές διπλής ενέργειας": "Additional double-acting hydraulic valves",
+    "Φίλτρα ενεργού άνθρακα καμπίνας": "Activated charcoal cabin filters"
 }
 
 def translate_optional_equipment(text, is_en):
@@ -626,7 +830,7 @@ if "cart" not in st.session_state:
 # ==============================================================================
 # ΓΕΝΝΗΤΡΙΑ PDF ΜΕ ΞΕΧΩΡΙΣΤΟ OUTLINE / LAYOUT ΑΝΑ ΕΤΑΙΡΕΙΑ & ΣΥΝΕΡΓΑΤΗ
 # ==============================================================================
-def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is_english, offer_date, partner_assets=None):
+def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is_english, offer_date, partner_assets=None, petropoulos_stamp_path=None):
     pdf_filename = "temp_profora.pdf"
     font_reg, font_bld = get_company_fonts(company)
     partner_assets = partner_assets or {}
@@ -639,6 +843,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
     p_cfg = PARTNER_ASSETS_CONFIG.get(company, {})
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
+    company_afm = seller_data.get("afm", "") or ATHENS_COMPANY_PRESETS.get(company, {}).get("seller_afm", "")
 
     def draw_company_divider(x1, y_pos, x2):
         c.saveState()
@@ -680,13 +885,10 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         if page_num == 1:
             if is_thessaloniki and p_cfg:
                 r, g, b = p_cfg["color_rgb"]
-                ar, ag, ab = p_cfg["accent_rgb"]
-                style_mode = p_cfg["outline_style"]
                 logo_pos = p_cfg.get("logo_pos", "top_left")
                 formatted_date_str = offer_date.strftime("%d/%m/%Y")
 
                 if logo_pos == "top_left":
-                    # Τσιόγκα Αικατερίνη: 1η φωτογραφία πάνω αριστερά
                     if p_logo and os.path.exists(p_logo):
                         c.drawImage(p_logo, 50, height - 74, width=215, height=46, preserveAspectRatio=True, mask='auto')
                     else:
@@ -703,7 +905,6 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
                         c.drawRightString(width - 50, height - 62, f"Email: {seller_data['email']}")
 
                 elif logo_pos == "top_center":
-                    # Μιμιλίδης Χρήστος: 1η φωτογραφία στη μέση
                     if p_logo and os.path.exists(p_logo):
                         banner_w = 240
                         banner_h = 48
@@ -718,7 +919,6 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
                     c.drawRightString(width - 50, height - 79, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
 
                 else:
-                    # Γεωργούλης Ιωάννης: 1η φωτογραφία πάνω δεξιά
                     if p_logo and os.path.exists(p_logo):
                         banner_w = 245
                         banner_h = 46
@@ -761,15 +961,17 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
                 c.drawString(50, height - 42, "ΦΙΛΗΣ - ΓΕΩΡΓΙΚΟΣ ΕΞΟΠΛΙΣΜΟΣ" if not is_english else "FILIS - AGRICULTURAL EQUIPMENT")
                 c.setFillColorRGB(0, 0, 0)
 
-                c.setFont(font_reg, 9)
+                c.setFont(font_reg, 8.8)
                 formatted_date_str = offer_date.strftime("%d/%m/%Y")
-                c.drawRightString(width - 50, height - 34, f"Ημερομηνία: {formatted_date_str}" if not is_english else f"Date: {formatted_date_str}")
+                c.drawRightString(width - 50, height - 32, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
                 if seller_data['phone']:
-                    c.drawRightString(width - 50, height - 47, f"Τηλ: {seller_data['phone']}")
+                    c.drawRightString(width - 50, height - 44, f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
                 if seller_data['email']:
-                    c.drawRightString(width - 50, height - 60, f"Email: {seller_data['email']}")
+                    c.drawRightString(width - 50, height - 56, f"Email: {seller_data['email']}")
+                if company_afm:
+                    c.drawRightString(width - 50, height - 68, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
 
-                draw_company_divider(50, height - 74, width - 50)
+                draw_company_divider(50, height - 76, width - 50)
 
             else:  # Σούρτζης
                 sourtzis_top_logo = None
@@ -792,17 +994,19 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
 
                 formatted_date_str = offer_date.strftime("%d/%m/%Y")
                 c.setFont(font_reg, 8)
-                date_line = f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}"
-                if seller_data['phone'] or seller_data['email']:
-                    extra_contact = " | ".join([x for x in [seller_data['phone'], seller_data['email']] if x])
-                    date_line += f"   |   {extra_contact}"
-                c.drawRightString(width - 50, height - 83, date_line)
+                parts_top = [f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}"]
+                if seller_data['phone']:
+                    parts_top.append(f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
+                if seller_data['email']:
+                    parts_top.append(f"Email: {seller_data['email']}")
+                if company_afm:
+                    parts_top.append(f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                c.drawRightString(width - 50, height - 83, "   |   ".join(parts_top))
 
                 draw_company_divider(50, height - 88, width - 50)
         else:
             draw_company_divider(50, height - 40, width - 50)
 
-        # Υποσέλιδο ανά εταιρεία / συνεργάτη
         if company == "Σούρτζης":
             sourtzis_sig_logo = None
             for candidate_sig in [
@@ -820,7 +1024,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
                 c.drawImage(sourtzis_sig_logo, 50, 22, width=210, height=55, preserveAspectRatio=True, mask='auto')
             else:
                 c.setFont(font_reg, 7)
-                c.drawString(50, 32, "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ ΜΟΝ ΙΚΕ — ΑΝΤΙΠΡΟΣΩΠΟΙ: KUBOTA")
+                c.drawString(50, 32, f"ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ ΜΟΝ ΙΚΕ — ΑΦΜ: {company_afm or '999352130'} — ΑΝΤΙΠΡΟΣΩΠΟΙ: KUBOTA")
 
             c.setFont(font_reg, 7)
             c.drawRightString(width - 50, 32, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
@@ -834,13 +1038,13 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
             elif company == "Πετρόπουλος":
                 c.drawString(50, 32, "Πέτρος Πετρόπουλος ΑΕΒΕ   |   Ιερά Οδός 96-104, 10447 Αθήνα   |   Τηλ: 2103499200   |   ΑΦΜ: 094043269")
             elif company == "Φίλης":
-                c.drawString(50, 32, "Εταιρεία Φίλης — Εμπορία Αγροτικού Εξοπλισμού" if not is_english else "Filis — Agricultural Equipment")
+                afm_txt = f" | ΑΦΜ: {company_afm}" if company_afm else ""
+                c.drawString(50, 32, (f"Φίλης Βασίλειος — Εμπορία Αγροτικού Εξοπλισμού{afm_txt}" if not is_english else f"Vasileios Filis — Agricultural Equipment{afm_txt}"))
 
             c.drawRightString(width - 50, 32, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
 
     draw_header_footer()
 
-    # --- ΣΩΜΑ 1ΗΣ ΣΕΛΙΔΑΣ ΑΝΑ ΕΤΑΙΡΕΙΑ / ΣΥΝΕΡΓΑΤΗ ---
     if is_thessaloniki and p_cfg:
         r, g, b = p_cfg["color_rgb"]
         ar, ag, ab = p_cfg["accent_rgb"]
@@ -926,10 +1130,8 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         c.setFillColorRGB(0, 0, 0)
 
         y -= 18
-        c.setFont(font_reg, 9)
-        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
-        y -= 14
-        c.drawString(50, y, "Κατόπιν επιθυμίας σας για την αγορά εξοπλισμού από την εταιρεία μας είμαστε στην ευχάριστη θέση να σας προσφέρουμε τα εξής:" if not is_english else "Following your request for equipment purchase, we are pleased to offer you the following:")
+        c.setFont(font_reg, 9.5)
+        c.drawString(50, y, "Σας προσφέρουμε:" if not is_english else "We offer you:")
 
         y -= 12
         c.saveState()
@@ -1020,6 +1222,9 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         y -= (p_title.height + 6)
 
         desc_full = item.get('desc', item['info'])
+        if company == "Πετρόπουλος" and not is_english:
+            desc_full = apply_petropoulos_numbering(desc_full, is_en=False)
+
         for desc_line in desc_full.split('\n'):
             if desc_line.strip():
                 check_new_page(40)
@@ -1152,7 +1357,6 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         c.drawString(50, y, f"{seller_data['name']} - {seller_data['title']}".strip(" -"))
         y -= 16
 
-    # --- ΥΠΟΓΡΑΦΗ / ΣΦΡΑΓΙΔΑ ΣΤΗΝ ΤΕΛΕΥΤΑΙΑ ΣΕΛΙΔΑ ΚΑΤΩ ΔΕΞΙΑ ΓΙΑ ΤΟΥΣ ΣΥΝΕΡΓΑΤΕΣ ΘΕΣΣΑΛΟΝΙΚΗΣ ---
     if is_thessaloniki and p_sig and os.path.exists(p_sig):
         sig_w = 185
         sig_h = 54
@@ -1160,6 +1364,14 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         check_new_page(sig_h + 24)
         sig_y = max(y - sig_h, sig_y_min)
         c.drawImage(p_sig, width - 50 - sig_w, sig_y, width=sig_w, height=sig_h, preserveAspectRatio=True, mask='auto')
+
+    if company == "Πετρόπουλος" and petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
+        stamp_w = 185
+        stamp_h = 56
+        stamp_y_min = 56
+        check_new_page(stamp_h + 24)
+        stamp_y = max(y - stamp_h, stamp_y_min)
+        c.drawImage(petropoulos_stamp_path, width - 50 - stamp_w, stamp_y, width=stamp_w, height=stamp_h, preserveAspectRatio=True, mask='auto')
 
     c.save()
     with open(pdf_filename, "rb") as f:
@@ -1178,14 +1390,6 @@ region_choice = st.radio(
     ["Αθήνα", "Θεσσαλονίκη"],
     horizontal=True
 )
-
-with st.sidebar:
-    st.header("👤 Στοιχεία Πωλητή / Συντάκτη" if not is_english else "👤 Salesperson Details")
-    seller_name = st.text_input("Ονοματεπώνυμο Πωλητή" if not is_english else "Salesperson Name", value="")
-    seller_title = st.text_input("Τίτλος Θέσης" if not is_english else "Job Title", value="")
-    seller_email = st.text_input("Email Πωλητή" if not is_english else "Salesperson Email", value="")
-    seller_phone = st.text_input("Τηλέφωνο / Κινητό Πωλητή" if not is_english else "Salesperson Mobile/Phone", value="")
-    offer_date = st.date_input("Ημερομηνία Προσφοράς" if not is_english else "Offer Date", value=datetime.today())
 
 with st.expander("👤 1. Στοιχεία Πελάτη & Εταιρείας / Συνεργάτη", expanded=True):
     if region_choice == "Αθήνα":
@@ -1230,6 +1434,72 @@ with st.expander("👤 1. Στοιχεία Πελάτη & Εταιρείας / �
     with col2:
         client_phone = st.text_input("Phone / Τηλέφωνο", value="")
     client_address = st.text_input("Address / Διεύθυνση", value="")
+
+# Συγχρονισμός προεπιλογών όταν αλλάζει η εταιρεία στην Αθήνα
+preset_key = f"{region_choice}_{company}"
+if st.session_state.get("last_company_preset_key") != preset_key:
+    st.session_state["last_company_preset_key"] = preset_key
+    if region_choice == "Αθήνα" and company in ATHENS_COMPANY_PRESETS:
+        c_preset = ATHENS_COMPANY_PRESETS[company]
+        st.session_state["seller_name_input"] = c_preset["seller_name"]
+        st.session_state["seller_email_input"] = c_preset["seller_email"]
+        st.session_state["seller_phone_input"] = c_preset["seller_phone"]
+        st.session_state["seller_afm_input"] = c_preset["seller_afm"]
+    elif region_choice == "Θεσσαλονίκη":
+        st.session_state["seller_afm_input"] = ""
+
+base_offer_date = st.session_state.get("base_offer_date_val", datetime.today().date())
+computed_offer_date = get_company_offer_date(base_offer_date, region_choice, company)
+
+with st.sidebar:
+    st.header("👤 Στοιχεία Πωλητή / Συντάκτη" if not is_english else "👤 Salesperson Details")
+    seller_name = st.text_input(
+        "Ονοματεπώνυμο Πωλητή" if not is_english else "Salesperson Name",
+        key="seller_name_input"
+    )
+    seller_title = st.text_input(
+        "Τίτλος Θέσης" if not is_english else "Job Title",
+        value=st.session_state.get("seller_title_input", ""),
+        key="seller_title_input"
+    )
+    seller_email = st.text_input(
+        "Email Πωλητή" if not is_english else "Salesperson Email",
+        key="seller_email_input"
+    )
+    seller_phone = st.text_input(
+        "Τηλέφωνο / Κινητό Πωλητή" if not is_english else "Salesperson Mobile/Phone",
+        key="seller_phone_input"
+    )
+    seller_afm = st.text_input(
+        "ΑΦΜ Εταιρείας / Πωλητή" if not is_english else "Company / Seller VAT",
+        key="seller_afm_input"
+    )
+    base_date_picked = st.date_input(
+        "Βασική Ημερομηνία Προσφοράς (Πετρόπουλος)" if not is_english else "Base Offer Date (Petropoulos)",
+        value=base_offer_date,
+        key="base_date_picker"
+    )
+    st.session_state["base_offer_date_val"] = base_date_picked
+    offer_date = get_company_offer_date(base_date_picked, region_choice, company)
+    if region_choice == "Αθήνα":
+        day_diff = ATHENS_COMPANY_PRESETS.get(company, {}).get("day_offset", 0)
+        if day_diff != 0:
+            st.caption(f"Ημερομηνία {company}: **{offer_date.strftime('%d/%m/%Y')}** ({day_diff:+d} ημέρες από Πετρόπουλο)")
+        else:
+            st.caption(f"Ημερομηνία {company}: **{offer_date.strftime('%d/%m/%Y')}**")
+
+    petropoulos_stamp_upload = st.file_uploader(
+        "Σφραγίδα Πωλητή (Πετρόπουλος)",
+        type=["png", "jpg", "jpeg"],
+        key="petropoulos_seller_stamp_up"
+    )
+
+if region_choice == "Αθήνα" and company == "Πετρόπουλος":
+    detected_stamp = resolve_petropoulos_seller_stamp(seller_email, petropoulos_stamp_upload)
+    st.caption(
+        f"Σφραγίδα πωλητή ({seller_email or 'χωρίς email'}): "
+        f"{'✅ ' + detected_stamp if detected_stamp else '⏳ Δεν βρέθηκε σφραγίδα — βάλε email ή ανέβασε αρχείο από το πλαϊνό μενού'}"
+    )
 
 with st.expander("⚙️ 2. Επιλογή Προϊόντος, Τιμής, ΦΠΑ & Εξοπλισμού", expanded=True):
     raw_categories = sorted(list(set(item["cat"] for item in database.values())))
@@ -1295,7 +1565,8 @@ with st.expander("⚙️ 2. Επιλογή Προϊόντος, Τιμής, ΦΠ�
             company_gr=company,
             has_front_linkage=has_front_linkage,
             include_extras_block=include_extras_block,
-            is_en=is_english
+            is_en=is_english,
+            region_gr=region_choice
         )
 
         col_p1, col_p2 = st.columns(2)
@@ -1304,15 +1575,34 @@ with st.expander("⚙️ 2. Επιλογή Προϊόντος, Τιμής, ΦΠ�
         with col_p2:
             item_vat_rate = st.selectbox("ΦΠΑ Προϊόντος (%)", [13, 24], index=0)
 
-        custom_desc = st.text_area("Αναλυτική Περιγραφή Μηχανήματος στο PDF", value=auto_desc, height=160)
+        desc_widget_key = f"desc_area_{region_choice}_{company}_{selected_model}_{has_front_linkage}_{include_extras_block}_{is_english}"
+        custom_desc = st.text_area("Αναλυτική Περιγραφή Μηχανήματος στο PDF", value=auto_desc, height=160, key=desc_widget_key)
     else:
         custom_price = 0.0
         item_vat_rate = 13
         custom_desc = ""
         include_ce_line = False
 
-    default_opt_eq = "Υδραυλική τιράντα\nΥδραυλικό ραντάρ\nΑντίβαρα στους πίσω τροχούς"
-    item_optional_equipment = st.text_area("Προαιρετικός Εξοπλισμός για ΑΥΤΟ το προϊόν (ένα σε κάθε γραμμή)", value=default_opt_eq, height=80)
+    preset_labels = list(PRESET_OPTIONAL_EQUIPMENT.keys())
+    selected_preset_label = st.selectbox(
+        "Έτοιμες Επιλογές Προαιρετικού Εξοπλισμού" if not is_english else "Preset Optional Equipment",
+        preset_labels,
+        index=0,
+        key=f"opt_preset_{selected_model}"
+    )
+
+    preset_val = PRESET_OPTIONAL_EQUIPMENT.get(selected_preset_label)
+    opt_eq_area_key = f"opt_eq_area_{selected_model}_{selected_preset_label}"
+    if preset_val is None and opt_eq_area_key not in st.session_state:
+        st.session_state[opt_eq_area_key] = ""
+    elif preset_val is not None and opt_eq_area_key not in st.session_state:
+        st.session_state[opt_eq_area_key] = preset_val
+
+    item_optional_equipment = st.text_area(
+        "Προαιρετικός Εξοπλισμός για ΑΥΤΟ το προϊόν (ένα σε κάθε γραμμή)",
+        height=85,
+        key=opt_eq_area_key
+    )
 
     if st.button("➕ " + ("Add to Quote" if is_english else "Προσθήκη στην Προσφορά")):
         if selected_model:
@@ -1379,7 +1669,11 @@ if st.button("📄 " + ("Generate Summary PDF" if is_english else "Δημιου�
             "address": client_address
         }
         seller_data = {
-            "name": seller_name, "title": seller_title, "email": seller_email, "phone": seller_phone
+            "name": seller_name,
+            "title": seller_title,
+            "email": seller_email,
+            "phone": seller_phone,
+            "afm": seller_afm
         }
 
         p_cfg_run = PARTNER_ASSETS_CONFIG.get(company, {})
@@ -1387,6 +1681,7 @@ if st.button("📄 " + ("Generate Summary PDF" if is_english else "Δημιου�
             "logo": resolve_partner_asset(partner_logo_upload if region_choice == "Θεσσαλονίκη" else None, p_cfg_run.get("logo_candidates", [])),
             "sig": resolve_partner_asset(partner_sig_upload if region_choice == "Θεσσαλονίκη" else None, p_cfg_run.get("sig_candidates", []))
         }
+        petropoulos_stamp_path = resolve_petropoulos_seller_stamp(seller_email, petropoulos_stamp_upload) if company == "Πετρόπουλος" else None
 
         pdf_data = generate_pdf_bytes(
             client_data,
@@ -1396,7 +1691,8 @@ if st.button("📄 " + ("Generate Summary PDF" if is_english else "Δημιου�
             company,
             is_english,
             offer_date,
-            partner_assets=resolved_partner_assets
+            partner_assets=resolved_partner_assets,
+            petropoulos_stamp_path=petropoulos_stamp_path
         )
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         safe_region = "Athens" if region_choice == "Αθήνα" else "Thessaloniki"
