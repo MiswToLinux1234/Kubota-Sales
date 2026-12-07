@@ -1865,13 +1865,14 @@ def generate_pdf_bytes(
             para.drawOn(c, x_pos, y - h)
             y -= (h + 3)
 
-    total_net_all = 0.0
+    vat_pct_int = int(round(vat_rate * 100))
 
     for item in cart_items:
         qty = item["qty"]
         unit_price = item["price"]
-        line_total = qty * unit_price
-        total_net_all += line_total
+        line_net = qty * unit_price
+        line_vat = line_net * vat_rate
+        line_gross = line_net + line_vat
 
         check_space(32)
         c.setFont(font_bld, 10)
@@ -1908,29 +1909,28 @@ def generate_pdf_bytes(
                 if eq_line.strip():
                     draw_wrapped_paragraph(f"• {eq_line.strip()}", 62, width - 112, font_reg, 8.8, 12)
 
-        check_space(20)
+        # --- ΤΙΜΗ + ΦΠΑ ΓΙΑ ΤΟ ΣΥΓΚΕΚΡΙΜΕΝΟ ΠΡΟΪΟΝ ---
+        check_space(34)
         c.setFont(font_reg, 9)
-        c.drawString(50, y, f"{'Τιμή Μονάδας' if not is_english else 'Unit Price'}: {unit_price:,.2f} €")
-        c.setFont(font_bld, 9.5)
-        c.drawRightString(width - 50, y, f"{'Σύνολο Είδους' if not is_english else 'Line Total'}: {line_total:,.2f} €")
+        if not is_english:
+            c.drawString(50, y, f"Τιμή Μονάδας: {unit_price:,.2f} €   |   Καθαρή Αξία: {line_net:,.2f} €")
+            c.drawRightString(width - 50, y, f"+ Φ.Π.Α. {vat_pct_int}%: {line_vat:,.2f} €")
+            y -= 13
+            c.setFont(font_bld, 9.8)
+            c.drawRightString(width - 50, y, f"Αξία Είδους (με Φ.Π.Α. {vat_pct_int}%): {line_gross:,.2f} €")
+        else:
+            c.drawString(50, y, f"Unit Price: {unit_price:,.2f} €   |   Net Value: {line_net:,.2f} €")
+            c.drawRightString(width - 50, y, f"+ VAT {vat_pct_int}%: {line_vat:,.2f} €")
+            y -= 13
+            c.setFont(font_bld, 9.8)
+            c.drawRightString(width - 50, y, f"Item Total (incl. {vat_pct_int}% VAT): {line_gross:,.2f} €")
         y -= 10
 
         draw_company_divider(50, y, width - 50)
         y -= 14
 
-    vat_pct_int = int(round(vat_rate * 100))
-    vat_amount = total_net_all * vat_rate
-    grand_total = total_net_all + vat_amount
-
+    y -= 6
     check_space(80)
-    c.setFont(font_reg, 9.5)
-    c.drawRightString(width - 50, y, f"{'Καθαρή Αξία' if not is_english else 'Net Amount'}: {total_net_all:,.2f} €")
-    y -= 14
-    c.drawRightString(width - 50, y, f"{'Φ.Π.Α.' if not is_english else 'VAT'} {vat_pct_int}%: {vat_amount:,.2f} €")
-    y -= 15
-    c.setFont(font_bld, 11)
-    c.drawRightString(width - 50, y, f"{'ΤΕΛΙΚΟ ΣΥΝΟΛΟ' if not is_english else 'GRAND TOTAL'}: {grand_total:,.2f} €")
-    y -= 22
 
     compliance_line = (
         "Ο ελκυστήρας διαθέτει ελληνική και ευρωπαϊκή έγκριση τύπου και τα παρελκόμενα σήμανση CE. "
@@ -2006,6 +2006,7 @@ def generate_pdf_bytes(
     with open(pdf_filename, "rb") as f:
         pdf_bytes = f.read()
     return pdf_bytes
+
 # ==============================================================================
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
@@ -2205,13 +2206,29 @@ with st.container(border=True):
 with st.container(border=True):
     st.subheader("📋 Λίστα Προσφοράς")
 
+    vat_choice = st.radio(
+        "Συντελεστής Φ.Π.Α. ανά είδος",
+        options=[13, 24],
+        format_func=lambda x: f"{x}%",
+        index=1,
+        horizontal=True,
+        key="vat_rate_choice"
+    )
+    vat_rate = vat_choice / 100.0
+
     if not st.session_state.cart:
         st.write("Δεν έχουν προστεθεί είδη ακόμη.")
     else:
         for idx, c_item in enumerate(st.session_state.cart):
-            c_col1, c_col2, c_col3 = st.columns([5, 2, 1])
+            item_net = c_item["qty"] * c_item["price"]
+            item_vat = item_net * vat_rate
+            item_gross = item_net + item_vat
+            c_col1, c_col2, c_col3 = st.columns([5.5, 1.5, 1])
             with c_col1:
-                st.write(f"**{idx + 1}. {c_item['model']}** — {c_item['qty']} τεμ. × {c_item['price']:,.2f} € = **{c_item['qty'] * c_item['price']:,.2f} €**")
+                st.write(
+                    f"**{idx + 1}. {c_item['model']}** — {c_item['qty']} τεμ. × {c_item['price']:,.2f} € = "
+                    f"**{item_net:,.2f} €** + Φ.Π.Α. {vat_choice}% ({item_vat:,.2f} €) = **{item_gross:,.2f} €**"
+                )
             with c_col2:
                 st.caption(c_item["cat"])
             with c_col3:
@@ -2224,24 +2241,6 @@ with st.container(border=True):
             st.rerun()
 
         st.divider()
-
-        vat_choice = st.radio(
-            "Συντελεστής Φ.Π.Α.",
-            options=[13, 24],
-            format_func=lambda x: f"{x}%",
-            index=1,
-            horizontal=True,
-            key="vat_rate_choice"
-        )
-        vat_rate = vat_choice / 100.0
-
-        preview_net = sum(i["qty"] * i["price"] for i in st.session_state.cart)
-        preview_vat = preview_net * vat_rate
-        preview_grand = preview_net + preview_vat
-        st.caption(
-            f"Καθαρή Αξία: {preview_net:,.2f} €  |  Φ.Π.Α. {vat_choice}%: {preview_vat:,.2f} €  |  "
-            f"Τελικό Σύνολο: {preview_grand:,.2f} €"
-        )
 
         client_payload = {
             "name": client_name.strip() or ("ΠΕΛΑΤΗΣ" if not is_english else "CUSTOMER"),
@@ -2281,3 +2280,4 @@ with st.container(border=True):
             mime="application/pdf",
             type="primary"
         )
+        
