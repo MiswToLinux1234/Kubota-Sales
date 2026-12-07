@@ -183,7 +183,7 @@ database = {
     "M5-092N36-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 94, "price": 67500, "info": "94 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου M5092N36-EC με αψίδα προστασίας εγκεκριμένου τύπου."},
     "M5-112NQ-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 115, "price": 78000, "info": "115 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36 (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-112NQ-EC."},
     "M4063 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 66, "price": 47500, "info": "66 HP - Ηλεκτρο-υδραυλική ρεβέρσα 18/18", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4063 DTH."},
-    "M4073 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 74, "price": 51500, "info": "74 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4073 DTH."},
+    "M4073 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 74, "price": 51500, "info": "74 HP - Ηλεκτρο-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4073 DTH."},
     "M5-092 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M5002 - Stage V", "hp": 94, "price": 64500, "info": "94 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-092 DTH."},
     "M5-112 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M5002 - Stage V", "hp": 107, "price": 65500, "info": "107 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-112 DTH."},
     "M6-121-DTC": {"cat": "Τρακτέρ", "series": "Σειρά M6 - Stage V", "hp": 131, "price": 89000, "info": "131 HP - Κιβώτιο Powershift, Καμπίνα", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M6-121-DTC."},
@@ -1552,7 +1552,7 @@ with st.expander("👤 1. Στοιχεία Πελάτη & Εταιρείας / �
         client_phone = st.text_input("Phone / Τηλέφωνο", value="")
     client_address = st.text_input("Address / Διεύθυνση", value="")
 
-# Συγχρονισμός προεπιλογών όταν αλλάζει η εταιρεία
+# Συγχρονισμός προεπιλογών όταν αλλάζει η εταιρεία (ΠΡΙΝ τη δημιουργία των widgets)
 preset_key = f"{region_choice}_{company}"
 if st.session_state.get("last_company_preset_key") != preset_key:
     st.session_state["last_company_preset_key"] = preset_key
@@ -1564,8 +1564,36 @@ if st.session_state.get("last_company_preset_key") != preset_key:
         st.session_state["seller_phone_input"] = c_preset["seller_phone"]
         st.session_state["seller_afm_input"] = c_preset["seller_afm"]
         st.session_state["petro_email_dropdown"] = "Ελεύθερο email"
+        st.session_state["last_petro_email_opt"] = "Ελεύθερο email"
     elif region_choice == "Θεσσαλονίκη":
         st.session_state["seller_afm_input"] = ""
+
+def on_petro_email_dropdown_change():
+    selected_opt = st.session_state.get("petro_email_dropdown", "Ελεύθερο email")
+    if selected_opt != "Ελεύθερο email":
+        st.session_state["seller_email_input"] = selected_opt
+        p_seller = PETROPOULOS_SELLERS_BY_EMAIL.get(selected_opt, {})
+        if p_seller.get("name"):
+            st.session_state["seller_name_input"] = p_seller["name"]
+        if p_seller.get("title"):
+            st.session_state["seller_title_input"] = p_seller["title"]
+        if p_seller.get("phone"):
+            st.session_state["seller_phone_input"] = p_seller["phone"]
+        st.session_state["last_typed_petro_email"] = selected_opt.strip().lower()
+
+# Έλεγχος πληκτρολογημένου email ΠΡΙΝ τη δημιουργία των widgets
+if region_choice == "Αθήνα" and company == "Πετρόπουλος":
+    current_typed_email = (st.session_state.get("seller_email_input", "") or "").strip().lower()
+    if current_typed_email in PETROPOULOS_SELLERS_BY_EMAIL and st.session_state.get("last_typed_petro_email") != current_typed_email:
+        st.session_state["last_typed_petro_email"] = current_typed_email
+        p_seller_typed = PETROPOULOS_SELLERS_BY_EMAIL[current_typed_email]
+        if p_seller_typed.get("name"):
+            st.session_state["seller_name_input"] = p_seller_typed["name"]
+        if p_seller_typed.get("title"):
+            st.session_state["seller_title_input"] = p_seller_typed["title"]
+        if p_seller_typed.get("phone"):
+            st.session_state["seller_phone_input"] = p_seller_typed["phone"]
+        st.session_state["petro_email_dropdown"] = current_typed_email
 
 base_offer_date = st.session_state.get("base_offer_date_val", datetime.today().date())
 
@@ -1574,22 +1602,12 @@ with st.sidebar:
 
     if region_choice == "Αθήνα" and company == "Πετρόπουλος":
         petro_email_options = ["Ελεύθερο email"] + list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
-        selected_petro_email_opt = st.selectbox(
+        st.selectbox(
             "Email Πωλητή Πετρόπουλου",
             petro_email_options,
-            key="petro_email_dropdown"
+            key="petro_email_dropdown",
+            on_change=on_petro_email_dropdown_change
         )
-        if st.session_state.get("last_petro_email_opt") != selected_petro_email_opt:
-            st.session_state["last_petro_email_opt"] = selected_petro_email_opt
-            if selected_petro_email_opt != "Ελεύθερο email":
-                st.session_state["seller_email_input"] = selected_petro_email_opt
-                p_seller = PETROPOULOS_SELLERS_BY_EMAIL.get(selected_petro_email_opt, {})
-                if p_seller.get("name"):
-                    st.session_state["seller_name_input"] = p_seller["name"]
-                if p_seller.get("title"):
-                    st.session_state["seller_title_input"] = p_seller["title"]
-                if p_seller.get("phone"):
-                    st.session_state["seller_phone_input"] = p_seller["phone"]
 
     seller_name = st.text_input(
         "Ονοματεπώνυμο Πωλητή" if not is_english else "Salesperson Name",
@@ -1603,20 +1621,6 @@ with st.sidebar:
         "Email Πωλητή" if not is_english else "Salesperson Email",
         key="seller_email_input"
     )
-
-    # Αν ο χρήστης πληκτρολογήσει απευθείας γνωστό email πωλητή Πετρόπουλου
-    if region_choice == "Αθήνα" and company == "Πετρόπουλος":
-        typed_email_clean = (seller_email or "").strip().lower()
-        if typed_email_clean in PETROPOULOS_SELLERS_BY_EMAIL and st.session_state.get("last_typed_petro_email") != typed_email_clean:
-            st.session_state["last_typed_petro_email"] = typed_email_clean
-            p_seller_typed = PETROPOULOS_SELLERS_BY_EMAIL[typed_email_clean]
-            if p_seller_typed.get("name"):
-                st.session_state["seller_name_input"] = p_seller_typed["name"]
-            if p_seller_typed.get("title"):
-                st.session_state["seller_title_input"] = p_seller_typed["title"]
-            if p_seller_typed.get("phone"):
-                st.session_state["seller_phone_input"] = p_seller_typed["phone"]
-
     seller_phone = st.text_input(
         "Τηλέφωνο / Κινητό Πωλητή" if not is_english else "Salesperson Mobile/Phone",
         key="seller_phone_input"
