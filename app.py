@@ -1849,7 +1849,7 @@ def generate_pdf_bytes(
         for p_idx, p_text in enumerate(paragraphs):
             clean_p = p_text.strip()
             if not clean_p:
-                y -= leading_sz * 0.5
+                y -= leading_sz * 0.6
                 continue
             style = ParagraphStyle(
                 name=f'CustomStyle_{font_name}_{font_sz}_{page_num}_{p_idx}',
@@ -1861,9 +1861,9 @@ def generate_pdf_bytes(
             )
             para = Paragraph(clean_p, style)
             w, h = para.wrap(width_avail, height)
-            check_space(h + 4)
+            check_space(h + 8)
             para.drawOn(c, x_pos, y - h)
-            y -= (h + 3)
+            y -= (h + 8)
 
     vat_pct_int = int(round(vat_rate * 100))
 
@@ -1874,7 +1874,7 @@ def generate_pdf_bytes(
         line_vat = line_net * vat_rate
         line_gross = line_net + line_vat
 
-        check_space(32)
+        check_space(36)
         c.setFont(font_bld, 10)
         cat_label = item.get("cat", "")
         if is_english:
@@ -1894,43 +1894,45 @@ def generate_pdf_bytes(
         item_title = f"{cat_label} {item['model']}" if cat_label else item['model']
         c.drawString(50, y, item_title)
         c.drawRightString(width - 50, y, f"{qty} {'τεμ.' if not is_english else 'pcs'}")
-        y -= 14
+        y -= 16
 
-        draw_wrapped_paragraph(item["desc"], 50, width - 100, font_reg, 9, 12.5)
+        draw_wrapped_paragraph(item["desc"], 50, width - 100, font_reg, 9, 13.5)
 
         if item.get("opt_eq"):
+            y -= 4
             opt_title = "Προαιρετικός Εξοπλισμός:" if not is_english else "Optional Equipment:"
-            check_space(16)
+            check_space(18)
             c.setFont(font_bld, 9)
             c.drawString(50, y, opt_title)
-            y -= 13
+            y -= 14
 
             for eq_line in item["opt_eq"].split('\n'):
                 if eq_line.strip():
-                    draw_wrapped_paragraph(f"• {eq_line.strip()}", 62, width - 112, font_reg, 8.8, 12)
+                    draw_wrapped_paragraph(f"• {eq_line.strip()}", 62, width - 112, font_reg, 8.8, 12.5)
 
-        # --- ΤΙΜΗ + ΦΠΑ ΓΙΑ ΤΟ ΣΥΓΚΕΚΡΙΜΕΝΟ ΠΡΟΪΟΝ ---
-        check_space(34)
+        # --- ΚΑΘΑΡΟ ΚΕΝΟ ΠΡΙΝ ΤΗΝ ΤΙΜΗ & ΦΠΑ ---
+        y -= 8
+        check_space(38)
         c.setFont(font_reg, 9)
         if not is_english:
             c.drawString(50, y, f"Τιμή Μονάδας: {unit_price:,.2f} €   |   Καθαρή Αξία: {line_net:,.2f} €")
             c.drawRightString(width - 50, y, f"+ Φ.Π.Α. {vat_pct_int}%: {line_vat:,.2f} €")
-            y -= 13
+            y -= 15
             c.setFont(font_bld, 9.8)
             c.drawRightString(width - 50, y, f"Αξία Είδους (με Φ.Π.Α. {vat_pct_int}%): {line_gross:,.2f} €")
         else:
             c.drawString(50, y, f"Unit Price: {unit_price:,.2f} €   |   Net Value: {line_net:,.2f} €")
             c.drawRightString(width - 50, y, f"+ VAT {vat_pct_int}%: {line_vat:,.2f} €")
-            y -= 13
+            y -= 15
             c.setFont(font_bld, 9.8)
             c.drawRightString(width - 50, y, f"Item Total (incl. {vat_pct_int}% VAT): {line_gross:,.2f} €")
-        y -= 10
+        y -= 12
 
         draw_company_divider(50, y, width - 50)
-        y -= 14
+        y -= 16
 
     y -= 6
-    check_space(80)
+    check_space(70)
 
     compliance_line = (
         "Ο ελκυστήρας διαθέτει ελληνική και ευρωπαϊκή έγκριση τύπου και τα παρελκόμενα σήμανση CE. "
@@ -1939,26 +1941,9 @@ def generate_pdf_bytes(
         "The tractor has Greek and European type approval and the implements carry CE marking. "
         "All offered machinery complies with applicable Greek and European legislation."
     )
-    draw_wrapped_paragraph(compliance_line, 50, width - 100, font_reg, 8.5, 11.5)
-    y -= 6
+    draw_wrapped_paragraph(compliance_line, 50, width - 100, font_reg, 8.5, 12.0)
 
-    terms_lines = (
-        [
-            "Πληρωμή: Μετρητοίς ή με τραπεζική χρηματοδότηση κατόπιν συμφωνίας.",
-            "Παράδοση: Κατόπιν συνεννόησης στις εγκαταστάσεις μας ή στον χώρο σας.",
-            "Ισχύς Προσφοράς: 15 ημέρες από την ημερομηνία έκδοσης."
-        ]
-        if not is_english else
-        [
-            "Payment: Cash or bank financing upon agreement.",
-            "Delivery: Upon arrangement at our premises or customer site.",
-            "Offer Validity: 15 days from issue date."
-        ]
-    )
-    for t_line in terms_lines:
-        draw_wrapped_paragraph(t_line, 50, width - 100, font_reg, 8.5, 11.5)
-
-    y -= 14
+    y -= 16
     check_space(85)
 
     if is_thessaloniki:
@@ -1972,7 +1957,6 @@ def generate_pdf_bytes(
             c.setFont(font_reg, 8.5)
             c.drawRightString(width - 50, y, seller_data['title'])
     elif company == "Σούρτζης":
-        # ΣΦΡΑΓΙΔΑ / ΥΠΟΓΡΑΦΗ ΚΑΤΩ ΑΡΙΣΤΕΡΑ
         sourtzis_sig = _find_first_asset([
             "sourtzis ypografh.jpg",
             "sourtzis_ypografh.jpg",
@@ -2006,7 +1990,6 @@ def generate_pdf_bytes(
     with open(pdf_filename, "rb") as f:
         pdf_bytes = f.read()
     return pdf_bytes
-
 # ==============================================================================
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
@@ -2280,4 +2263,4 @@ with st.container(border=True):
             mime="application/pdf",
             type="primary"
         )
-        
+
