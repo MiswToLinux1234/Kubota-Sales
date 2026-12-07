@@ -17,6 +17,8 @@ st.set_page_config(page_title="Σύστημα Προσφορών Kubota", page_i
 lang_option = st.selectbox("Επιλογή Γλώσσας / Language", ["Ελληνικά", "English"])
 is_english = (lang_option == "English")
 
+PETROPOULOS_COMMON_AFM = "094043269"
+
 # --- ΠΡΟΕΠΙΛΟΓΕΣ ΕΤΑΙΡΕΙΩΝ ΑΘΗΝΑΣ (ΣΤΟΙΧΕΙΑ ΠΩΛΗΤΗ, ΑΦΜ & ΗΜΕΡΟΜΗΝΙΑ ΣΕ ΣΧΕΣΗ ΜΕ ΠΕΤΡΟΠΟΥΛΟ) ---
 ATHENS_COMPANY_PRESETS = {
     "Πετρόπουλος": {
@@ -24,7 +26,7 @@ ATHENS_COMPANY_PRESETS = {
         "seller_title": "",
         "seller_email": "",
         "seller_phone": "",
-        "seller_afm": "",
+        "seller_afm": PETROPOULOS_COMMON_AFM,
         "day_offset": 0,
     },
     "Φίλης": {
@@ -47,24 +49,48 @@ ATHENS_COMPANY_PRESETS = {
 
 # --- ΠΩΛΗΤΕΣ ΠΕΤΡΟΠΟΥΛΟΥ ΑΝΑ EMAIL ---
 PETROPOULOS_SELLERS_BY_EMAIL = {
-    "nikitasb@petropoulos.com": {
-        "name": "ΝΙΚΉΤΑΣ ΜΠ'ΑΡΛΑΣ",
-        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΉΣΕΩΝ",
-        "phone": "6947310772",
-        "stamps": [
-            "nikitasb_sig.jpg", "nikitasb_sig.jpeg", "nikitasb_sig.png",
-            "nikitasb_stamp.jpg", "nikitasb_stamp.png", "nikitasb.jpg", "nikitasb.png"
-        ],
-    },
     "nikolaosp@petropoulos.com": {
-        "name": "",
-        "title": "",
-        "phone": "",
+        "name": "ΝΙΚΟΛΑΣ ΠΑΝΤΕΛΕΗΜΟΝΙΤΗΣ",
+        "title": "ΔΙΕΥΘΥΝΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "6955187302",
+        "afm": PETROPOULOS_COMMON_AFM,
         "stamps": [
             "nikolaosp_sig.jpg", "nikolaosp_sig.png",
             "nikolaosp_stamp.png", "nikolaosp_stamp.jpg",
             "stamp_nikolaosp.png", "stamp_nikolaosp.jpg",
             "nikolaosp.png", "nikolaosp.jpg"
+        ],
+    },
+    "nikitasb@petropoulos.com": {
+        "name": "ΝΙΚΗΤΑΣ ΜΠΑΡΛΑΣ",
+        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "6947310772",
+        "afm": PETROPOULOS_COMMON_AFM,
+        "stamps": [
+            "nikitasb_sig.jpg", "nikitasb_sig.jpeg", "nikitasb_sig.png",
+            "nikitasb_stamp.jpg", "nikitasb_stamp.png", "nikitasb.jpg", "nikitasb.png"
+        ],
+    },
+    "georgex@petropoulos.com": {
+        "name": "ΓΙΩΡΓΟΣ ΞΕΝΟΣ",
+        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "6949653238",
+        "afm": PETROPOULOS_COMMON_AFM,
+        "stamps": [
+            "georgex_sig.jpg", "georgex_sig.jpeg", "georgex_sig.png",
+            "georgex_stamp.jpg", "georgex_stamp.png", "georgex.jpg", "georgex.png"
+        ],
+    },
+    "th.tsapralis@petropoulos.com": {
+        "name": "Θάνος Τσαπραλης",
+        "title": "ΥΠΟΣΤΗΡΙΞΗ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "6940564995",
+        "afm": PETROPOULOS_COMMON_AFM,
+        "stamps": [
+            "th.tsapralis_sig.jpg", "th.tsapralis_sig.jpeg", "th.tsapralis_sig.png",
+            "th_tsapralis_sig.jpg", "th_tsapralis_sig.png",
+            "th.tsapralis_stamp.jpg", "th.tsapralis_stamp.png",
+            "th.tsapralis.jpg", "th.tsapralis.png"
         ],
     },
 }
@@ -268,7 +294,7 @@ database = {
         )
     },
 
-    # --- 8. ΚΑΤΑΣΤΡΟΦΕΙΣ ASTRAS (ΕΙΚΟΝΕΣ 1-16) ---
+    # --- 8. ΚΑΤΑΣΤΡΟΦΕΙΣ ASTRAS ---
     "FEET -0.80/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2460.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 0.8m (Ολικό 0.95m) — 18-20 HP — 8 Σφυριά — 170 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -0.80/S-B."},
     "FEET -0.90/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2537.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 0.9m (Ολικό 1.05m) — 18-20 HP — 8 Σφυριά — 180 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -0.90/S-B."},
     "FEET -1.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2614.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.0m (Ολικό 1.15m) — 18-20 HP — 12 Σφυριά — 190 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.00/S-B."},
@@ -348,7 +374,7 @@ database = {
     "FETO -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "30-35", "price": 5238.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 460 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.50/M-L."},
     "FETO -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "35-40", "price": 5353.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 500 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.60/M-L."},
     "FETO -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "45-50", "price": 5613.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 530 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.80/M-L."},
-    "FETO -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "50-60", "price": 5843.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.75m (Ολικό 2.15m) — 50-60 HP — 32 Σφυριά — 580 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -2.00/M-L."},
+    "FETO -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "50-60", "price": 5843.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 32 Σφυριά — 580 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -2.00/M-L."},
 
     "FET -1.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "18-20", "price": 3399.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 8 Σφυριά — 270 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.00/S-B."},
     "FET -1.10/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "20-22", "price": 3514.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 8 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.10/S-B."},
@@ -1528,7 +1554,7 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
                 footer_txt = p_cfg["footer_en"] if is_english else p_cfg["footer_gr"]
                 c.drawString(50, 32, footer_txt)
             elif company == "Πετρόπουλος":
-                c.drawString(50, 32, "Πέτρος Πετρόπουλος ΑΕΒΕ   |   Ιερά Οδός 96-104, 10447 Αθήνα   |   Τηλ: 2103499200   |   ΑΦΜ: 094043269")
+                c.drawString(50, 32, f"Πέτρος Πετρόπουλος ΑΕΒΕ   |   Ιερά Οδός 96-104, 10447 Αθήνα   |   Τηλ: 2103499200   |   ΑΦΜ: {company_afm}")
             elif company == "Φίλης":
                 afm_txt = f" | ΑΦΜ: {company_afm}" if company_afm else ""
                 c.drawString(50, 32, (f"Φίλης Βασίλειος — Εμπορία Αγροτικού Εξοπλισμού{afm_txt}" if not is_english else f"Vasileios Filis — Agricultural Equipment{afm_txt}"))
@@ -1570,579 +1596,452 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
             c.restoreState()
 
         c.setFont(font_bld, 9.5)
-        c.drawString(62, height - 110, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CLIENT DETAILS")
-        c.setFont(font_reg, 8.8)
-        c.drawString(62, height - 124, f"{'Πελάτης' if not is_english else 'Client'}: {client_data['name'].upper()}")
-        c.drawString(62, height - 137, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data['address'].upper()}")
-        c.drawString(320, height - 124, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
-        c.drawString(320, height - 137, f"{'Τηλ' if not is_english else 'Tel'}: {client_data['phone_client']} | {'Επ.' if not is_english else 'Prof.'}: {client_data['profession'].upper()}")
-
+        c.drawString(62, height - 114, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
+        c.setFont(font_reg, 9)
+        if client_data['address']:
+            c.drawString(62, height - 129, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
+        if client_data['afm']:
+            c.drawString(62, height - 144, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
         y = height - 172
-        c.saveState()
-        c.setFont(font_bld, 11.5)
-        c.setFillColorRGB(r, g, b)
-        c.drawString(50, y, "ΠΡΟΤΑΣΗ ΕΞΟΠΛΙΣΜΟΥ" if not is_english else "EQUIPMENT PROPOSAL")
-        c.restoreState()
-        y -= 17
-        c.setFont(font_reg, 9)
-        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
-        y -= 13
-        c.drawString(50, y, "Παρακάτω σας παρουσιάζουμε την πρόταση εξοπλισμού:" if not is_english else "Below is our equipment proposal:")
-        y -= 16
-
-    elif company == "Σούρτζης":
-        c.setFont(font_bld, 10)
-        c.drawString(50, height - 104, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CLIENT DETAILS")
-        c.setFont(font_reg, 9)
-        c.drawString(50, height - 120, f"Πελάτης: {client_data['name'].upper()}" if not is_english else f"Client: {client_data['name'].upper()}")
-        c.drawString(50, height - 134, f"Διεύθυνση: {client_data['address'].upper()}" if not is_english else f"Address: {client_data['address'].upper()}")
-        c.drawString(310, height - 120, f"ΑΦΜ: {client_data['afm']}" if not is_english else f"VAT: {client_data['afm']}")
-        c.drawString(310, height - 134, f"Τηλ: {client_data['phone_client']}  |  Επάγγελμα: {client_data['profession'].upper()}" if not is_english else f"Tel: {client_data['phone_client']}  |  Prof.: {client_data['profession'].upper()}")
-
-        c.saveState()
-        c.setStrokeColorRGB(0.80, 0.15, 0.05)
-        c.setLineWidth(1)
-        c.line(50, height - 144, width - 50, height - 144)
-        c.restoreState()
-
-        y = height - 162
-        c.setFont(font_bld, 11)
-        c.drawString(50, y, "ΠΡΟΣΦΟΡΑ ΜΗΧΑΝΗΜΑΤΟΣ" if not is_english else "EQUIPMENT QUOTATION")
-        y -= 18
-        c.setFont(font_reg, 9)
-        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
-        y -= 14
-        c.drawString(50, y, "Σας ευχαριστούμε για το ενδιαφέρον σας και σας υποβάλλουμε την προσφορά μας:" if not is_english else "Thank you for your interest. Please find our offer below:")
-        y -= 16
 
     elif company == "Φίλης":
         c.saveState()
         c.setFillColorRGB(0.95, 0.97, 1.0)
-        c.rect(50, height - 148, width - 100, 56, stroke=0, fill=1)
+        c.rect(50, height - 148, width - 100, 54, stroke=0, fill=1)
         c.setStrokeColorRGB(0.08, 0.24, 0.48)
-        c.setLineWidth(1)
-        c.rect(50, height - 148, width - 100, 56, stroke=1, fill=0)
+        c.setLineWidth(1.0)
+        c.rect(50, height - 148, width - 100, 54, stroke=1, fill=0)
         c.restoreState()
 
         c.setFont(font_bld, 9.5)
-        c.drawString(60, height - 104, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CLIENT DETAILS")
-        c.setFont(font_reg, 8.8)
-        c.drawString(60, height - 118, f"{'Πελάτης' if not is_english else 'Client'}: {client_data['name'].upper()}")
-        c.drawString(60, height - 131, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data['address'].upper()}")
-        c.drawString(320, height - 118, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
-        c.drawString(320, height - 131, f"{'Τηλ' if not is_english else 'Tel'}: {client_data['phone_client']} | {'Επ.' if not is_english else 'Prof.'}: {client_data['profession'].upper()}")
-
-        y = height - 166
-        c.setFont(font_bld, 11.5)
-        c.drawString(50, y, "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ" if not is_english else "COMMERCIAL OFFER")
-        y -= 17
+        c.drawString(60, height - 110, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
         c.setFont(font_reg, 9)
-        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
-        y -= 13
-        c.drawString(50, y, "Παρακάτω ακολουθεί η αναλυτική προσφορά μας:" if not is_english else "Please find our detailed offer below:")
-        y -= 16
+        if client_data['address']:
+            c.drawString(60, height - 125, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
+        if client_data['afm']:
+            c.drawString(60, height - 140, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
+        y = height - 166
+
+    elif company == "Σούρτζης":
+        c.saveState()
+        c.setStrokeColorRGB(0.80, 0.15, 0.05)
+        c.setLineWidth(0.9)
+        c.line(50, height - 96, width - 50, height - 96)
+        c.line(50, height - 148, width - 50, height - 148)
+        c.restoreState()
+
+        c.setFont(font_bld, 9.5)
+        c.drawString(55, height - 110, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
+        c.setFont(font_reg, 9)
+        if client_data['address']:
+            c.drawString(55, height - 125, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
+        if client_data['afm']:
+            c.drawString(55, height - 140, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
+        y = height - 166
 
     else:  # Πετρόπουλος
+        c.setFont(font_bld, 9.5)
+        c.drawString(50, height - 96, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
         c.setFont(font_reg, 9)
-        c.drawString(50, height - 100, f"ΠΡΟΣ: {client_data['name'].upper()}" if not is_english else f"TO: {client_data['name'].upper()}")
-        c.drawString(50, height - 114, f"ΔΙΕΥΘΥΝΣΗ: {client_data['address'].upper()}" if not is_english else f"ADDRESS: {client_data['address'].upper()}")
-        c.drawString(50, height - 128, f"Α.Φ.Μ.: {client_data['afm']}" if not is_english else f"VAT No.: {client_data['afm']}")
-        c.drawString(300, height - 114, f"ΤΗΛΕΦΩΝΟ: {client_data['phone_client']}" if not is_english else f"PHONE: {client_data['phone_client']}")
-        c.drawString(300, height - 128, f"ΕΠΑΓΓΕΛΜΑ: {client_data['profession'].upper()}" if not is_english else f"PROFESSION: {client_data['profession'].upper()}")
+        c.drawString(50, height - 111, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
+        c.drawString(50, height - 126, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
+        y = height - 148
 
-        y = height - 150
-        c.setFont(font_bld, 12)
-        c.drawString(50, y, "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER")
-        y -= 18
-        c.setFont(font_reg, 9)
-        c.drawString(50, y, f"Αξιότιμε/η κύριε/κυρία {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
-        y -= 14
-        c.drawString(50, y, "Σε συνέχεια της επικοινωνίας μας, σας υποβάλλουμε την παρακάτω προσφορά:" if not is_english else "Following our communication, we submit the following offer:")
-        y -= 16
+    c.setFont(font_bld, 12)
+    title_str = "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER"
+    c.drawCentredString(width / 2.0, y, title_str)
+    title_w = c.stringWidth(title_str, font_bld, 12)
+    c.setLineWidth(1.0)
+    c.line((width / 2.0) - (title_w / 2.0), y - 2, (width / 2.0) + (title_w / 2.0), y - 2)
+    y -= 26
 
-    bottom_limit = 92 if company == "Σούρτζης" else 56
+    bottom_limit = 96 if company == "Σούρτζης" else 62
 
-    style_desc = ParagraphStyle(
-        name="DescStyle",
-        fontName=font_reg,
-        fontSize=9,
-        leading=12,
-        alignment=TA_LEFT
-    )
-
-    style_opt = ParagraphStyle(
-        name="OptStyle",
-        fontName=font_reg,
-        fontSize=8.5,
-        leading=11,
-        alignment=TA_LEFT
-    )
-
-    total_net_value = 0.0
-
-    for idx, item in enumerate(cart_items):
-        m_key = item["model"]
-        data = item["data"]
-        qty = item["qty"]
-        unit_price = item["unit_price"]
-        custom_desc = item["custom_desc"]
-        optional_eq = item["optional_eq"]
-        opt_price = item["opt_price"]
-
-        line_net = (unit_price + opt_price) * qty
-        total_net_value += line_net
-
-        needed_h = 44
-        if custom_desc:
-            p_temp = Paragraph(custom_desc.replace("\n", "<br/>"), style_desc)
-            _, h_desc = p_temp.wrap(width - 100, height)
-            needed_h += h_desc + 10
-
-        if optional_eq:
-            opt_title_txt = ("<b>Προαιρετικός εξοπλισμός:</b><br/>" if not is_english else "<b>Optional equipment:</b><br/>") + optional_eq.replace("\n", "<br/>")
-            p_opt_temp = Paragraph(opt_title_txt, style_opt)
-            _, h_opt = p_opt_temp.wrap(width - 110, height)
-            needed_h += h_opt + 14
-
+    def check_space(needed_h):
+        nonlocal y, page_num
         if y - needed_h < bottom_limit:
             c.showPage()
             page_num += 1
             draw_header_footer()
-            y = height - 56
+            y = height - 60
 
-        if is_thessaloniki and p_cfg:
-            r, g, b = p_cfg["color_rgb"]
-            c.saveState()
-            c.setFillColorRGB(r, g, b)
-            c.rect(50, y - 13, width - 100, 17, stroke=0, fill=1)
-            c.setFillColorRGB(1, 1, 1)
-            c.setFont(font_bld, 9)
-            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
-            c.drawString(56, y - 8, title_line)
-            c.restoreState()
-            y -= 22
-        elif company == "Σούρτζης":
-            c.saveState()
-            c.setFillColorRGB(0.98, 0.94, 0.93)
-            c.rect(50, y - 13, width - 100, 17, stroke=0, fill=1)
-            c.setStrokeColorRGB(0.80, 0.15, 0.05)
-            c.setLineWidth(0.7)
-            c.rect(50, y - 13, width - 100, 17, stroke=1, fill=0)
-            c.setFillColorRGB(0.65, 0.10, 0.03)
-            c.setFont(font_bld, 9)
-            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
-            c.drawString(56, y - 8, title_line)
-            c.restoreState()
-            y -= 22
-        elif company == "Φίλης":
-            c.saveState()
-            c.setFillColorRGB(0.91, 0.94, 0.98)
-            c.rect(50, y - 13, width - 100, 17, stroke=0, fill=1)
-            c.setFillColorRGB(0.08, 0.24, 0.48)
-            c.setFont(font_bld, 9)
-            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
-            c.drawString(56, y - 8, title_line)
-            c.restoreState()
-            y -= 22
-        else:
-            c.setFont(font_bld, 9.5)
-            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
-            c.drawString(50, y, title_line)
-            y -= 14
+    def draw_wrapped_paragraph(text_str, x_pos, width_avail, font_name, font_sz, leading_sz):
+        nonlocal y, page_num
+        paragraphs = text_str.split('\n')
+        for p_idx, p_text in enumerate(paragraphs):
+            clean_p = p_text.strip()
+            if not clean_p:
+                y -= leading_sz * 0.5
+                continue
+            style = ParagraphStyle(
+                name=f'CustomStyle_{font_name}_{font_sz}_{page_num}_{p_idx}',
+                fontName=font_name,
+                fontSize=font_sz,
+                leading=leading_sz,
+                alignment=TA_LEFT,
+                textColor=(0, 0, 0)
+            )
+            para = Paragraph(clean_p, style)
+            w, h = para.wrap(width_avail, height)
+            check_space(h + 4)
+            para.drawOn(c, x_pos, y - h)
+            y -= (h + 3)
 
-        if custom_desc:
-            p = Paragraph(custom_desc.replace("\n", "<br/>"), style_desc)
-            w_p, h_p = p.wrap(width - 100, height)
-            if y - h_p < bottom_limit:
-                c.showPage()
-                page_num += 1
-                draw_header_footer()
-                y = height - 56
-            p.drawOn(c, 50, y - h_p)
-            y -= (h_p + 6)
+    total_net_all = 0.0
 
-        if optional_eq:
-            opt_title_txt = ("<b>Προαιρετικός εξοπλισμός:</b><br/>" if not is_english else "<b>Optional equipment:</b><br/>") + optional_eq.replace("\n", "<br/>")
-            p_opt = Paragraph(opt_title_txt, style_opt)
-            w_o, h_o = p_opt.wrap(width - 110, height)
-            if y - h_o - 8 < bottom_limit:
-                c.showPage()
-                page_num += 1
-                draw_header_footer()
-                y = height - 56
-            p_opt.drawOn(c, 56, y - h_o)
-            y -= (h_o + 4)
+    for item in cart_items:
+        qty = item["qty"]
+        unit_price = item["price"]
+        line_total = qty * unit_price
+        total_net_all += line_total
 
-            if opt_price > 0:
-                c.setFont(font_bld, 8.5)
-                opt_cost_txt = (
-                    f"Κόστος προαιρετικού εξοπλισμού: {opt_price:,.2f} €"
-                    if not is_english else
-                    f"Optional equipment cost: {opt_price:,.2f} €"
-                )
-                c.drawString(56, y - 10, opt_cost_txt)
-                y -= 14
+        check_space(32)
+        c.setFont(font_bld, 10)
+        cat_label = item.get("cat", "")
+        if is_english:
+            cat_map_en = {
+                "Τρακτέρ": "TRACTOR",
+                "Χωματουργικό": "EXCAVATOR",
+                "Μανέζ Λοζάνο": "SPRAYER",
+                "Νιούμπο": "MULCHER",
+                "Κοπροδιανομείς ID DAVID": "MANURE SPREADER",
+                "Τρυγητικές Μηχανές": "GRAPE HARVESTER",
+                "Καταστροφείς Astras": "ASTRAS MULCHER",
+            }
+            cat_label = cat_map_en.get(cat_label, cat_label.upper())
 
-        c.setFont(font_bld, 9)
-        sub_txt = (
-            f"Σύνολο γραμμής (καθαρή αξία): {line_net:,.2f} €"
-            if not is_english else
-            f"Line total (net amount): {line_net:,.2f} €"
-        )
-        c.drawRightString(width - 50, y - 10, sub_txt)
-        y -= 22
-        draw_company_divider(50, y + 6, width - 50)
-        y -= 8
-
-    vat_rate = 0.24
-    vat_amount = total_net_value * vat_rate
-    total_gross_value = total_net_value + vat_amount
-
-    summary_needed = 115
-    if y - summary_needed < bottom_limit:
-        c.showPage()
-        page_num += 1
-        draw_header_footer()
-        y = height - 56
-
-    y -= 6
-    c.setFont(font_bld, 9.5)
-    if not is_english:
-        c.drawRightString(width - 50, y, f"Καθαρή Αξία: {total_net_value:,.2f} €")
+        item_title = f"{cat_label} {item['model']}" if cat_label else item['model']
+        c.drawString(50, y, item_title)
+        c.drawRightString(width - 50, y, f"{qty} {'τεμ.' if not is_english else 'pcs'}")
         y -= 14
-        c.drawRightString(width - 50, y, f"Φ.Π.Α. (24%): {vat_amount:,.2f} €")
-        y -= 15
-        c.setFont(font_bld, 10.5)
-        c.drawRightString(width - 50, y, f"Συνολική Αξία (με Φ.Π.Α.): {total_gross_value:,.2f} €")
-    else:
-        c.drawRightString(width - 50, y, f"Net Amount: {total_net_value:,.2f} €")
-        y -= 14
-        c.drawRightString(width - 50, y, f"VAT (24%): {vat_amount:,.2f} €")
-        y -= 15
-        c.setFont(font_bld, 10.5)
-        c.drawRightString(width - 50, y, f"Total Amount (incl. VAT): {total_gross_value:,.2f} €")
 
+        draw_wrapped_paragraph(item["desc"], 50, width - 100, font_reg, 9, 12.5)
+
+        if item.get("opt_eq"):
+            opt_title = "Προαιρετικός Εξοπλισμός:" if not is_english else "Optional Equipment:"
+            check_space(16)
+            c.setFont(font_bld, 9)
+            c.drawString(50, y, opt_title)
+            y -= 13
+
+            for eq_line in item["opt_eq"].split('\n'):
+                if eq_line.strip():
+                    draw_wrapped_paragraph(f"• {eq_line.strip()}", 62, width - 112, font_reg, 8.8, 12)
+
+        check_space(20)
+        c.setFont(font_reg, 9)
+        c.drawString(50, y, f"{'Τιμή Μονάδας' if not is_english else 'Unit Price'}: {unit_price:,.2f} €")
+        c.setFont(font_bld, 9.5)
+        c.drawRightString(width - 50, y, f"{'Σύνολο Είδους' if not is_english else 'Line Total'}: {line_total:,.2f} €")
+        y -= 10
+
+        draw_company_divider(50, y, width - 50)
+        y -= 14
+
+    vat_amount = total_net_all * 0.24
+    grand_total = total_net_all + vat_amount
+
+    check_space(80)
+    c.setFont(font_reg, 9.5)
+    c.drawRightString(width - 50, y, f"{'Καθαρή Αξία' if not is_english else 'Net Amount'}: {total_net_all:,.2f} €")
+    y -= 14
+    c.drawRightString(width - 50, y, f"{'Φ.Π.Α. 24%' if not is_english else 'VAT 24%'}: {vat_amount:,.2f} €")
+    y -= 15
+    c.setFont(font_bld, 11)
+    c.drawRightString(width - 50, y, f"{'ΤΕΛΙΚΟ ΣΥΝΟΛΟ' if not is_english else 'GRAND TOTAL'}: {grand_total:,.2f} €")
     y -= 24
 
-    c.setFont(font_reg, 8.5)
     terms_lines = (
         [
-            "Όροι Προσφοράς:",
-            "- Ισχύς προσφοράς: 15 ημέρες.",
-            "- Οι αναγραφόμενες τιμές δεν περιλαμβάνουν Φ.Π.Α. (εκτός όπου αναφέρεται το τελικό σύνολο με Φ.Π.Α.).",
-            "- Χρόνος παράδοσης: κατόπιν συνεννόησης / διαθεσιμότητας."
+            "Πληρωμή: Μετρητοίς ή με τραπεζική χρηματοδότηση κατόπιν συμφωνίας.",
+            "Παράδοση: Κατόπιν συνεννόησης στις εγκαταστάσεις μας ή στον χώρο σας.",
+            "Ισχύς Προσφοράς: 15 ημέρες από την ημερομηνία έκδοσης."
         ]
         if not is_english else
         [
-            "Offer Terms:",
-            "- Offer validity: 15 days.",
-            "- Prices exclude VAT (except where total including VAT is explicitly stated).",
-            "- Delivery time: upon arrangement / stock availability."
+            "Payment: Cash or bank financing upon agreement.",
+            "Delivery: Upon arrangement at our premises or customer site.",
+            "Offer Validity: 15 days from issue date."
         ]
     )
-
     for t_line in terms_lines:
-        if y - 12 < bottom_limit:
-            c.showPage()
-            page_num += 1
-            draw_header_footer()
-            y = height - 56
-        c.drawString(50, y, t_line)
-        y -= 12
+        draw_wrapped_paragraph(t_line, 50, width - 100, font_reg, 8.5, 11.5)
 
     y -= 14
-    if y - 55 < bottom_limit:
-        c.showPage()
-        page_num += 1
-        draw_header_footer()
-        y = height - 56
+    check_space(85)
 
-    c.setFont(font_reg, 9)
-    c.drawString(50, y, "Με εκτίμηση," if not is_english else "Sincerely,")
-    y -= 14
-
-    if seller_data.get("name"):
-        c.setFont(font_bld, 9)
-        c.drawString(50, y, seller_data["name"])
-        y -= 13
-    if seller_data.get("title"):
-        c.setFont(font_reg, 8.5)
-        c.drawString(50, y, seller_data["title"])
-        y -= 13
-
-    if is_thessaloniki and p_sig and os.path.exists(p_sig):
-        c.drawImage(p_sig, 50, max(bottom_limit, y - 42), width=110, height=38, preserveAspectRatio=True, mask='auto')
-    elif company == "Πετρόπουλος" and petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
-        c.drawImage(petropoulos_stamp_path, 50, max(bottom_limit, y - 42), width=110, height=38, preserveAspectRatio=True, mask='auto')
+    if is_thessaloniki:
+        if p_sig and os.path.exists(p_sig):
+            c.drawImage(p_sig, width - 190, y - 55, width=140, height=52, preserveAspectRatio=True, mask='auto')
+            y -= 60
+        c.setFont(font_bld, 9.5)
+        c.drawRightString(width - 50, y, seller_data['name'] or company)
+        if seller_data['title']:
+            y -= 12
+            c.setFont(font_reg, 8.5)
+            c.drawRightString(width - 50, y, seller_data['title'])
+    else:
+        if company == "Πετρόπουλος":
+            if petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
+                c.drawImage(petropoulos_stamp_path, width - 195, y - 56, width=145, height=54, preserveAspectRatio=True, mask='auto')
+                y -= 60
+        c.setFont(font_bld, 9.5)
+        c.drawRightString(width - 50, y, seller_data['name'] or "")
+        if seller_data['title']:
+            y -= 12
+            c.setFont(font_reg, 8.5)
+            c.drawRightString(width - 50, y, seller_data['title'])
 
     c.save()
-
     with open(pdf_filename, "rb") as f:
         pdf_bytes = f.read()
-
     return pdf_bytes
 
 # ==============================================================================
-# UI ΕΦΑΡΜΟΓΗΣ STREAMLIT
+# ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
-st.title("🚜 Σύστημα Δημιουργίας Προσφορών" if not is_english else "🚜 Quotation Generator System")
+st.title("🚜 Σύστημα Δημιουργίας Προσφορών")
 
-st.header("1. Περιοχή & Εταιρεία / Συνεργάτης" if not is_english else "1. Region & Company / Partner")
-col_r1, col_r2 = st.columns(2)
-with col_r1:
-    region_choice = st.selectbox(
-        "Περιοχή" if not is_english else "Region",
-        ["Αθήνα", "Θεσσαλονίκη"]
-    )
-with col_r2:
-    if region_choice == "Αθήνα":
-        company_choice = st.selectbox(
-            "Εταιρεία" if not is_english else "Company",
-            ATHENS_COMPANIES
-        )
+def _apply_seller_email_fields(email_value):
+    info = PETROPOULOS_SELLERS_BY_EMAIL.get(email_value, {})
+    st.session_state["seller_name"] = info.get("name", "")
+    st.session_state["seller_title"] = info.get("title", "")
+    st.session_state["seller_phone"] = info.get("phone", "")
+    st.session_state["seller_afm"] = info.get("afm", PETROPOULOS_COMMON_AFM)
+
+def _sync_publisher_defaults(region_val, company_val):
+    if region_val == "Αθήνα":
+        preset = ATHENS_COMPANY_PRESETS.get(company_val, ATHENS_COMPANY_PRESETS["Πετρόπουλος"])
+        st.session_state["seller_afm"] = preset.get("seller_afm", "")
+        if company_val == "Πετρόπουλος":
+            emails_list = list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
+            current_email = st.session_state.get("seller_email", "")
+            if current_email not in emails_list:
+                st.session_state["seller_email"] = emails_list[0]
+                current_email = emails_list[0]
+            _apply_seller_email_fields(current_email)
+        else:
+            st.session_state["seller_name"] = preset.get("seller_name", "")
+            st.session_state["seller_title"] = preset.get("seller_title", "")
+            st.session_state["seller_email"] = preset.get("seller_email", "")
+            st.session_state["seller_phone"] = preset.get("seller_phone", "")
     else:
-        company_choice = st.selectbox(
-            "Συνεργάτης" if not is_english else "Partner",
-            THESSALONIKI_PARTNERS
+        p_cfg = PARTNER_ASSETS_CONFIG.get(company_val, {})
+        st.session_state["seller_name"] = company_val
+        st.session_state["seller_title"] = ""
+        st.session_state["seller_email"] = ""
+        st.session_state["seller_phone"] = ""
+        footer_ref = p_cfg.get("footer_gr", "")
+        afm_match = re.search(r"ΑΦΜ:\s*(\d+)", footer_ref)
+        st.session_state["seller_afm"] = afm_match.group(1) if afm_match else ""
+
+with st.container(border=True):
+    st.subheader("🏢 Στοιχεία Εκδότη & Πωλητή")
+    col_pub1, col_pub2, col_pub3 = st.columns(3)
+
+    with col_pub1:
+        region = st.selectbox("Περιοχή", ["Αθήνα", "Θεσσαλονίκη"], key="pub_region")
+
+    with col_pub2:
+        available_companies = ATHENS_COMPANIES if region == "Αθήνα" else THESSALONIKI_PARTNERS
+        if st.session_state.get("pub_company") not in available_companies:
+            st.session_state["pub_company"] = available_companies[0]
+        company = st.selectbox(
+            "Εταιρεία" if region == "Αθήνα" else "Συνεργάτης",
+            available_companies,
+            key="pub_company"
         )
 
-base_offer_date = st.date_input(
-    "Ημερομηνία Προσφοράς (Βασική / Πετρόπουλος)" if not is_english else "Offer Date (Base / Petropoulos)",
-    value=datetime.today().date()
-)
-effective_offer_date = get_company_offer_date(base_offer_date, region_choice, company_choice)
-if region_choice == "Αθήνα" and company_choice != "Πετρόπουλος":
-    offset_val = ATHENS_COMPANY_PRESETS.get(company_choice, {}).get("day_offset", 0)
-    st.caption(
-        f"Ημερομηνία προσφοράς για **{company_choice}**: **{effective_offer_date.strftime('%d/%m/%Y')}** "
-        f"({offset_val:+d} ημέρες σε σχέση με Πετρόπουλο)"
-    )
+    with col_pub3:
+        base_offer_date = st.date_input("Ημερομηνία Προσφοράς", value=datetime.today(), key="base_offer_date")
 
-partner_assets_selected = {}
-petropoulos_stamp_selected = None
+    state_signature = f"{region}||{company}"
+    if st.session_state.get("_last_pub_signature") != state_signature:
+        st.session_state["_last_pub_signature"] = state_signature
+        _sync_publisher_defaults(region, company)
 
-if region_choice == "Θεσσαλονίκη":
-    p_cfg_ui = PARTNER_ASSETS_CONFIG.get(company_choice, {})
-    with st.expander("Λογότυπο & Υπογραφή Συνεργάτη" if not is_english else "Partner Logo & Signature", expanded=False):
-        c_up1, c_up2 = st.columns(2)
-        with c_up1:
-            up_logo = st.file_uploader("Ανέβασμα Λογοτύπου" if not is_english else "Upload Logo", type=["png", "jpg", "jpeg"], key=f"logo_{company_choice}")
-        with c_up2:
-            up_sig = st.file_uploader("Ανέβασμα Υπογραφής" if not is_english else "Upload Signature", type=["png", "jpg", "jpeg"], key=f"sig_{company_choice}")
-        partner_assets_selected["logo"] = resolve_partner_asset(up_logo, p_cfg_ui.get("logo_candidates", []))
-        partner_assets_selected["sig"] = resolve_partner_asset(up_sig, p_cfg_ui.get("sig_candidates", []))
+    effective_offer_date = get_company_offer_date(base_offer_date, region, company)
+    if region == "Αθήνα" and company != "Πετρόπουλος":
+        st.caption(f"Ημερομηνία προσφοράς ({company}): {effective_offer_date.strftime('%d/%m/%Y')}")
 
-# --- ΣΤΟΙΧΕΙΑ ΠΩΛΗΤΗ ---
-st.subheader("Στοιχεία Πωλητή" if not is_english else "Seller Details")
-athens_preset = ATHENS_COMPANY_PRESETS.get(company_choice, {}) if region_choice == "Αθήνα" else {}
+    partner_assets = {}
+    petropoulos_stamp_path = None
 
-default_seller_email = athens_preset.get("seller_email", "")
-default_seller_name = athens_preset.get("seller_name", "")
-default_seller_title = athens_preset.get("seller_title", "")
-default_seller_phone = athens_preset.get("seller_phone", "")
-default_seller_afm = athens_preset.get("seller_afm", "")
+    if region == "Θεσσαλονίκη":
+        p_cfg = PARTNER_ASSETS_CONFIG.get(company, {})
+        col_up1, col_up2 = st.columns(2)
+        with col_up1:
+            up_logo = st.file_uploader(f"Λογότυπο ({company})", type=["png", "jpg", "jpeg"], key=f"logo_{company}")
+        with col_up2:
+            up_sig = st.file_uploader(f"Υπογραφή / Σφραγίδα ({company})", type=["png", "jpg", "jpeg"], key=f"sig_{company}")
 
-if region_choice == "Αθήνα" and company_choice == "Πετρόπουλος":
-    petro_emails = list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
-    selected_petro_email = st.selectbox(
-        "Email Πωλητή Πετρόπουλου",
-        options=[""] + petro_emails + ["Άλλο email..."],
-        index=0
-    )
-    if selected_petro_email == "Άλλο email...":
-        seller_email = st.text_input("Εισαγωγή Email Πωλητή", value="")
-    else:
-        seller_email = selected_petro_email
+        partner_assets["logo"] = resolve_partner_asset(up_logo, p_cfg.get("logo_candidates", []))
+        partner_assets["sig"] = resolve_partner_asset(up_sig, p_cfg.get("sig_candidates", []))
 
-    if seller_email in PETROPOULOS_SELLERS_BY_EMAIL:
-        s_info = PETROPOULOS_SELLERS_BY_EMAIL[seller_email]
-        default_seller_name = s_info.get("name", "")
-        default_seller_title = s_info.get("title", "")
-        default_seller_phone = s_info.get("phone", "")
+    col_s1, col_s2, col_s3 = st.columns(3)
+    with col_s1:
+        if region == "Αθήνα" and company == "Πετρόπουλος":
+            petropoulos_emails = list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
+            if st.session_state.get("seller_email") not in petropoulos_emails:
+                st.session_state["seller_email"] = petropoulos_emails[0]
+                _apply_seller_email_fields(petropoulos_emails[0])
 
-    up_petro_stamp = st.file_uploader(
-        "Σφραγίδα / Υπογραφή Πωλητή Πετρόπουλου (προαιρετικό)",
-        type=["png", "jpg", "jpeg"],
-        key="petro_stamp_upload"
-    )
-    petropoulos_stamp_selected = resolve_petropoulos_seller_stamp(seller_email, up_petro_stamp)
-else:
-    seller_email = st.text_input("Email", value=default_seller_email, key=f"s_email_{region_choice}_{company_choice}")
+            def _on_petropoulos_email_change():
+                _apply_seller_email_fields(st.session_state["seller_email"])
 
-c_s1, c_s2, c_s3 = st.columns(3)
-with c_s1:
-    seller_name = st.text_input("Ονοματεπώνυμο Πωλητή" if not is_english else "Seller Name", value=default_seller_name, key=f"s_name_{region_choice}_{company_choice}")
-with c_s2:
-    seller_title = st.text_input("Ιδιότητα / Τίτλος" if not is_english else "Title", value=default_seller_title, key=f"s_title_{region_choice}_{company_choice}")
-with c_s3:
-    seller_phone = st.text_input("Τηλέφωνο Πωλητή" if not is_english else "Seller Phone", value=default_seller_phone, key=f"s_phone_{region_choice}_{company_choice}")
+            seller_email = st.selectbox(
+                "Email Πωλητή",
+                petropoulos_emails,
+                key="seller_email",
+                on_change=_on_petropoulos_email_change
+            )
+        else:
+            seller_email = st.text_input("Email Πωλητή", key="seller_email")
 
-seller_afm = st.text_input("ΑΦΜ Εταιρείας (αν απαιτείται)" if not is_english else "Company VAT", value=default_seller_afm, key=f"s_afm_{region_choice}_{company_choice}")
+    with col_s2:
+        seller_name = st.text_input("Όνομα Πωλητή", key="seller_name")
 
-seller_data = {
-    "name": seller_name,
-    "title": seller_title,
-    "email": seller_email,
-    "phone": seller_phone,
-    "afm": seller_afm,
-}
+    with col_s3:
+        seller_title = st.text_input("Τίτλος Πωλητή", key="seller_title")
+
+    col_s4, col_s5 = st.columns(2)
+    with col_s4:
+        seller_phone = st.text_input("Τηλέφωνο / Κινητό Πωλητή", key="seller_phone")
+    with col_s5:
+        seller_afm = st.text_input("ΑΦΜ Εταιρείας", key="seller_afm")
+
+    if region == "Αθήνα" and company == "Πετρόπουλος":
+        up_petropoulos_stamp = st.file_uploader(
+            "Σφραγίδα / Υπογραφή Πωλητή Πετρόπουλου (προαιρετικό — αν δεν υπάρχει ήδη αρχείο στον φάκελο)",
+            type=["png", "jpg", "jpeg"],
+            key=f"petropoulos_stamp_{seller_email}"
+        )
+        petropoulos_stamp_path = resolve_petropoulos_seller_stamp(seller_email, up_petropoulos_stamp)
 
 # --- ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ ---
-st.header("2. Στοιχεία Πελάτη" if not is_english else "2. Client Details")
-c_c1, c_c2 = st.columns(2)
-with c_c1:
-    client_name = st.text_input("Ονοματεπώνυμο / Επωνυμία Πελάτη" if not is_english else "Client Name")
-    client_address = st.text_input("Διεύθυνση" if not is_english else "Address")
-    client_afm = st.text_input("Α.Φ.Μ." if not is_english else "VAT Number")
-with c_c2:
-    client_phone = st.text_input("Τηλέφωνο Πελάτη" if not is_english else "Client Phone")
-    client_profession = st.text_input("Επάγγελμα" if not is_english else "Profession")
+with st.container(border=True):
+    st.subheader("👤 Στοιχεία Πελάτη")
+    c1, c2 = st.columns(2)
+    with c1:
+        client_name = st.text_input("Ονοματεπώνυμο / Επωνυμία Πελάτη", placeholder="π.χ. ΓΕΩΡΓΙΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ")
+    with c2:
+        client_afm = st.text_input("ΑΦΜ Πελάτη", placeholder="π.χ. 123456789")
+    client_address = st.text_input("Διεύθυνση Πελάτη", placeholder="π.χ. Λεωφόρος Αθηνών 120, ΤΚ 10442")
 
-client_data = {
-    "name": client_name,
-    "address": client_address,
-    "afm": client_afm,
-    "phone_client": client_phone,
-    "profession": client_profession,
-}
+# --- ΕΠΙΛΟΓΗ ΕΙΔΟΥΣ & ΠΡΟΣΘΗΚΗ ΣΤΗ ΛΙΣΤΑ ---
+with st.container(border=True):
+    st.subheader("➕ Επιλογή Μηχανήματος / Είδους")
 
-# --- ΕΠΙΛΟΓΗ ΜΗΧΑΝΗΜΑΤΟΣ & ΠΡΟΣΘΗΚΗ ΣΤΗ ΛΙΣΤΑ ---
-st.header("3. Επιλογή Μηχανήματος / Εξοπλισμού" if not is_english else "3. Select Machine / Equipment")
+    categories = sorted(list(set(v["cat"] for v in database.values())))
+    selected_cat = st.selectbox("Κατηγορία", categories)
 
-categories = sorted(list(set(v["cat"] for v in database.values())))
-selected_cat = st.selectbox("Κατηγορία" if not is_english else "Category", categories)
+    cat_models = [k for k, v in database.items() if v["cat"] == selected_cat]
+    selected_model = st.selectbox("Μοντέλο", cat_models)
 
-filtered_models = [k for k, v in database.items() if v["cat"] == selected_cat]
-selected_model = st.selectbox("Μοντέλο / Κωδικός" if not is_english else "Model / Code", filtered_models)
+    item_info = database[selected_model]
+    st.info(f"**{selected_model}** — {translate_info(item_info['info'], is_english)} | Ενδεικτική Τιμή: **{item_info['price']:,.2f} €**")
 
-item_info = database[selected_model]
-st.info(f"**{item_info.get('series', '')}** — {translate_info(item_info.get('info', ''), is_english)} | **Τιμή καταλόγου:** {item_info['price']:,.2f} €")
+    col_q, col_p, col_fl, col_ex = st.columns([1, 1.3, 1.3, 1.4])
+    with col_q:
+        qty = st.number_input("Ποσότητα", min_value=1, value=1, step=1)
+    with col_p:
+        custom_price = st.number_input("Τιμή Μονάδας (€)", min_value=0.0, value=float(item_info["price"]), step=100.0, format="%.2f")
+    with col_fl:
+        has_front_linkage = st.checkbox("Εμπρόσθια ανάρτηση", value=False)
+    with col_ex:
+        include_extras_block = st.checkbox("Περιλαμβάνει επιπλέον εξοπλισμό", value=False)
 
-col_opt_flags1, col_opt_flags2 = st.columns(2)
-with col_opt_flags1:
-    add_front_linkage = st.checkbox("Προσθήκη αναφοράς εμπρόσθιας ανάρτησης" if not is_english else "Add front linkage note", value=False)
-with col_opt_flags2:
-    add_extras_block = st.checkbox("Προσθήκη λίστας βασικού εξοπλισμού" if not is_english else "Add included equipment list", value=False)
-
-auto_desc_text = generate_auto_description(
-    selected_model,
-    item_info,
-    company_gr=company_choice,
-    has_front_linkage=add_front_linkage,
-    include_extras_block=add_extras_block,
-    is_en=is_english,
-    region_gr=region_choice
-)
-
-custom_desc_input = st.text_area(
-    "Περιγραφή Μηχανήματος (μπορείτε να την επεξεργαστείτε)" if not is_english else "Machine Description (editable)",
-    value=auto_desc_text,
-    height=150,
-    key=f"desc_{selected_model}_{company_choice}_{region_choice}_{is_english}_{add_front_linkage}_{add_extras_block}"
-)
-
-# Διαθεσιμότητα επιλογής «Ζεύγος τροχών» ανάλογα με το μοντέλο ASTRAS
-available_preset_keys = []
-for preset_k in PRESET_OPTIONAL_EQUIPMENT.keys():
-    if preset_k == "Ζεύγος τροχών" and item_info.get("cat") == "Καταστροφείς Astras":
-        if not item_info.get("has_wheels_option", False):
-            continue
-    available_preset_keys.append(preset_k)
-
-col_eq1, col_eq2, col_eq3 = st.columns([2, 2, 1])
-with col_eq1:
-    preset_choice = st.selectbox(
-        "Έτοιμες Επιλογές Προαιρετικού Εξοπλισμού" if not is_english else "Optional Equipment Presets",
-        available_preset_keys
-    )
-with col_eq2:
-    default_opt_txt = ""
-    if preset_choice != "Ελεύθερο κείμενο":
-        raw_preset = PRESET_OPTIONAL_EQUIPMENT[preset_choice] or ""
-        default_opt_txt = translate_optional_equipment(raw_preset, is_english)
-    optional_eq_input = st.text_area(
-        "Προαιρετικός Εξοπλισμός" if not is_english else "Optional Equipment",
-        value=default_opt_txt,
-        height=90,
-        key=f"opt_eq_{selected_model}_{preset_choice}_{is_english}"
-    )
-with col_eq3:
-    default_opt_price = 308.0 if (preset_choice == "Ζεύγος τροχών" or "Ζεύγος τροχών" in optional_eq_input or "Pair of wheels" in optional_eq_input) else 0.0
-    opt_price_input = st.number_input(
-        "Κόστος Προαιρετικού (€)" if not is_english else "Optional Cost (€)",
-        min_value=0.0,
-        value=default_opt_price,
-        step=50.0,
-        key=f"opt_price_{selected_model}_{preset_choice}"
+    auto_desc = generate_auto_description(
+        model_key=selected_model,
+        item_data=item_info,
+        company_gr=company,
+        has_front_linkage=has_front_linkage,
+        include_extras_block=include_extras_block,
+        is_en=is_english,
+        region_gr=region
     )
 
-col_p1, col_p2, col_p3 = st.columns([1, 1, 1])
-with col_p1:
-    qty_input = st.number_input("Ποσότητα" if not is_english else "Quantity", min_value=1, value=1, step=1)
-with col_p2:
-    unit_price_input = st.number_input("Τιμή Μονάδας (€)" if not is_english else "Unit Price (€)", min_value=0.0, value=float(item_info["price"]), step=100.0)
-with col_p3:
-    st.write("")
-    st.write("")
-    if st.button("➕ Προσθήκη στην Προσφορά" if not is_english else "➕ Add to Offer", use_container_width=True):
+    desc_input = st.text_area("Περιγραφή Είδους", value=auto_desc, height=150)
+
+    preset_choice = st.selectbox("Έτοιμες Επιλογές Προαιρετικού Εξοπλισμού", list(PRESET_OPTIONAL_EQUIPMENT.keys()))
+    preset_text = PRESET_OPTIONAL_EQUIPMENT.get(preset_choice)
+    default_opt = translate_optional_equipment(preset_text, is_english) if preset_text else ""
+
+    opt_eq_input = st.text_area(
+        "Προαιρετικός Εξοπλισμός (μία επιλογή ανά γραμμή)",
+        value=default_opt,
+        key=f"opt_eq_{selected_model}_{preset_choice}_{is_english}",
+        height=90
+    )
+
+    if st.button("Προσθήκη στη Λίστα Προσφοράς", type="primary"):
         st.session_state.cart.append({
+            "cat": selected_cat,
             "model": selected_model,
-            "data": item_info,
-            "qty": int(qty_input),
-            "unit_price": float(unit_price_input),
-            "custom_desc": custom_desc_input.strip(),
-            "optional_eq": optional_eq_input.strip(),
-            "opt_price": float(opt_price_input),
+            "qty": int(qty),
+            "price": float(custom_price),
+            "desc": desc_input,
+            "opt_eq": opt_eq_input.strip(),
         })
-        st.success(f"Προστέθηκε το {selected_model}" if not is_english else f"Added {selected_model}")
+        st.success(f"Προστέθηκε το {selected_model} (x{qty}).")
 
-# --- ΛΙΣΤΑ ΕΠΙΛΕΓΜΕΝΩΝ ΕΙΔΩΝ ---
-st.header("4. Επιλεγμένα Είδη Προσφοράς" if not is_english else "4. Selected Offer Items")
+# --- ΛΙΣΤΑ ΠΡΟΣΦΟΡΑΣ & ΕΞΑΓΩΓΗ PDF ---
+with st.container(border=True):
+    st.subheader("📋 Λίστα Προσφοράς")
 
-if not st.session_state.cart:
-    st.warning("Δεν έχετε προσθέσει ακόμη κάποιο μηχάνημα στη λίστα." if not is_english else "No items added to the offer yet.")
-else:
-    for i, c_item in enumerate(st.session_state.cart):
-        line_total = (c_item["unit_price"] + c_item["opt_price"]) * c_item["qty"]
-        col_i1, col_i2 = st.columns([5, 1])
-        with col_i1:
-            st.markdown(
-                f"**{i + 1}. {c_item['model']}** ({c_item['data']['cat']}) — "
-                f"Ποσότητα: **{c_item['qty']}** | Τιμή μον.: **{c_item['unit_price']:,.2f} €** | "
-                f"Προαιρετικά: **{c_item['opt_price']:,.2f} €** | Σύνολο: **{line_total:,.2f} €**"
-            )
-            if c_item["optional_eq"]:
-                st.caption(f"Προαιρετικός εξοπλισμός: {c_item['optional_eq'].replace(chr(10), ', ')}")
-        with col_i2:
-            if st.button("🗑️", key=f"del_{i}", help="Αφαίρεση" if not is_english else "Remove"):
-                st.session_state.cart.pop(i)
-                st.rerun()
+    if not st.session_state.cart:
+        st.write("Δεν έχουν προστεθεί είδη ακόμη.")
+    else:
+        for idx, c_item in enumerate(st.session_state.cart):
+            c_col1, c_col2, c_col3 = st.columns([5, 2, 1])
+            with c_col1:
+                st.write(f"**{idx + 1}. {c_item['model']}** — {c_item['qty']} τεμ. × {c_item['price']:,.2f} € = **{c_item['qty'] * c_item['price']:,.2f} €**")
+            with c_col2:
+                st.caption(c_item["cat"])
+            with c_col3:
+                if st.button("Αφαίρεση", key=f"remove_item_{idx}"):
+                    st.session_state.cart.pop(idx)
+                    st.rerun()
 
-    if st.button("🧹 Καθαρισμός Λίστας" if not is_english else "🧹 Clear Cart"):
-        st.session_state.cart = []
-        st.rerun()
+        if st.button("Καθαρισμός Λίστας"):
+            st.session_state.cart = []
+            st.rerun()
 
-    st.divider()
+        st.divider()
 
-    if st.button("📄 Δημιουργία PDF Προσφοράς" if not is_english else "📄 Generate Offer PDF", type="primary", use_container_width=True):
-        pdf_bytes = generate_pdf_bytes(
-            client_data=client_data,
-            seller_data=seller_data,
+        client_payload = {
+            "name": client_name.strip() or ("ΠΕΛΑΤΗΣ" if not is_english else "CUSTOMER"),
+            "afm": client_afm.strip(),
+            "address": client_address.strip(),
+        }
+        seller_payload = {
+            "name": seller_name.strip(),
+            "title": seller_title.strip(),
+            "email": seller_email.strip(),
+            "phone": seller_phone.strip(),
+            "afm": seller_afm.strip(),
+        }
+
+        pdf_data = generate_pdf_bytes(
+            client_data=client_payload,
+            seller_data=seller_payload,
             cart_items=st.session_state.cart,
-            region=region_choice,
-            company=company_choice,
+            region=region,
+            company=company,
             is_english=is_english,
             offer_date=effective_offer_date,
-            partner_assets=partner_assets_selected,
-            petropoulos_stamp_path=petropoulos_stamp_selected,
+            partner_assets=partner_assets,
+            petropoulos_stamp_path=petropoulos_stamp_path
         )
-        safe_client = re.sub(r"[^A-Za-z0-9α-ωΑ-Ω_-]", "_", (client_name or "Pelatis").strip())
-        file_name_out = f"Prosfora_{company_choice}_{safe_client}_{effective_offer_date.strftime('%Y%m%d')}.pdf"
+
+        safe_client = re.sub(r"[^A-Za-z0-9Α-Ωα-ωάέήίόύώ_-]+", "_", client_payload["name"]).strip("_") or "Profora"
+        file_name_out = f"Profora_{safe_client}_{effective_offer_date.strftime('%Y%m%d')}.pdf"
+
         st.download_button(
-            label="⬇️ Λήψη PDF Προσφοράς" if not is_english else "⬇️ Download Offer PDF",
-            data=pdf_bytes,
+            label="📄 Λήψη Προσφοράς σε PDF",
+            data=pdf_data,
             file_name=file_name_out,
             mime="application/pdf",
-            use_container_width=True
+            type="primary"
         )
         
