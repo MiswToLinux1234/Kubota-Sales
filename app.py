@@ -117,6 +117,7 @@ PRESET_OPTIONAL_EQUIPMENT = {
         "Επιπλέον υδραυλικές παροχές διπλής ενέργειας\n"
         "Φίλτρα ενεργού άνθρακα καμπίνας"
     ),
+    "Ζεύγος τροχών": "Ζεύγος τροχών",
 }
 
 # ΠΛΗΡΗΣ ΚΑΙ ΕΝΙΑΙΑ ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ
@@ -265,7 +266,119 @@ database = {
             "- Κοχλίες με μοτέρ και στους δύο κάδους για κατανομή σταφυλιών στον κάδο\n"
             "- Πλατφόρμα με σκάλα στο πάνω μέρος της μηχανής"
         )
-    }
+    },
+
+    # --- 8. ΚΑΤΑΣΤΡΟΦΕΙΣ ASTRAS (ΕΙΚΟΝΕΣ 1-8) ---
+    "FEET -0.80/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2460.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 0.8m (Ολικό 0.95m) — 18-20 HP — 8 Σφυριά — 170 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -0.80/S-B."},
+    "FEET -0.90/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2537.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 0.9m (Ολικό 1.05m) — 18-20 HP — 8 Σφυριά — 180 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -0.90/S-B."},
+    "FEET -1.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2614.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.0m (Ολικό 1.15m) — 18-20 HP — 12 Σφυριά — 190 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.00/S-B."},
+    "FEET -1.10/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "20-24", "price": 2691.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.1m (Ολικό 1.25m) — 20-24 HP — 12 Σφυριά — 200 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.10/S-B."},
+    "FEET -1.20/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "20-24", "price": 2768.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.2m (Ολικό 1.35m) — 20-24 HP — 12 Σφυριά — 210 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.20/S-B."},
+    "FEET -1.30/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "24-30", "price": 2845.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.3m (Ολικό 1.45m) — 24-30 HP — 12 Σφυριά — 220 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.30/S-B."},
+    "FEET -1.40/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "24-30", "price": 2922.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.4m (Ολικό 1.55m) — 24-30 HP — 16 Σφυριά — 240 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.40/S-B."},
+    "FEET -1.50/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "24-30", "price": 2999.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.5m (Ολικό 1.65m) — 24-30 HP — 16 Σφυριά — 250 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.50/S-B."},
+
+    "FETE -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "24-26", "price": 3462.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.30/M-B."},
+    "FETE -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "26-30", "price": 3562.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 12 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.40/M-B."},
+    "FETE -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "30-35", "price": 3647.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 16 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.50/M-B."},
+    "FETE-1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "35-40", "price": 3732.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 360 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-1.60/M-B."},
+    "FETE -1.70/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "40-45", "price": 3817.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 16 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.70/M-B."},
+    "FETE -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "45-50", "price": 3902.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 18 Σφυριά — 400 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.80/M-B."},
+    "FETE-2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "50-55", "price": 4056.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-55 HP — 18 Σφυριά — 440 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-2.00/M-B."},
+
+    "FETE -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "24-26", "price": 3616.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.30/M-L."},
+    "FETE -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "26-30", "price": 3716.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.40/M-L."},
+    "FETE -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "30-35", "price": 3801.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.50/M-L."},
+    "FETE-1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "35-40", "price": 3886.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 360 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-1.60/M-L."},
+    "FETE -1.70/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "40-45", "price": 3971.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 30 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.70/M-L."},
+    "FETE -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "45-50", "price": 4056.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 400 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.80/M-L."},
+    "FETE-2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "50-55", "price": 4210.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-55 HP — 32 Σφυριά — 440 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-2.00/M-L."},
+
+    "FETE -1.30/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "24-26", "price": 3230.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.30/S-B."},
+    "FETE -1.40/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "26-30", "price": 3310.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 12 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.40/S-B."},
+    "FETE -1.50/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "30-35", "price": 3390.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 16 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.50/S-B."},
+    "FETE-1.60/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "35-40", "price": 3470.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 360 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE-1.60/S-B."},
+    "FETE -1.70/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "40-45", "price": 3550.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 16 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.70/S-B."},
+    "FETE -1.80/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "45-50", "price": 3630.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 16 Σφυριά — 400 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.80/S-B."},
+    "FETE-2.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "50-55", "price": 3750.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-55 HP — 18 Σφυριά — 440 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE-2.00/S-B."},
+
+    "FETE -1.30/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "24-26", "price": 3539.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.30/S-L."},
+    "FETE -1.40/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "26-30", "price": 3624.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.40/S-L."},
+    "FETE -1.50/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "30-35", "price": 3709.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.50/S-L."},
+    "FETE-1.60/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "35-40", "price": 3794.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 360 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE-1.60/S-L."},
+    "FETE -1.70/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "40-45", "price": 3879.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 28 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.70/S-L."},
+    "FETE -1.80/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "45-50", "price": 3964.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 28 Σφυριά — 400 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.80/S-L."},
+    "FETE-2.00/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-L)", "hp": "50-55", "price": 4084.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-55 HP — 32 Σφυριά — 440 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE-2.00/S-L."},
+
+    "FET -1.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "18-20", "price": 3630.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 12 Σφυριά — 270 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.00/M-B."},
+    "FET -1.10/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "20-22", "price": 3745.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 12 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.10/M-B."},
+    "FET -1.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "22-24", "price": 3860.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 22-24 HP — 12 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.20/M-B."},
+    "FET -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "24-26", "price": 3975.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 390 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.30/M-B."},
+    "FET -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "26-30", "price": 4090.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 16 Σφυριά — 420 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.40/M-B."},
+    "FET -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "30-35", "price": 4205.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 16 Σφυριά — 460 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.50/M-B."},
+    "FET -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "35-40", "price": 4320.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 500 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.60/M-B."},
+    "FET -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "45-50", "price": 4550.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 18 Σφυριά — 530 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.80/M-B."},
+    "FET -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "50-60", "price": 4780.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 20 Σφυριά — 580 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -2.00/M-B."},
+
+    "FET -1.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "18-20", "price": 3812.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 16 Σφυριά — 270 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.00/M-L."},
+    "FET -1.10/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "20-22", "price": 3927.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 16 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.10/M-L."},
+    "FET -1.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "22-24", "price": 4042.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 22-24 HP — 18 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.20/M-L."},
+    "FET -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "24-26", "price": 4157.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 390 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.30/M-L."},
+    "FET -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "26-30", "price": 4292.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 420 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.40/M-L."},
+    "FET -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "30-35", "price": 4407.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 460 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.50/M-L."},
+    "FET -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "35-40", "price": 4522.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 500 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.60/M-L."},
+    "FET -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "45-50", "price": 4782.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 530 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.80/M-L."},
+    "FET -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "50-60", "price": 5012.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 32 Σφυριά — 580 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -2.00/M-L."},
+
+    "FETO -1.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "18-20", "price": 4245.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 8 Σφυριά — 270 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.00/M-B."},
+    "FETO -1.10/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "20-22", "price": 4360.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 8 Σφυριά — 300 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.10/M-B."},
+    "FETO -1.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "22-24", "price": 4475.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 22-24 HP — 8 Σφυριά — 340 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.20/M-B."},
+    "FETO -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "24-26", "price": 4590.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 390 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.30/M-B."},
+    "FETO -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "26-30", "price": 5013.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 12 Σφυριά — 420 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.40/M-B."},
+    "FETO -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "30-35", "price": 5128.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 12 Σφυριά — 460 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.50/M-B."},
+    "FETO -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "35-40", "price": 5243.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 500 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.60/M-B."},
+    "FETO -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "45-50", "price": 5473.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 16 Σφυριά — 530 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.80/M-B."},
+    "FETO -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-B)", "hp": "50-60", "price": 5703.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 18 Σφυριά — 580 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -2.00/M-B."},
+
+    "FETO -1.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "18-20", "price": 4335.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 16 Σφυριά — 270 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.00/M-L."},
+    "FETO -1.10/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "20-22", "price": 4450.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 16 Σφυριά — 300 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.10/M-L."},
+    "FETO -1.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "22-24", "price": 4565.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 22-24 HP — 18 Σφυριά — 340 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.20/M-L."},
+    "FETO -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "24-26", "price": 4680.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 390 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.30/M-L."},
+    "FETO -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "26-30", "price": 5123.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 420 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.40/M-L."},
+    "FETO -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "30-35", "price": 5238.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 460 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.50/M-L."},
+    "FETO -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "35-40", "price": 5353.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 500 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.60/M-L."},
+    "FETO -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "45-50", "price": 5613.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 530 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -1.80/M-L."},
+    "FETO -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός με Υδρ. Πόρτα (FETO M-L)", "hp": "50-60", "price": 5843.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.75m (Ολικό 2.15m) — 50-60 HP — 32 Σφυριά — 580 kg — Υδραυλική πόρτα, Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FETO -2.00/M-L."},
+
+    "FET -1.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "18-20", "price": 3399.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 8 Σφυριά — 270 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.00/S-B."},
+    "FET -1.10/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "20-22", "price": 3514.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 8 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.10/S-B."},
+    "FET -1.20/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "22-24", "price": 3629.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 22-24 HP — 8 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.20/S-B."},
+    "FET -1.30/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "24-26", "price": 3744.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 390 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.30/S-B."},
+    "FET -1.40/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "26-30", "price": 3859.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 12 Σφυριά — 420 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.40/S-B."},
+    "FET -1.50/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "30-35", "price": 3974.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 16 Σφυριά — 460 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.50/S-B."},
+    "FET -1.60/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "35-40", "price": 4089.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 500 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.60/S-B."},
+    "FET -1.80/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "45-50", "price": 4319.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 18 Σφυριά — 530 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.80/S-B."},
+    "FET -2.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-B)", "hp": "50-60", "price": 4549.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 18 Σφυριά — 580 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -2.00/S-B."},
+
+    "FET -1.00/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "18-20", "price": 3581.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.00m (Ολικό 1.15m) — 18-20 HP — 16 Σφυριά — 270 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.00/S-L."},
+    "FET -1.10/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "20-22", "price": 3696.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.10m (Ολικό 1.25m) — 20-22 HP — 16 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.10/S-L."},
+    "FET -1.20/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "22-24", "price": 3811.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 22-24 HP — 18 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.20/S-L."},
+    "FET -1.30/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "24-26", "price": 3926.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 390 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.30/S-L."},
+    "FET -1.40/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "26-30", "price": 4061.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 420 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.40/S-L."},
+    "FET -1.50/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "30-35", "price": 4176.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 460 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.50/S-L."},
+    "FET -1.60/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "35-40", "price": 4291.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 500 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.60/S-L."},
+    "FET -1.80/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "45-50", "price": 4551.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 530 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -1.80/S-L."},
+    "FET -2.00/S-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός (FET S-L)", "hp": "50-60", "price": 4781.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 32 Σφυριά — 580 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός ASTRAS FET -2.00/S-L."},
+
+    "FBT -1.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "25-30", "price": 4792.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 12 Σφυριά — 410 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.20/M-B."},
+    "FBT -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "30-35", "price": 4862.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 12 Σφυριά — 460 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.30/M-B."},
+    "FBT -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "30-40", "price": 4932.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 12 Σφυριά — 500 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.40/M-B."},
+    "FBT -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "40-50", "price": 5007.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 16 Σφυριά — 540 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.50/M-B."},
+    "FBT -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "50-60", "price": 5082.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 16 Σφυριά — 570 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.60/M-B."},
+    "FBT -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "60-70", "price": 5312.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 18 Σφυριά — 620 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.80/M-B."},
+    "FBT -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "70-80", "price": 5542.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 20 Σφυριά — 690 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.00/M-B."},
+    "FBT -2.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "80-90", "price": 5852.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 20 Σφυριά — 740 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.20/M-B."},
+    "FBT -2.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "90-100", "price": 6615.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 840 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.50/M-B."},
 }
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
@@ -350,6 +463,162 @@ def format_hp_gr(hp_val):
         return f"{hp_val:.2f}".replace(".", ",") + "hp"
     return f"{hp_val}hp"
 
+def _extract_astras_specs(model_key, series_name, info_text, hp_val):
+    work_m = re.search(r"Πλάτος Εργασίας\s*([\d.,]+m)", info_text or "", re.IGNORECASE)
+    overall_m = re.search(r"Ολικό\s*([\d.,]+m)", info_text or "", re.IGNORECASE)
+    hammers_m = re.search(r"(\d+\s*Σφυριά)", info_text or "", re.IGNORECASE)
+    weight_m = re.search(r"(\d+\s*kg)", info_text or "", re.IGNORECASE)
+    rotor_m = re.search(r"Στροφέιο\s*(\d+mm)", info_text or "", re.IGNORECASE)
+    group_m = re.search(r"(Group Comer\s*[^,—\n]+)", info_text or "", re.IGNORECASE)
+
+    work_w = work_m.group(1) if work_m else ""
+    overall_w = overall_m.group(1) if overall_m else ""
+    hammers = hammers_m.group(1) if hammers_m else ""
+    weight = weight_m.group(1) if weight_m else ""
+    rotor = rotor_m.group(1) if rotor_m else ""
+    group_txt = group_m.group(1).strip() if group_m else ""
+
+    hp_raw = str(hp_val or "").strip()
+    hp_str = f"{hp_raw} HP" if hp_raw and not hp_raw.upper().endswith("HP") else hp_raw
+
+    combined_low = f"{series_name} {info_text}".lower()
+    is_hyd_shift = "υδραυλικός" in combined_low and "σταθερός" not in combined_low
+    is_hyd_door = "υδραυλική πόρτα" in combined_low
+    is_economy = "economy" in combined_low
+
+    if "ελαφρού τύπου" in combined_low:
+        duty_gr = "ελαφρού τύπου σταθερός"
+        duty_en = "fixed light-duty"
+    elif "βαρέου τύπου" in combined_low:
+        duty_gr = "βαρέου τύπου υδραυλικός" if is_hyd_shift else "βαρέου τύπου"
+        duty_en = "hydraulic heavy-duty" if is_hyd_shift else "heavy-duty"
+    else:
+        if is_hyd_shift and is_hyd_door:
+            duty_gr = "ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα"
+            duty_en = "hydraulic semi-heavy-duty with hydraulic rear door"
+        elif is_hyd_shift:
+            duty_gr = "ημιβαρέου τύπου υδραυλικός"
+            duty_en = "hydraulic semi-heavy-duty"
+        else:
+            duty_gr = "ημιβαρέου τύπου σταθερός"
+            duty_en = "fixed semi-heavy-duty"
+
+    return {
+        "work_w": work_w,
+        "overall_w": overall_w,
+        "hammers": hammers,
+        "weight": weight,
+        "rotor": rotor,
+        "group_txt": group_txt,
+        "hp_str": hp_str,
+        "duty_gr": duty_gr,
+        "duty_en": duty_en,
+        "is_hyd_shift": is_hyd_shift,
+        "is_hyd_door": is_hyd_door,
+        "is_economy": is_economy,
+    }
+
+def _build_astras_text_by_style(style_key, model_key, series_name, info_text, hp_val, is_en=False):
+    s = _extract_astras_specs(model_key, series_name, info_text, hp_val)
+
+    if is_en:
+        econ_en = " (Economy version)" if s["is_economy"] else ""
+        dims_en = []
+        if s["work_w"]:
+            dims_en.append(f"working width {s['work_w']}")
+        if s["overall_w"]:
+            dims_en.append(f"overall width {s['overall_w']}")
+        dims_str = f" with {', '.join(dims_en)}" if dims_en else ""
+
+        mech_en = []
+        if s["rotor"]:
+            mech_en.append(f"rotor diameter {s['rotor']}")
+        if s["group_txt"]:
+            mech_en.append(s["group_txt"])
+        mech_en.append("belt drive")
+        if s["hammers"]:
+            hammers_en = s["hammers"].replace("Σφυριά", "hammers")
+            mech_en.append(hammers_en)
+        if s["hp_str"]:
+            mech_en.append(f"power requirement {s['hp_str']}")
+        if s["weight"]:
+            mech_en.append(f"weight {s['weight']}")
+        mech_str = ", ".join(mech_en)
+
+        if style_key == "petropoulos":
+            return (
+                f"A brand new and unused {s['duty_en']} mulcher/shredder manufactured by ASTRAS{econ_en}, "
+                f"model {model_key}{dims_str}. Equipped with {mech_str}, three-point linkage and protective guards."
+            )
+        if style_key == "filis":
+            return (
+                f"Brand new and unused ASTRAS {model_key} {s['duty_en']} flail mulcher{econ_en}{dims_str}, "
+                f"featuring {mech_str}."
+            )
+        if style_key == "sourtzis":
+            return (
+                f"New and unused ASTRAS shredder model {model_key} ({s['duty_en']}{econ_en}){dims_str}, "
+                f"supplied with {mech_str}."
+            )
+        return (
+            f"Brand new and unused ASTRAS {model_key} {s['duty_en']} mulcher{econ_en}{dims_str}, "
+            f"with {mech_str}."
+        )
+
+    econ_gr = " έκδοσης Economy" if s["is_economy"] else ""
+    dims_parts = []
+    if s["work_w"]:
+        dims_parts.append(f"πλάτος εργασίας {s['work_w']}")
+    if s["overall_w"]:
+        dims_parts.append(f"ολικό πλάτος {s['overall_w']}")
+    dims_txt = f" με {', '.join(dims_parts)}" if dims_parts else ""
+
+    tech_parts = []
+    if s["rotor"]:
+        tech_parts.append(f"διάμετρο στροφείου {s['rotor']}")
+    if s["group_txt"]:
+        tech_parts.append(s["group_txt"])
+    tech_parts.append("μετάδοση κίνησης με ιμάντες")
+    if s["hammers"]:
+        tech_parts.append(s["hammers"].lower())
+    if s["hp_str"]:
+        tech_parts.append(f"απαιτούμενη ισχύς {s['hp_str']}")
+    if s["weight"]:
+        tech_parts.append(f"βάρος {s['weight']}")
+    tech_txt = ", ".join(tech_parts)
+
+    if style_key == "petropoulos":
+        extra_hyd = ""
+        if s["is_hyd_shift"] and s["is_hyd_door"]:
+            extra_hyd = " Διαθέτει υδραυλική μετατόπιση καθώς και υδραυλικά ανοιγόμενη πίσω πόρτα."
+        elif s["is_hyd_shift"]:
+            extra_hyd = " Διαθέτει υδραυλική μετατόπιση για ευέλικτη εργασία σε καλλιέργειες."
+        return apply_petropoulos_numbering(
+            f"Ένα καινούριο και αμεταχείριστο μηχάνημα καταστροφής φυτικού υπολείμματος (καταστροφέας) "
+            f"εργοστασίου ASTRAS, {s['duty_gr']}{econ_gr}, τύπου {model_key}{dims_txt}. "
+            f"Φέρει {tech_txt}, τριών σημείων ζεύξη και προστατευτικά στοιχεία ασφαλείας.{extra_hyd}",
+            is_en=False
+        )
+
+    if style_key == "filis":
+        hyd_note_f = " Με υδραυλική μετατόπιση και υδραυλική πόρτα." if (s["is_hyd_shift"] and s["is_hyd_door"]) else (" Με υδραυλική μετατόπιση." if s["is_hyd_shift"] else "")
+        return (
+            f"Καινούργιος και αμεταχείριστος καταστροφέας ASTRAS τύπου {model_key}, {s['duty_gr']}{econ_gr}{dims_txt}, "
+            f"με {tech_txt}.{hyd_note_f}"
+        )
+
+    if style_key == "sourtzis":
+        hyd_note_s = " Περιλαμβάνει υδραυλική μετατόπιση και υδραυλική πόρτα." if (s["is_hyd_shift"] and s["is_hyd_door"]) else (" Περιλαμβάνει υδραυλική μετατόπιση." if s["is_hyd_shift"] else "")
+        return (
+            f"Καινούργιος καταστροφέας ASTRAS {model_key} ({s['duty_gr']}{econ_gr}){dims_txt}, "
+            f"εφοδιασμένος με {tech_txt}.{hyd_note_s}"
+        )
+
+    return (
+        f"Καινούργιος και αμεταχείριστος καταστροφέας ASTRAS τύπου {model_key}, {s['duty_gr']}{econ_gr}{dims_txt}, "
+        f"με {tech_txt}."
+    )
+
 def _extract_niubo_specs(model_key, series_name, info_text, hp_val):
     width_match = re.search(r"(\d+\s*mm)", info_text or "", re.IGNORECASE)
     work_width = width_match.group(1).replace(" ", "") if width_match else ""
@@ -403,7 +672,6 @@ def _build_niubo_text_by_style(style_key, model_key, series_name, info_text, hp_
             f"{width_en}{hp_en}"
         )
 
-    # --- ΕΛΛΗΝΙΚΑ ---
     width_gr = f" Πλάτος εργασίας {work_width}." if work_width else ""
     hp_gr_req = f" Ελάχιστη απαιτούμενη ισχύς κινητήρα ελκυστήρα {min_hp_str}." if min_hp_str else ""
 
@@ -581,7 +849,6 @@ def _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is
             f"memories, speed stabilization and {cab_part}."
         )
 
-    # --- ΕΛΛΗΝΙΚΑ ---
     if style_key == "petropoulos":
         if has_cab:
             return apply_petropoulos_numbering(
@@ -788,6 +1055,14 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             base += f"\n{get_includes_block_text(False, is_en=is_en)}"
         return base
 
+    if cat_name == "Καταστροφείς Astras":
+        base = _build_astras_text_by_style(style_key, model_key, series_name, info_text, hp_val, is_en=is_en)
+        if has_front_linkage:
+            base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+        if include_extras_block:
+            base += f"\n{get_includes_block_text(False, is_en=is_en)}"
+        return base
+
     if cat_name == "Νιούμπο":
         base = _build_niubo_text_by_style(style_key, model_key, series_name, info_text, hp_val, is_en=is_en)
         if has_front_linkage:
@@ -862,7 +1137,8 @@ optional_equipment_translations = {
     "Αεροκάθισμα με ανάρτηση": "Air suspension seat",
     "Αεροκάθισμα": "Air suspension seat",
     "Επιπλέον υδραυλικές παροχές διπλής ενέργειας": "Additional double-acting hydraulic valves",
-    "Φίλτρα ενεργού άνθρακα καμπίνας": "Activated charcoal cabin filters"
+    "Φίλτρα ενεργού άνθρακα καμπίνας": "Activated charcoal cabin filters",
+    "Ζεύγος τροχών": "Pair of wheels"
 }
 
 def translate_optional_equipment(text, is_en):
@@ -886,7 +1162,8 @@ def translate_info(text, is_en):
         "Υδροστατικό κιβώτιο ταχυτήτων, ROPS": "Hydrostatic transmission, ROPS",
         "Μικροί Εκσκαφείς": "Mini Excavators",
         "Εκσκαφείς Μεσαίας Κατηγορίας": "Mid-Size Excavators",
-        "Παρελκόμενα & Αξεσουάρ": "Accessories & Options"
+        "Παρελκόμενα & Αξεσουάρ": "Accessories & Options",
+        "Καταστροφείς Astras": "Astras Mulchers",
     }
     for gr_term, en_term in translations_map.items():
         text = text.replace(gr_term, en_term)
@@ -1664,7 +1941,8 @@ with st.expander("⚙️ 2. Επιλογή Προϊόντος, Τιμής, ΦΠ�
         "Μανέζ Λοζάνο": "Manez Lozano",
         "Νιούμπο": "Niubo",
         "Κοπροδιανομείς ID DAVID": "ID DAVID Manure Spreaders",
-        "Τρυγητικές Μηχανές": "Grape Harvesters"
+        "Τρυγητικές Μηχανές": "Grape Harvesters",
+        "Καταστροφείς Astras": "Astras Mulchers",
     }
     if is_english:
         categories = [cat_map.get(c, c) for c in raw_categories]
@@ -1733,12 +2011,18 @@ with st.expander("⚙️ 2. Επιλογή Προϊόντος, Τιμής, ΦΠ�
         desc_widget_key = f"desc_area_{region_choice}_{company}_{selected_model}_{has_front_linkage}_{include_extras_block}_{is_english}"
         custom_desc = st.text_area("Αναλυτική Περιγραφή Μηχανήματος στο PDF", value=auto_desc, height=160, key=desc_widget_key)
     else:
+        current_item = {}
         custom_price = 0.0
         item_vat_rate = 13
         custom_desc = ""
         include_ce_line = False
 
-    preset_labels = list(PRESET_OPTIONAL_EQUIPMENT.keys())
+    base_preset_labels = ["Ελεύθερο κείμενο", "Επιλογή Α", "Επιλογή Β", "Επιλογή Γ"]
+    if current_item.get("has_wheels_option"):
+        preset_labels = base_preset_labels + ["Ζεύγος τροχών"]
+    else:
+        preset_labels = base_preset_labels
+
     selected_preset_label = st.selectbox(
         "Έτοιμες Επιλογές Προαιρετικού Εξοπλισμού" if not is_english else "Preset Optional Equipment",
         preset_labels,
@@ -1787,7 +2071,8 @@ with st.expander("🛒 " + ("3. Selected Quote Items" if is_english else "3. Ε�
                     "Μανέζ Λοζάνο": "Manez Lozano",
                     "Νιούμπο": "Niubo",
                     "Κοπροδιανομείς ID DAVID": "ID David Spreader",
-                    "Τρυγητικές Μηχανές": "Grape Harvester"
+                    "Τρυγητικές Μηχανές": "Grape Harvester",
+                    "Καταστροφείς Astras": "Astras Mulcher",
                 }
                 display_cat = en_cat_display.get(cart_item['cat'], cart_item['cat'])
             else:
