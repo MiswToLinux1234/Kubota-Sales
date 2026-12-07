@@ -1507,6 +1507,13 @@ def generate_pdf_bytes(
     if not company_afm and company == "Πετρόπουλος":
         company_afm = PETROPOULOS_COMMON_AFM
 
+    def _find_first_asset(names_list):
+        for n in names_list:
+            p = find_asset_file(n)
+            if p:
+                return p
+        return None
+
     def draw_company_divider(x1, y_pos, x2):
         c.saveState()
         if is_thessaloniki and p_cfg:
@@ -1649,53 +1656,54 @@ def generate_pdf_bytes(
                 c.line(50, height - 85, width - 50, height - 85)
                 c.restoreState()
 
-            else:  # Σούρτζης
-                sourtzis_logo = find_asset_file("logo_sourtzis.png")
-                if sourtzis_logo:
-                    c.drawImage(sourtzis_logo, 50, height - 76, width=165, height=42, preserveAspectRatio=True, mask='auto')
+            else:  # Σούρτζης — BANNER ΠΑΝΩ ΚΑΙ ΣΤΗ ΜΕΣΗ
+                sourtzis_banner = _find_first_asset([
+                    "sourtzis banner.jpg",
+                    "sourtzis_banner.jpg",
+                    "sourtzis banner.png",
+                    "sourtzis_banner.png",
+                    "logo_sourtzis.png",
+                    "logo_sourtzis.jpg",
+                ])
+                if sourtzis_banner:
+                    banner_w = width - 90
+                    banner_h = 84
+                    banner_x = (width - banner_w) / 2.0
+                    banner_y = height - 102
+                    c.drawImage(sourtzis_banner, banner_x, banner_y, width=banner_w, height=banner_h, preserveAspectRatio=True, mask='auto')
                 else:
                     c.saveState()
                     c.setFillColorRGB(0.80, 0.15, 0.05)
                     c.setFont(font_bld, 14)
-                    c.drawString(50, height - 50, "ΣΟΥΡΤΖΗΣ ΔΗΜΗΤΡΙΟΣ")
+                    c.drawCentredString(width / 2.0, height - 48, "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ Μον. Ι.Κ.Ε.")
                     c.setFont(font_reg, 8.5)
-                    c.setFillColorRGB(0.25, 0.25, 0.25)
-                    c.drawString(50, height - 64, "ΓΕΩΡΓΙΚΑ ΜΗΧΑΝΗΜΑΤΑ — ΑΝΤΑΛΛΑΚΤΙΚΑ — SERVICE")
+                    c.setFillColorRGB(0.20, 0.20, 0.20)
+                    c.drawCentredString(width / 2.0, height - 62, "ΑΝΤΙΠΡΟΣΩΠΟΙ Kubota — ΕΙΣΑΓΩΓΕΣ - ΕΜΠΟΡΙΟ - ΣΥΝΕΡΓΕΙΟ")
+                    c.drawCentredString(width / 2.0, height - 74, "7ο ΧΛΜ ΛΑΜΙΑΣ-ΑΘΗΝΩΝ (ΠΑΡΑΔΡΟΜΟΣ) Τ.Κ. 35014 ΑΝΘΗΛΗ  |  ΤΗΛ.: 22310 93045")
                     c.restoreState()
-
-                c.setFont(font_reg, 8.5)
-                hy = height - 42
-                if company_afm:
-                    c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-                    hy -= 11
-                if seller_data['email']:
-                    c.drawRightString(width - 50, hy, f"Email: {seller_data['email']}")
-                    hy -= 11
-                if seller_data['phone']:
-                    c.drawRightString(width - 50, hy, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
-                    hy -= 11
-                c.setFont(font_bld, 9)
-                c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
                 c.saveState()
                 c.setStrokeColorRGB(0.80, 0.15, 0.05)
-                c.setLineWidth(1.4)
-                c.line(50, height - 85, width - 50, height - 85)
+                c.setLineWidth(1.3)
+                c.line(50, height - 108, width - 50, height - 108)
                 c.restoreState()
+
+                c.setFont(font_bld, 9)
+                c.drawRightString(width - 50, height - 122, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
         if company == "Σούρτζης":
             c.saveState()
             c.setStrokeColorRGB(0.80, 0.15, 0.05)
             c.setLineWidth(0.8)
-            c.line(50, 82, width - 50, 82)
+            c.line(50, 74, width - 50, 74)
             c.setFillColorRGB(0.25, 0.25, 0.25)
             c.setFont(font_bld, 7.3)
-            c.drawString(50, 70, "ΣΟΥΡΤΖΗΣ ΔΗΜΗΤΡΙΟΣ — ΓΕΩΡΓΙΚΑ ΜΗΧΑΝΗΜΑΤΑ & ΑΝΤΑΛΛΑΚΤΙΚΑ")
+            c.drawString(50, 62, "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ Μον. Ι.Κ.Ε. — ΑΝΤΙΠΡΟΣΩΠΟΙ KUBOTA")
             c.setFont(font_reg, 6.8)
-            c.drawString(50, 59, "ΠΕΡΙΟΧΗ ΔΙΟΝΥΣΟΣ  |  Τ.Κ. 32004, ΟΡΧΟΜΕΝΟΣ ΒΟΙΩΤΙΑΣ  |  ΤΗΛ.: 22610 34717 / ΚΙΝ.: 698 119 1011")
-            c.drawString(50, 49, "E-MAIL: dimitris.sourtzis@gmail.com  |  ΑΦΜ: 109427077  |  Δ.Ο.Υ. ΛΙΒΑΔΕΙΑΣ")
+            c.drawString(50, 51, "7ο ΧΛΜ ΛΑΜΙΑΣ-ΑΘΗΝΩΝ (ΠΑΡΑΔΡΟΜΟΣ) Τ.Κ. 35014 ΑΝΘΗΛΗ  |  ΤΗΛ.: 22310 93045 / ΚΙΝ.: 6974422973")
+            c.drawString(50, 41, "EMAIL: stsourtzis@hotmail.com  |  Α.Φ.Μ.: 999352130  |  Δ.Ο.Υ.: ΛΑΜΙΑΣ  |  ΑΡ. ΓΕΜΗ: 022625854000")
             c.setFont(font_reg, 7.2)
-            c.drawRightString(width - 50, 49, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
+            c.drawRightString(width - 50, 41, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
             c.restoreState()
         else:
             c.setLineWidth(0.5)
@@ -1793,15 +1801,16 @@ def generate_pdf_bytes(
         y = box_bottom - 18
 
     elif company == "Σούρτζης":
-        box_bottom = height - 96 - box_h
+        box_top = height - 130
+        box_bottom = box_top - box_h
         c.saveState()
         c.setStrokeColorRGB(0.80, 0.15, 0.05)
         c.setLineWidth(0.9)
-        c.line(50, height - 96, width - 50, height - 96)
+        c.line(50, box_top, width - 50, box_top)
         c.line(50, box_bottom, width - 50, box_bottom)
         c.restoreState()
 
-        ty = height - 110
+        ty = box_top - 14
         for f_n, f_s, txt_l in client_lines:
             c.setFont(f_n, f_s)
             c.drawString(55, ty, txt_l)
@@ -1824,7 +1833,7 @@ def generate_pdf_bytes(
     c.line((width / 2.0) - (title_w / 2.0), y - 2, (width / 2.0) + (title_w / 2.0), y - 2)
     y -= 26
 
-    bottom_limit = 96 if company == "Σούρτζης" else 62
+    bottom_limit = 90 if company == "Σούρτζης" else 62
 
     def check_space(needed_h):
         nonlocal y, page_num
@@ -1962,6 +1971,25 @@ def generate_pdf_bytes(
             y -= 12
             c.setFont(font_reg, 8.5)
             c.drawRightString(width - 50, y, seller_data['title'])
+    elif company == "Σούρτζης":
+        # ΣΦΡΑΓΙΔΑ / ΥΠΟΓΡΑΦΗ ΚΑΤΩ ΑΡΙΣΤΕΡΑ
+        sourtzis_sig = _find_first_asset([
+            "sourtzis ypografh.jpg",
+            "sourtzis_ypografh.jpg",
+            "sourtzis ypografh.png",
+            "sourtzis_ypografh.png",
+            "sig_sourtzis.png",
+            "sig_sourtzis.jpg",
+        ])
+        if sourtzis_sig:
+            c.drawImage(sourtzis_sig, 50, y - 62, width=185, height=62, preserveAspectRatio=True, mask='auto')
+            y -= 66
+        c.setFont(font_bld, 9.5)
+        c.drawString(50, y, seller_data['name'] or "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ Μον. Ι.Κ.Ε.")
+        if seller_data['title']:
+            y -= 12
+            c.setFont(font_reg, 8.5)
+            c.drawString(50, y, seller_data['title'])
     else:
         if company == "Πετρόπουλος":
             if petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
@@ -1978,7 +2006,6 @@ def generate_pdf_bytes(
     with open(pdf_filename, "rb") as f:
         pdf_bytes = f.read()
     return pdf_bytes
-
 # ==============================================================================
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
