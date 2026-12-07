@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 import streamlit as st
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph
@@ -484,7 +485,24 @@ database = {
     "FYBT -2.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "90-100", "price": 7385.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 910 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -2.50/M-B."},
     "FYBT -2.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "100-110", "price": 8000.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.80m (Ολικό 2.95m) — 100-110 HP — 24 Σφυριά — 990 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -2.80/M-B."},
     "FYBT -3.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "110-120", "price": 8615.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 3.00m (Ολικό 3.15m) — 110-120 HP — 28 Σφυριά — 1100 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -3.00/M-B."},
+
+    # --- 9. ΦΟΡΤΩΤΕΣ TENIAS & ΕΝΣΙΡΟΔΙΑΝΟΜΕΙΣ STRAUTMANN ---
+    "TENIAS TE10": {
+        "cat": "Φορτωτές Tenias",
+        "series": "Αναρτώμενοι Φορτωτές",
+        "price": 13000.00,
+        "info": "Κουβάς 2.00μ — Για Kubota M5092",
+        "desc": "Ένα καινούργιο και αμεταχείριστο αναρτώμενο φορτωτή TENIAS TE10 με κουβά 2.00μ για το Kubota M5092."
+    },
+    "STRAUTMANN VERTI-MIX 1401": {
+        "cat": "Ενσιροδιανομείς Strautmann",
+        "series": "VERTI-MIX",
+        "price": 58500.00,
+        "info": "12 m³ — Πόρτα αδειάσματος & κανόνι στρωσίματος",
+        "desc": "Ένα καινούργιο και αμεταχείριστο ενσιροδιανομέα STRAUTMANN VERTI-MIX 1401, δώδεκα κυβικών με πόρτα αδειάσματος και κανόνι στρωσίματος."
+    },
 }
+
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
 ATHENS_COMPANIES = ["Πετρόπουλος", "Φίλης", "Σούρτζης"]
@@ -1195,6 +1213,28 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             base += f"\n{get_includes_block_text(False, is_en=is_en)}"
         return base
 
+    if cat_name == "Φορτωτές Tenias":
+        if is_en:
+            base = f"A brand new and unused mounted front loader TENIAS {model_key} with 2.00m bucket for Kubota M5092."
+        else:
+            base = f"Ένα καινούργιο και αμεταχείριστο αναρτώμενο φορτωτή TENIAS {model_key} με κουβά 2.00μ για το Kubota M5092."
+        if has_front_linkage:
+            base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+        if include_extras_block:
+            base += f"\n{get_includes_block_text(False, is_en=is_en)}"
+        return base
+
+    if cat_name == "Ενσιροδιανομείς Strautmann":
+        if is_en:
+            base = f"A brand new and unused diet feeder / mixer wagon STRAUTMANN {model_key}, 12 cubic meters with discharge door and bedding blower."
+        else:
+            base = f"Ένα καινούργιο και αμεταχείριστο ενσιροδιανομέα STRAUTMANN {model_key}, δώδεκα κυβικών με πόρτα αδειάσματος και κανόνι στρωσίματος."
+        if has_front_linkage:
+            base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+        if include_extras_block:
+            base += f"\n{get_includes_block_text(False, is_en=is_en)}"
+        return base
+
     if cat_name == "Τρακτέρ" and is_narrow_tractor(model_key, item_data):
         has_cab = is_cab_model(model_key, item_data)
         hp_gr = format_hp_gr(hp_val) if hp_val != "" else ""
@@ -1209,6 +1249,50 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
         return base
 
     # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---
+    if is_en:
+        if cat_name == "Τρακτέρ":
+            hp_str = f"with a diesel engine stage V, power of {hp_val} HP" if hp_val else ""
+            text = f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key} {hp_str}, equipped with an approved safety roll-bar. "
+            text += f"It features standard equipment of series {series_name}."
+            if t_category:
+                text += f" It is category {t_category}."
+        elif cat_name == "Χωματουργικό":
+            text = f"A brand new and unused KUBOTA excavation machine type {model_key} ({info_text})."
+        elif cat_name == "Μανέζ Λοζάνο":
+            text = f"A brand new and unused Manez Lozano sprayer type {model_key} ({info_text})."
+        elif cat_name == "Κοπροδιανομείς ID DAVID":
+            text = f"A brand new and unused ID DAVID manure spreader type {model_key} ({info_text})."
+        else:
+            text = f"Machine {model_key} ({info_text})."
+        if has_front_linkage:
+            text += f" {get_front_linkage_text(company_gr, is_en=True)}"
+        if include_extras_block:
+            text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=True)}"
+    else:
+        if cat_name == "Τρακτέρ":
+            hp_str = f"με κινητήρα diesel stage V, ισχύος {hp_val} HP" if hp_val else ""
+            text = f"Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} {hp_str} και αψίδα προστασίας εγκεκριμένου τύπου. "
+            text += f"Διαθέτει βασικό εξοπλισμό σειράς {series_name}."
+            if t_category:
+                text += f" Είναι κατηγορίας {t_category}."
+        elif cat_name == "Χωματουργικό":
+            text = f"Ένα καινούριο και αμεταχείριστό χωματουργικό μηχάνημα KUBOTA τύπου {model_key} ({info_text})."
+        elif cat_name == "Μανέζ Λοζάνο":
+            text = f"Ψεκαστικό μηχάνημα Manez Lozano τύπου {model_key} ({info_text})."
+        elif cat_name == "Κοπροδιανομείς ID DAVID":
+            text = f"Κοπροδιανομέας ID DAVID τύπου {model_key} ({info_text})."
+        else:
+            text = f"Μηχάνημα {model_key} ({info_text})."
+        if has_front_linkage:
+            text += f" {get_front_linkage_text(company_gr, is_en=False)}"
+        if include_extras_block:
+            text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=False)}"
+        if style_key == "petropoulos":
+            text = apply_petropoulos_numbering(text, is_en=False)
+
+    return text
+
+      # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---#
     if is_en:
         if cat_name == "Τρακτέρ":
             hp_str = f"with a diesel engine stage V, power of {hp_val} HP" if hp_val else ""
@@ -1345,209 +1429,277 @@ def get_company_fonts(company):
 if "cart" not in st.session_state:
     st.session_state.cart = []
 
+def find_asset_file(filename):
+    if not filename:
+        return None
+    for folder in [".", "assets", "images", "logos", "stamps"]:
+        candidate = os.path.join(folder, filename)
+        if os.path.exists(candidate):
+            return candidate
+    return None
+
+def get_greek_fonts():
+    font_pairs = [
+        ("DejaVuSans", "DejaVuSans.ttf", "DejaVuSans-Bold", "DejaVuSans-Bold.ttf"),
+        ("Arial", "arial.ttf", "Arial-Bold", "arialbd.ttf"),
+        ("Calibri", "calibri.ttf", "Calibri-Bold", "calibrib.ttf"),
+    ]
+    search_dirs = [".", "fonts", r"C:\Windows\Fonts", "/usr/share/fonts/truetype/dejavu"]
+    for reg_name, reg_file, bld_name, bld_file in font_pairs:
+        reg_path = None
+        bld_path = None
+        for d in search_dirs:
+            r_cand = os.path.join(d, reg_file)
+            b_cand = os.path.join(d, bld_file)
+            if os.path.exists(r_cand):
+                reg_path = r_cand
+            if os.path.exists(b_cand):
+                bld_path = b_cand
+        if reg_path:
+            try:
+                if reg_name not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont(reg_name, reg_path))
+                if bld_path and bld_name not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont(bld_name, bld_path))
+                return reg_name, (bld_name if bld_path else reg_name)
+            except Exception:
+                pass
+    return "Helvetica", "Helvetica-Bold"
+
+
 # ==============================================================================
-# ΓΕΝΝΗΤΡΙΑ PDF ΜΕ ΞΕΧΩΡΙΣΤΟ OUTLINE / LAYOUT ΑΝΑ ΕΤΑΙΡΕΙΑ & ΣΥΝΕΡΓΑΤΗ
+# ΔΗΜΙΟΥΡΓΙΑ PDF
 # ==============================================================================
-def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is_english, offer_date, partner_assets=None, petropoulos_stamp_path=None):
-    pdf_filename = "temp_profora.pdf"
-    font_reg, font_bld = get_company_fonts(company)
+def generate_pdf_bytes(
+    client_data,
+    seller_data,
+    cart_items,
+    region,
+    company,
+    is_english,
+    offer_date,
+    partner_assets=None,
+    petropoulos_stamp_path=None,
+    vat_rate=0.24
+):
     partner_assets = partner_assets or {}
-
-    c = canvas.Canvas(pdf_filename, pagesize=letter)
-    width, height = letter
-
-    page_num = 1
     is_thessaloniki = (region == "Θεσσαλονίκη")
-    p_cfg = PARTNER_ASSETS_CONFIG.get(company, {})
+    p_cfg = PARTNER_ASSETS_CONFIG.get(company) if is_thessaloniki else None
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
-    company_afm = seller_data.get("afm", "") or ATHENS_COMPANY_PRESETS.get(company, {}).get("seller_afm", "")
+
+    if is_thessaloniki and p_cfg:
+        prefix = p_cfg["pdf_prefix"]
+    elif company == "Πετρόπουλος":
+        prefix = "Petropoulos"
+    elif company == "Φίλης":
+        prefix = "Filis"
+    else:
+        prefix = "Sourtzis"
+
+    pdf_filename = f"Prosfora_{prefix}_{offer_date.strftime('%Y%m%d')}.pdf"
+    c = canvas.Canvas(pdf_filename, pagesize=A4)
+    width, height = A4
+    font_reg, font_bld = get_greek_fonts()
+    page_num = 1
+
+    company_afm = seller_data.get("afm", "").strip()
+    if not company_afm and company == "Πετρόπουλος":
+        company_afm = PETROPOULOS_COMMON_AFM
 
     def draw_company_divider(x1, y_pos, x2):
         c.saveState()
         if is_thessaloniki and p_cfg:
             r, g, b = p_cfg["color_rgb"]
-            c.setStrokeColorRGB(r, g, b)
-            if p_cfg["outline_style"] == "left_bar":
-                c.setLineWidth(1.4)
-                c.line(x1, y_pos, x2, y_pos)
-            elif p_cfg["outline_style"] == "dashed_box":
+            ar, ag, ab = p_cfg["accent_rgb"]
+            style_mode = p_cfg["outline_style"]
+            if style_mode == "left_bar":
+                c.setStrokeColorRGB(r, g, b)
                 c.setLineWidth(1.0)
+                c.line(x1, y_pos, x2, y_pos)
+            elif style_mode == "dashed_box":
+                c.setStrokeColorRGB(r, g, b)
+                c.setLineWidth(0.9)
                 c.setDash(4, 3)
                 c.line(x1, y_pos, x2, y_pos)
             else:
+                c.setStrokeColorRGB(r, g, b)
                 c.setLineWidth(1.1)
-                c.line(x1, y_pos + 1.5, x2, y_pos + 1.5)
-                ar, ag, ab = p_cfg["accent_rgb"]
+                c.line(x1, y_pos, x2, y_pos)
                 c.setStrokeColorRGB(ar, ag, ab)
-                c.setLineWidth(0.6)
-                c.line(x1, y_pos - 1.5, x2, y_pos - 1.5)
+                c.setLineWidth(0.45)
+                c.line(x1, y_pos - 2.3, x2, y_pos - 2.3)
+        elif company == "Φίλης":
+            c.setStrokeColorRGB(0.08, 0.24, 0.48)
+            c.setLineWidth(1.0)
+            c.line(x1, y_pos, x2, y_pos)
+            c.setStrokeColorRGB(0.55, 0.70, 0.88)
+            c.setLineWidth(0.45)
+            c.line(x1, y_pos - 2.2, x2, y_pos - 2.2)
+        elif company == "Σούρτζης":
+            c.setStrokeColorRGB(0.80, 0.15, 0.05)
+            c.setLineWidth(0.85)
+            c.setDash(3, 2)
+            c.line(x1, y_pos, x2, y_pos)
         else:
-            if company == "Φίλης":
-                c.setStrokeColorRGB(0.08, 0.24, 0.48)
-                c.setLineWidth(1.3)
-                c.line(x1, y_pos, x2, y_pos)
-            elif company == "Σούρτζης":
-                c.setStrokeColorRGB(0.80, 0.15, 0.05)
-                c.setLineWidth(0.9)
-                c.line(x1, y_pos, x2, y_pos)
-            else:
-                c.setStrokeColorRGB(0.35, 0.42, 0.52)
-                c.setLineWidth(0.75)
-                c.line(x1, y_pos, x2, y_pos)
+            c.setStrokeColorRGB(0.84, 0.34, 0.0)
+            c.setLineWidth(0.9)
+            c.line(x1, y_pos, x2, y_pos)
         c.restoreState()
 
     def draw_header_footer():
         nonlocal page_num
-
         if page_num == 1:
             if is_thessaloniki and p_cfg:
                 r, g, b = p_cfg["color_rgb"]
-                logo_pos = p_cfg.get("logo_pos", "top_left")
-                formatted_date_str = offer_date.strftime("%d/%m/%Y")
+                ar, ag, ab = p_cfg["accent_rgb"]
+                style_mode = p_cfg["outline_style"]
 
-                if logo_pos == "top_left":
-                    if p_logo and os.path.exists(p_logo):
-                        c.drawImage(p_logo, 50, height - 74, width=215, height=46, preserveAspectRatio=True, mask='auto')
-                    else:
-                        c.setFont(font_bld, 11)
-                        c.setFillColorRGB(r, g, b)
-                        c.drawString(50, height - 48, company.upper())
-                        c.setFillColorRGB(0, 0, 0)
-
-                    c.setFont(font_reg, 8.5)
-                    c.drawRightString(width - 50, height - 38, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
-                    if seller_data['phone']:
-                        c.drawRightString(width - 50, height - 50, f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
-                    if seller_data['email']:
-                        c.drawRightString(width - 50, height - 62, f"Email: {seller_data['email']}")
-
-                elif logo_pos == "top_center":
-                    if p_logo and os.path.exists(p_logo):
-                        banner_w = 240
-                        banner_h = 48
-                        c.drawImage(p_logo, (width - banner_w) / 2.0, height - 74, width=banner_w, height=banner_h, preserveAspectRatio=True, mask='auto')
-                    else:
-                        c.setFont(font_bld, 11)
-                        c.setFillColorRGB(r, g, b)
-                        c.drawCentredString(width / 2.0, height - 48, company.upper())
-                        c.setFillColorRGB(0, 0, 0)
-
-                    c.setFont(font_reg, 8)
-                    c.drawRightString(width - 50, height - 79, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
-
+                if p_logo and os.path.exists(p_logo):
+                    c.drawImage(p_logo, 50, height - 80, width=165, height=44, preserveAspectRatio=True, mask='auto')
                 else:
-                    if p_logo and os.path.exists(p_logo):
-                        banner_w = 245
-                        banner_h = 46
-                        c.drawImage(p_logo, width - 50 - banner_w, height - 74, width=banner_w, height=banner_h, preserveAspectRatio=True, mask='auto')
-                    else:
-                        c.setFont(font_bld, 11)
-                        c.setFillColorRGB(r, g, b)
-                        c.drawRightString(width - 50, height - 48, company.upper())
-                        c.setFillColorRGB(0, 0, 0)
+                    c.saveState()
+                    c.setFillColorRGB(r, g, b)
+                    c.setFont(font_bld, 13)
+                    c.drawString(50, height - 52, p_cfg["header_title"])
+                    c.setFont(font_reg, 8.2)
+                    c.setFillColorRGB(0.25, 0.25, 0.25)
+                    c.drawString(50, height - 66, p_cfg["header_subtitle"])
+                    c.restoreState()
 
-                    c.setFont(font_reg, 8.5)
-                    c.drawString(50, height - 38, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
-                    if seller_data['phone']:
-                        c.drawString(50, height - 50, f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
-                    if seller_data['email']:
-                        c.drawString(50, height - 62, f"Email: {seller_data['email']}")
+                c.setFont(font_reg, 8.5)
+                hy = height - 42
+                if company_afm:
+                    c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                    hy -= 11
+                if seller_data['email']:
+                    c.drawRightString(width - 50, hy, f"Email: {seller_data['email']}")
+                    hy -= 11
+                if seller_data['phone']:
+                    c.drawRightString(width - 50, hy, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
+                    hy -= 11
+                c.setFont(font_bld, 9)
+                c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
-                draw_company_divider(50, height - 84, width - 50)
+                c.saveState()
+                if style_mode == "left_bar":
+                    c.setStrokeColorRGB(r, g, b)
+                    c.setLineWidth(2.2)
+                    c.line(50, height - 88, width - 50, height - 88)
+                elif style_mode == "dashed_box":
+                    c.setStrokeColorRGB(r, g, b)
+                    c.setLineWidth(1.2)
+                    c.setDash(6, 3)
+                    c.line(50, height - 88, width - 50, height - 88)
+                else:
+                    c.setStrokeColorRGB(r, g, b)
+                    c.setLineWidth(1.5)
+                    c.line(50, height - 86, width - 50, height - 86)
+                    c.setStrokeColorRGB(ar, ag, ab)
+                    c.setLineWidth(0.7)
+                    c.line(50, height - 89.5, width - 50, height - 89.5)
+                c.restoreState()
 
             elif company == "Πετρόπουλος":
-                logo2_path = "PETROPOULOS_GROUP_Logo_Colour-1.jpg"
-                if os.path.exists(logo2_path):
-                    c.drawImage(logo2_path, 50, height - 60, width=120, height=35, preserveAspectRatio=True, mask='auto')
-
-                logo1_path = "ΕΛΞΙΣ-03.png"
-                if os.path.exists(logo1_path):
-                    c.drawImage(logo1_path, width - 145, height - 70, width=95, height=45, preserveAspectRatio=True, mask='auto')
-
-                c.setFont(font_reg, 9)
-                c.drawRightString(width - 155, height - 30, f"Τηλ / Κινητό : {seller_data['phone']}")
-                c.drawRightString(width - 155, height - 43, f"E-mail : {seller_data['email']}")
-                formatted_date_str = offer_date.strftime("Αθήνα, %d %B %Y") if not is_english else offer_date.strftime("Athens, %B %d, %Y")
-                c.drawRightString(width - 155, height - 56, formatted_date_str)
-
-                draw_company_divider(50, height - 78, width - 50)
-
-            elif company == "Φίλης":
-                c.setFont(font_bld, 13)
-                c.setFillColorRGB(0.08, 0.24, 0.48)
-                c.drawString(50, height - 42, "ΦΙΛΗΣ - ΓΕΩΡΓΙΚΟΣ ΕΞΟΠΛΙΣΜΟΣ" if not is_english else "FILIS - AGRICULTURAL EQUIPMENT")
-                c.setFillColorRGB(0, 0, 0)
-
-                c.setFont(font_reg, 8.8)
-                formatted_date_str = offer_date.strftime("%d/%m/%Y")
-                c.drawRightString(width - 50, height - 32, f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}")
-                if seller_data['phone']:
-                    c.drawRightString(width - 50, height - 44, f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
-                if seller_data['email']:
-                    c.drawRightString(width - 50, height - 56, f"Email: {seller_data['email']}")
-                if company_afm:
-                    c.drawRightString(width - 50, height - 68, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-
-                draw_company_divider(50, height - 76, width - 50)
-
-            else:  # Σούρτζης
-                sourtzis_top_logo = None
-                for candidate_top in [
-                    "sourtzis banner.jpg", "sourtzis banner.jpeg", "sourtzis banner.png",
-                    "sourtzis_banner.jpg", "sourtzis_banner.png",
-                    "sourtzis_header.png", "sourtzis_header.jpg", "image_7335d5.png"
-                ]:
-                    if os.path.exists(candidate_top):
-                        sourtzis_top_logo = candidate_top
-                        break
-
-                if sourtzis_top_logo:
-                    c.drawImage(sourtzis_top_logo, 50, height - 72, width=width - 100, height=48, preserveAspectRatio=True, mask='auto')
+                logo_path = find_asset_file("logo.png")
+                if logo_path:
+                    c.drawImage(logo_path, 50, height - 75, width=160, height=40, preserveAspectRatio=True, mask='auto')
                 else:
                     c.setFont(font_bld, 12)
-                    c.setFillColorRGB(0.8, 0.15, 0.05)
-                    c.drawString(50, height - 42, "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ Μον. Ι.Κ.Ε." if not is_english else "TRACTEBORIKI SOURTZIS Single Member I.K.E.")
-                    c.setFillColorRGB(0, 0, 0)
+                    c.drawString(50, height - 55, "ΠΕΤΡΟΣ ΠΕΤΡΟΠΟΥΛΟΣ ΑΕΒΕ")
 
-                formatted_date_str = offer_date.strftime("%d/%m/%Y")
-                c.setFont(font_reg, 8)
-                parts_top = [f"{'Ημερομηνία' if not is_english else 'Date'}: {formatted_date_str}"]
-                if seller_data['phone']:
-                    parts_top.append(f"{'Τηλ' if not is_english else 'Tel'}: {seller_data['phone']}")
-                if seller_data['email']:
-                    parts_top.append(f"Email: {seller_data['email']}")
+                c.setFont(font_reg, 8.5)
+                c.drawRightString(width - 50, height - 42, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                c.drawRightString(width - 50, height - 53, f"Email: {seller_data['email']}")
+                c.drawRightString(width - 50, height - 64, f"{'Κιν.' if not is_english else 'Mob.'}: {seller_data['phone']}")
+                c.setFont(font_bld, 9)
+                c.drawRightString(width - 50, height - 76, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+
+            elif company == "Φίλης":
+                filis_logo = find_asset_file("logo_filis.png")
+                if filis_logo:
+                    c.drawImage(filis_logo, 50, height - 76, width=165, height=42, preserveAspectRatio=True, mask='auto')
+                else:
+                    c.saveState()
+                    c.setFillColorRGB(0.08, 0.24, 0.48)
+                    c.setFont(font_bld, 14)
+                    c.drawString(50, height - 50, "ΦΙΛΗΣ ΒΑΣΙΛΕΙΟΣ")
+                    c.setFont(font_reg, 8.5)
+                    c.setFillColorRGB(0.25, 0.25, 0.25)
+                    c.drawString(50, height - 64, "ΕΜΠΟΡΙΑ ΑΓΡΟΤΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ & ΑΝΤΑΛΛΑΚΤΙΚΩΝ")
+                    c.restoreState()
+
+                c.setFont(font_reg, 8.5)
+                hy = height - 42
                 if company_afm:
-                    parts_top.append(f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-                c.drawRightString(width - 50, height - 83, "   |   ".join(parts_top))
+                    c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                    hy -= 11
+                if seller_data['email']:
+                    c.drawRightString(width - 50, hy, f"Email: {seller_data['email']}")
+                    hy -= 11
+                if seller_data['phone']:
+                    c.drawRightString(width - 50, hy, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
+                    hy -= 11
+                c.setFont(font_bld, 9)
+                c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
-                draw_company_divider(50, height - 88, width - 50)
-        else:
-            draw_company_divider(50, height - 40, width - 50)
+                c.saveState()
+                c.setStrokeColorRGB(0.08, 0.24, 0.48)
+                c.setLineWidth(1.5)
+                c.line(50, height - 85, width - 50, height - 85)
+                c.restoreState()
+
+            else:  # Σούρτζης
+                sourtzis_logo = find_asset_file("logo_sourtzis.png")
+                if sourtzis_logo:
+                    c.drawImage(sourtzis_logo, 50, height - 76, width=165, height=42, preserveAspectRatio=True, mask='auto')
+                else:
+                    c.saveState()
+                    c.setFillColorRGB(0.80, 0.15, 0.05)
+                    c.setFont(font_bld, 14)
+                    c.drawString(50, height - 50, "ΣΟΥΡΤΖΗΣ ΔΗΜΗΤΡΙΟΣ")
+                    c.setFont(font_reg, 8.5)
+                    c.setFillColorRGB(0.25, 0.25, 0.25)
+                    c.drawString(50, height - 64, "ΓΕΩΡΓΙΚΑ ΜΗΧΑΝΗΜΑΤΑ — ΑΝΤΑΛΛΑΚΤΙΚΑ — SERVICE")
+                    c.restoreState()
+
+                c.setFont(font_reg, 8.5)
+                hy = height - 42
+                if company_afm:
+                    c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                    hy -= 11
+                if seller_data['email']:
+                    c.drawRightString(width - 50, hy, f"Email: {seller_data['email']}")
+                    hy -= 11
+                if seller_data['phone']:
+                    c.drawRightString(width - 50, hy, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
+                    hy -= 11
+                c.setFont(font_bld, 9)
+                c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+
+                c.saveState()
+                c.setStrokeColorRGB(0.80, 0.15, 0.05)
+                c.setLineWidth(1.4)
+                c.line(50, height - 85, width - 50, height - 85)
+                c.restoreState()
 
         if company == "Σούρτζης":
-            sourtzis_sig_logo = None
-            for candidate_sig in [
-                "sourtzis ypografh.jpg", "sourtzis ypografh.jpeg", "sourtzis ypografh.png",
-                "sourtzis_ypografh.jpg", "sourtzis_ypografh.png",
-                "sourtzis_signature.jpg", "sourtzis_signature.png"
-            ]:
-                if os.path.exists(candidate_sig):
-                    sourtzis_sig_logo = candidate_sig
-                    break
-
-            draw_company_divider(50, 82, width - 50)
-
-            if sourtzis_sig_logo:
-                c.drawImage(sourtzis_sig_logo, 50, 22, width=210, height=55, preserveAspectRatio=True, mask='auto')
-            else:
-                c.setFont(font_reg, 7)
-                c.drawString(50, 32, f"ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ ΜΟΝ ΙΚΕ — ΑΦΜ: {company_afm or '999352130'} — ΑΝΤΙΠΡΟΣΩΠΟΙ: KUBOTA")
-
-            c.setFont(font_reg, 7)
-            c.drawRightString(width - 50, 32, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
+            c.saveState()
+            c.setStrokeColorRGB(0.80, 0.15, 0.05)
+            c.setLineWidth(0.8)
+            c.line(50, 82, width - 50, 82)
+            c.setFillColorRGB(0.25, 0.25, 0.25)
+            c.setFont(font_bld, 7.3)
+            c.drawString(50, 70, "ΣΟΥΡΤΖΗΣ ΔΗΜΗΤΡΙΟΣ — ΓΕΩΡΓΙΚΑ ΜΗΧΑΝΗΜΑΤΑ & ΑΝΤΑΛΛΑΚΤΙΚΑ")
+            c.setFont(font_reg, 6.8)
+            c.drawString(50, 59, "ΠΕΡΙΟΧΗ ΔΙΟΝΥΣΟΣ  |  Τ.Κ. 32004, ΟΡΧΟΜΕΝΟΣ ΒΟΙΩΤΙΑΣ  |  ΤΗΛ.: 22610 34717 / ΚΙΝ.: 698 119 1011")
+            c.drawString(50, 49, "E-MAIL: dimitris.sourtzis@gmail.com  |  ΑΦΜ: 109427077  |  Δ.Ο.Υ. ΛΙΒΑΔΕΙΑΣ")
+            c.setFont(font_reg, 7.2)
+            c.drawRightString(width - 50, 49, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
+            c.restoreState()
         else:
-            draw_company_divider(50, 45, width - 50)
+            c.setLineWidth(0.5)
+            c.line(50, 45, width - 50, 45)
             c.setFont(font_reg, 7)
 
             if is_thessaloniki and p_cfg:
@@ -1563,89 +1715,106 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
 
     draw_header_footer()
 
+    # --- ΣΥΝΘΕΣΗ ΓΡΑΜΜΩΝ ΠΕΛΑΤΗ (Περιλαμβάνει Επάγγελμα & Κινητό) ---
+    prof_mob_parts = []
+    if client_data.get("profession"):
+        prof_mob_parts.append(f"{'ΕΠΑΓΓΕΛΜΑ' if not is_english else 'PROFESSION'}: {client_data['profession']}")
+    if client_data.get("mobile"):
+        prof_mob_parts.append(f"{'ΚΙΝΗΤΟ' if not is_english else 'MOBILE'}: {client_data['mobile']}")
+    prof_mob_line = "   |   ".join(prof_mob_parts)
+
+    client_lines = [
+        (font_bld, 9.5, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}"),
+    ]
+    if prof_mob_line:
+        client_lines.append((font_reg, 8.8, prof_mob_line))
+    if client_data.get("address"):
+        client_lines.append((font_reg, 9.0, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}"))
+    if client_data.get("afm"):
+        client_lines.append((font_reg, 9.0, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}"))
+
+    box_h = max(56, 16 + len(client_lines) * 14)
+
     if is_thessaloniki and p_cfg:
         r, g, b = p_cfg["color_rgb"]
         ar, ag, ab = p_cfg["accent_rgb"]
         style_mode = p_cfg["outline_style"]
+        box_bottom = height - 98 - box_h
 
         if style_mode == "left_bar":
             c.saveState()
             c.setFillColorRGB(r, g, b)
-            c.rect(50, height - 154, 5, 56, stroke=0, fill=1)
+            c.rect(50, box_bottom, 5, box_h, stroke=0, fill=1)
             c.setStrokeColorRGB(ar, ag, ab)
             c.setLineWidth(0.9)
-            c.rect(55, height - 154, width - 105, 56, stroke=1, fill=0)
+            c.rect(55, box_bottom, width - 105, box_h, stroke=1, fill=0)
             c.restoreState()
         elif style_mode == "dashed_box":
             c.saveState()
             c.setFillColorRGB(0.99, 0.96, 0.93)
-            c.rect(50, height - 154, width - 100, 56, stroke=0, fill=1)
+            c.rect(50, box_bottom, width - 100, box_h, stroke=0, fill=1)
             c.setStrokeColorRGB(r, g, b)
             c.setLineWidth(0.9)
             c.setDash(5, 3)
-            c.rect(50, height - 154, width - 100, 56, stroke=1, fill=0)
+            c.rect(50, box_bottom, width - 100, box_h, stroke=1, fill=0)
             c.restoreState()
         else:
             c.saveState()
             c.setFillColorRGB(0.96, 0.94, 0.99)
-            c.rect(50, height - 154, width - 100, 56, stroke=0, fill=1)
+            c.rect(50, box_bottom, width - 100, box_h, stroke=0, fill=1)
             c.setStrokeColorRGB(r, g, b)
             c.setLineWidth(1.1)
             c.line(50, height - 98, width - 50, height - 98)
-            c.line(50, height - 154, width - 50, height - 154)
+            c.line(50, box_bottom, width - 50, box_bottom)
             c.restoreState()
 
-        c.setFont(font_bld, 9.5)
-        c.drawString(62, height - 114, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
-        c.setFont(font_reg, 9)
-        if client_data['address']:
-            c.drawString(62, height - 129, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
-        if client_data['afm']:
-            c.drawString(62, height - 144, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
-        y = height - 172
+        ty = height - 114
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(62, ty, txt_l)
+            ty -= 14
+        y = box_bottom - 18
 
     elif company == "Φίλης":
+        box_bottom = height - 94 - box_h
         c.saveState()
         c.setFillColorRGB(0.95, 0.97, 1.0)
-        c.rect(50, height - 148, width - 100, 54, stroke=0, fill=1)
+        c.rect(50, box_bottom, width - 100, box_h, stroke=0, fill=1)
         c.setStrokeColorRGB(0.08, 0.24, 0.48)
         c.setLineWidth(1.0)
-        c.rect(50, height - 148, width - 100, 54, stroke=1, fill=0)
+        c.rect(50, box_bottom, width - 100, box_h, stroke=1, fill=0)
         c.restoreState()
 
-        c.setFont(font_bld, 9.5)
-        c.drawString(60, height - 110, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
-        c.setFont(font_reg, 9)
-        if client_data['address']:
-            c.drawString(60, height - 125, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
-        if client_data['afm']:
-            c.drawString(60, height - 140, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
-        y = height - 166
+        ty = height - 110
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(60, ty, txt_l)
+            ty -= 14
+        y = box_bottom - 18
 
     elif company == "Σούρτζης":
+        box_bottom = height - 96 - box_h
         c.saveState()
         c.setStrokeColorRGB(0.80, 0.15, 0.05)
         c.setLineWidth(0.9)
         c.line(50, height - 96, width - 50, height - 96)
-        c.line(50, height - 148, width - 50, height - 148)
+        c.line(50, box_bottom, width - 50, box_bottom)
         c.restoreState()
 
-        c.setFont(font_bld, 9.5)
-        c.drawString(55, height - 110, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
-        c.setFont(font_reg, 9)
-        if client_data['address']:
-            c.drawString(55, height - 125, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
-        if client_data['afm']:
-            c.drawString(55, height - 140, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
-        y = height - 166
+        ty = height - 110
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(55, ty, txt_l)
+            ty -= 14
+        y = box_bottom - 18
 
     else:  # Πετρόπουλος
-        c.setFont(font_bld, 9.5)
-        c.drawString(50, height - 96, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")
-        c.setFont(font_reg, 9)
-        c.drawString(50, height - 111, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}")
-        c.drawString(50, height - 126, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
-        y = height - 148
+        ty = height - 96
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(50, ty, txt_l)
+            ty -= 14
+        y = ty - 8
 
     c.setFont(font_bld, 12)
     title_str = "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER"
@@ -1707,6 +1876,8 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
                 "Κοπροδιανομείς ID DAVID": "MANURE SPREADER",
                 "Τρυγητικές Μηχανές": "GRAPE HARVESTER",
                 "Καταστροφείς Astras": "ASTRAS MULCHER",
+                "Φορτωτές Tenias": "FRONT LOADER",
+                "Ενσιροδιανομείς Strautmann": "FEED MIXER",
             }
             cat_label = cat_map_en.get(cat_label, cat_label.upper())
 
@@ -1738,18 +1909,29 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         draw_company_divider(50, y, width - 50)
         y -= 14
 
-    vat_amount = total_net_all * 0.24
+    vat_pct_int = int(round(vat_rate * 100))
+    vat_amount = total_net_all * vat_rate
     grand_total = total_net_all + vat_amount
 
     check_space(80)
     c.setFont(font_reg, 9.5)
     c.drawRightString(width - 50, y, f"{'Καθαρή Αξία' if not is_english else 'Net Amount'}: {total_net_all:,.2f} €")
     y -= 14
-    c.drawRightString(width - 50, y, f"{'Φ.Π.Α. 24%' if not is_english else 'VAT 24%'}: {vat_amount:,.2f} €")
+    c.drawRightString(width - 50, y, f"{'Φ.Π.Α.' if not is_english else 'VAT'} {vat_pct_int}%: {vat_amount:,.2f} €")
     y -= 15
     c.setFont(font_bld, 11)
     c.drawRightString(width - 50, y, f"{'ΤΕΛΙΚΟ ΣΥΝΟΛΟ' if not is_english else 'GRAND TOTAL'}: {grand_total:,.2f} €")
-    y -= 24
+    y -= 22
+
+    compliance_line = (
+        "Ο ελκυστήρας διαθέτει ελληνική και ευρωπαϊκή έγκριση τύπου και τα παρελκόμενα σήμανση CE. "
+        "Όλα τα προσφερόμενα μηχανήματα είναι σύννομα με την ελληνική και ευρωπαϊκή νομοθεσία που τα διέπουν."
+        if not is_english else
+        "The tractor has Greek and European type approval and the implements carry CE marking. "
+        "All offered machinery complies with applicable Greek and European legislation."
+    )
+    draw_wrapped_paragraph(compliance_line, 50, width - 100, font_reg, 8.5, 11.5)
+    y -= 6
 
     terms_lines = (
         [
@@ -1926,6 +2108,13 @@ with st.container(border=True):
         client_name = st.text_input("Ονοματεπώνυμο / Επωνυμία Πελάτη", placeholder="π.χ. ΓΕΩΡΓΙΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ")
     with c2:
         client_afm = st.text_input("ΑΦΜ Πελάτη", placeholder="π.χ. 123456789")
+
+    c3, c4 = st.columns(2)
+    with c3:
+        client_profession = st.text_input("Επάγγελμα Πελάτη", placeholder="π.χ. Αγρότης / Κτηνοτρόφος")
+    with c4:
+        client_mobile = st.text_input("Κινητό Πελάτη", placeholder="π.χ. 69XXXXXXXX")
+
     client_address = st.text_input("Διεύθυνση Πελάτη", placeholder="π.χ. Λεωφόρος Αθηνών 120, ΤΚ 10442")
 
 # --- ΕΠΙΛΟΓΗ ΕΙΔΟΥΣ & ΠΡΟΣΘΗΚΗ ΣΤΗ ΛΙΣΤΑ ---
@@ -2009,9 +2198,29 @@ with st.container(border=True):
 
         st.divider()
 
+        vat_choice = st.radio(
+            "Συντελεστής Φ.Π.Α.",
+            options=[13, 24],
+            format_func=lambda x: f"{x}%",
+            index=1,
+            horizontal=True,
+            key="vat_rate_choice"
+        )
+        vat_rate = vat_choice / 100.0
+
+        preview_net = sum(i["qty"] * i["price"] for i in st.session_state.cart)
+        preview_vat = preview_net * vat_rate
+        preview_grand = preview_net + preview_vat
+        st.caption(
+            f"Καθαρή Αξία: {preview_net:,.2f} €  |  Φ.Π.Α. {vat_choice}%: {preview_vat:,.2f} €  |  "
+            f"Τελικό Σύνολο: {preview_grand:,.2f} €"
+        )
+
         client_payload = {
             "name": client_name.strip() or ("ΠΕΛΑΤΗΣ" if not is_english else "CUSTOMER"),
             "afm": client_afm.strip(),
+            "profession": client_profession.strip(),
+            "mobile": client_mobile.strip(),
             "address": client_address.strip(),
         }
         seller_payload = {
@@ -2031,7 +2240,8 @@ with st.container(border=True):
             is_english=is_english,
             offer_date=effective_offer_date,
             partner_assets=partner_assets,
-            petropoulos_stamp_path=petropoulos_stamp_path
+            petropoulos_stamp_path=petropoulos_stamp_path,
+            vat_rate=vat_rate
         )
 
         safe_client = re.sub(r"[^A-Za-z0-9Α-Ωα-ωάέήίόύώ_-]+", "_", client_payload["name"]).strip("_") or "Profora"
@@ -2044,4 +2254,3 @@ with st.container(border=True):
             mime="application/pdf",
             type="primary"
         )
-        
