@@ -268,7 +268,7 @@ database = {
         )
     },
 
-    # --- 8. ΚΑΤΑΣΤΡΟΦΕΙΣ ASTRAS (ΕΙΚΟΝΕΣ 1-8) ---
+    # --- 8. ΚΑΤΑΣΤΡΟΦΕΙΣ ASTRAS (ΕΙΚΟΝΕΣ 1-16) ---
     "FEET -0.80/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2460.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 0.8m (Ολικό 0.95m) — 18-20 HP — 8 Σφυριά — 170 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -0.80/S-B."},
     "FEET -0.90/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2537.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 0.9m (Ολικό 1.05m) — 18-20 HP — 8 Σφυριά — 180 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -0.90/S-B."},
     "FEET -1.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "18-20", "price": 2614.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.0m (Ολικό 1.15m) — 18-20 HP — 12 Σφυριά — 190 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.00/S-B."},
@@ -379,6 +379,85 @@ database = {
     "FBT -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "70-80", "price": 5542.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 20 Σφυριά — 690 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.00/M-B."},
     "FBT -2.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "80-90", "price": 5852.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 20 Σφυριά — 740 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.20/M-B."},
     "FBT -2.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-B)", "hp": "90-100", "price": 6615.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 840 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.50/M-B."},
+
+    "FBT -1.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "25-30", "price": 5100.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 18 Σφυριά — 410 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.20/M-L."},
+    "FBT -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "30-35", "price": 5170.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 20 Σφυριά — 460 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.30/M-L."},
+    "FBT -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "30-40", "price": 5240.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 20 Σφυριά — 500 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.40/M-L."},
+    "FBT -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "40-50", "price": 5315.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 24 Σφυριά — 540 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.50/M-L."},
+    "FBT -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "50-60", "price": 5390.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 24 Σφυριά — 570 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.60/M-L."},
+    "FBT -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "60-70", "price": 5620.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 28 Σφυριά — 620 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -1.80/M-L."},
+    "FBT -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "70-80", "price": 5850.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 30 Σφυριά — 690 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.00/M-L."},
+    "FBT -2.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "80-90", "price": 6160.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 36 Σφυριά — 740 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.20/M-L."},
+    "FBT -2.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός (FBT M-L)", "hp": "90-100", "price": 6923.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 40 Σφυριά — 840 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός ASTRAS FBT -2.50/M-L."},
+
+    "FBTO -1.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "25-30", "price": 5562.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 12 Σφυριά — 410 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.20/M-B."},
+    "FBTO -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "30-35", "price": 5632.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 12 Σφυριά — 460 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.30/M-B."},
+    "FBTO -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "30-40", "price": 5701.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 12 Σφυριά — 500 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.40/M-B."},
+    "FBTO -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "40-50", "price": 5852.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 16 Σφυριά — 540 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.50/M-B."},
+    "FBTO -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "50-60", "price": 6082.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 16 Σφυριά — 570 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.60/M-B."},
+    "FBTO -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "60-70", "price": 6218.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 18 Σφυριά — 620 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.80/M-B."},
+    "FBTO -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "70-80", "price": 6388.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 20 Σφυριά — 690 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -2.00/M-B."},
+    "FBTO -2.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "80-90", "price": 6852.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 20 Σφυριά — 740 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -2.20/M-B."},
+    "FBTO -2.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-B)", "hp": "90-100", "price": 7615.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 840 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -2.50/M-B."},
+
+    "FBTO -1.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "25-30", "price": 5715.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 18 Σφυριά — 410 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.20/M-L."},
+    "FBTO -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "30-35", "price": 5785.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 20 Σφυριά — 460 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.30/M-L."},
+    "FBTO -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "30-40", "price": 5855.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 20 Σφυριά — 500 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.40/M-L."},
+    "FBTO -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "40-50", "price": 6162.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 24 Σφυριά — 540 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.50/M-L."},
+    "FBTO -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "50-60", "price": 6236.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 24 Σφυριά — 570 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.60/M-L."},
+    "FBTO -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "60-70", "price": 6462.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 28 Σφυριά — 620 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -1.80/M-L."},
+    "FBTO -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "70-80", "price": 6697.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 32 Σφυριά — 690 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -2.00/M-L."},
+    "FBTO -2.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "80-90", "price": 7006.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 36 Σφυριά — 740 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -2.20/M-L."},
+    "FBTO -2.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Υδραυλικός με Υδρ. Πόρτα (FBTO M-L)", "hp": "90-100", "price": 7692.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 40 Σφυριά — 840 kg — Υδραυλική πόρτα, Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός με υδραυλική πόρτα ASTRAS FBTO -2.50/M-L."},
+
+    "FBTD -1.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "25-30", "price": 6558.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 12 Σφυριά — 460 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.20/M-B."},
+    "FBTD -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "30-35", "price": 6628.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 12 Σφυριά — 500 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.30/M-B."},
+    "FBTD -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "30-40", "price": 6698.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 12 Σφυριά — 550 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.40/M-B."},
+    "FBTD -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "40-50", "price": 6772.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 16 Σφυριά — 600 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.50/M-B."},
+    "FBTD -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "50-60", "price": 6848.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 16 Σφυριά — 640 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.60/M-B."},
+    "FBTD -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "60-70", "price": 7078.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 18 Σφυριά — 700 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.80/M-B."},
+    "FBTD -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "70-80", "price": 7308.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 20 Σφυριά — 780 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -2.00/M-B."},
+    "FBTD -2.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "80-90", "price": 7618.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 20 Σφυριά — 830 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -2.20/M-B."},
+    "FBTD -2.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-B)", "hp": "90-100", "price": 8380.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 910 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -2.50/M-B."},
+
+    "FBTD -1.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "25-30", "price": 6942.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 18 Σφυριά — 460 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.20/M-L."},
+    "FBTD -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "30-35", "price": 7012.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 20 Σφυριά — 500 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.30/M-L."},
+    "FBTD -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "30-40", "price": 7082.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 24 Σφυριά — 550 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.40/M-L."},
+    "FBTD -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "40-50", "price": 7157.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 24 Σφυριά — 600 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.50/M-L."},
+    "FBTD -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "50-60", "price": 7232.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 28 Σφυριά — 640 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.60/M-L."},
+    "FBTD -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "60-70", "price": 7462.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 30 Σφυριά — 700 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -1.80/M-L."},
+    "FBTD -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "70-80", "price": 7692.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 32 Σφυριά — 780 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -2.00/M-L."},
+    "FBTD -2.20/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "80-90", "price": 8002.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 36 Σφυριά — 830 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -2.20/M-L."},
+    "FBTD -2.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Β.Τ Υδραυλικός Διπλής Ζεύξης (FBTD M-L)", "hp": "90-100", "price": 8765.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 42 Σφυριά — 910 kg — Διπλής ζεύξης, Στροφέιο 160mm, Group Comer T312 Ιταλικό 500 ή 1000 PTO, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου υδραυλικός διπλής ζεύξης ASTRAS FBTD -2.50/M-L."},
+
+    "FBT -1.20/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "25-30", "price": 4253.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 12 Σφυριά — 410 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.20/S-B."},
+    "FBT -1.30/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "30-35", "price": 4323.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 12 Σφυριά — 460 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.30/S-B."},
+    "FBT -1.40/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "30-40", "price": 4393.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 12 Σφυριά — 500 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.40/S-B."},
+    "FBT -1.50/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "40-50", "price": 4468.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 16 Σφυριά — 540 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.50/S-B."},
+    "FBT -1.60/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "50-60", "price": 4543.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 16 Σφυριά — 570 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.60/S-B."},
+    "FBT -1.80/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "60-70", "price": 4773.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 18 Σφυριά — 620 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.80/S-B."},
+    "FBT -2.00/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "70-80", "price": 5003.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 20 Σφυριά — 690 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -2.00/S-B."},
+    "FBT -2.20/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "80-90", "price": 5313.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 20 Σφυριά — 740 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -2.20/S-B."},
+    "FBT -2.50/S-B": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-B)", "hp": "90-100", "price": 5846.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 840 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -2.50/S-B."},
+
+    "FBT -1.20/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "25-30", "price": 4638.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.20m (Ολικό 1.35m) — 25-30 HP — 18 Σφυριά — 410 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.20/S-L."},
+    "FBT -1.30/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "30-35", "price": 4708.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 30-35 HP — 20 Σφυριά — 460 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.30/S-L."},
+    "FBT -1.40/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "30-40", "price": 4778.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 30-40 HP — 20 Σφυριά — 500 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.40/S-L."},
+    "FBT -1.50/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "40-50", "price": 4863.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 24 Σφυριά — 540 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.50/S-L."},
+    "FBT -1.60/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "50-60", "price": 4928.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 24 Σφυριά — 570 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.60/S-L."},
+    "FBT -1.80/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "60-70", "price": 5158.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 28 Σφυριά — 620 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -1.80/S-L."},
+    "FBT -2.00/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "70-80", "price": 5388.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 30 Σφυριά — 690 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -2.00/S-L."},
+    "FBT -2.20/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "80-90", "price": 5698.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 36 Σφυριά — 740 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -2.20/S-L."},
+    "FBT -2.50/S-L": {"cat": "Καταστροφείς Astras", "series": "Βαρέου Τύπου Σταθερός (FBT S-L)", "hp": "90-100", "price": 6077.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 40 Σφυριά — 840 kg — Στροφέιο 160mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας βαρέου τύπου σταθερός ASTRAS FBT -2.50/S-L."},
+
+    "FYBT -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "40-50", "price": 5539.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 40-50 HP — 12 Σφυριά — 640 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -1.50/M-B."},
+    "FYBT -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "50-60", "price": 5692.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 50-60 HP — 16 Σφυριά — 680 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -1.60/M-B."},
+    "FYBT -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "60-70", "price": 6000.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 60-70 HP — 18 Σφυριά — 750 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -1.80/M-B."},
+    "FYBT -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "70-80", "price": 6308.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 70-80 HP — 20 Σφυριά — 790 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -2.00/M-B."},
+    "FYBT -2.20/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "80-90", "price": 6616.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.20m (Ολικό 2.35m) — 80-90 HP — 20 Σφυριά — 840 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -2.20/M-B."},
+    "FYBT -2.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "90-100", "price": 7385.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.50m (Ολικό 2.65m) — 90-100 HP — 24 Σφυριά — 910 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -2.50/M-B."},
+    "FYBT -2.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "100-110", "price": 8000.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.80m (Ολικό 2.95m) — 100-110 HP — 24 Σφυριά — 990 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -2.80/M-B."},
+    "FYBT -3.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Υπέρ Βαρέου Τύπου Υδραυλικός (FYBT M-B)", "hp": "110-120", "price": 8615.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 3.00m (Ολικό 3.15m) — 110-120 HP — 28 Σφυριά — 1100 kg — Στροφέιο 203mm, Group Comer T312 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας υπέρ βαρέου τύπου υδραυλικός ASTRAS FYBT -3.00/M-B."},
 }
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
@@ -484,14 +563,18 @@ def _extract_astras_specs(model_key, series_name, info_text, hp_val):
     combined_low = f"{series_name} {info_text}".lower()
     is_hyd_shift = "υδραυλικός" in combined_low and "σταθερός" not in combined_low
     is_hyd_door = "υδραυλική πόρτα" in combined_low
+    is_double_hitch = "διπλής ζεύξης" in combined_low
     is_economy = "economy" in combined_low
 
     if "ελαφρού τύπου" in combined_low:
         duty_gr = "ελαφρού τύπου σταθερός"
         duty_en = "fixed light-duty"
-    elif "βαρέου τύπου" in combined_low:
-        duty_gr = "βαρέου τύπου υδραυλικός" if is_hyd_shift else "βαρέου τύπου"
-        duty_en = "hydraulic heavy-duty" if is_hyd_shift else "heavy-duty"
+    elif "υπέρ βαρέου τύπου" in combined_low:
+        duty_gr = "υπέρ βαρέου τύπου υδραυλικός" if is_hyd_shift else "υπέρ βαρέου τύπου"
+        duty_en = "hydraulic super heavy-duty" if is_hyd_shift else "super heavy-duty"
+    elif "βαρέου τύπου" in combined_low or "β.τ" in combined_low:
+        duty_gr = "βαρέου τύπου υδραυλικός" if is_hyd_shift else "βαρέου τύπου σταθερός"
+        duty_en = "hydraulic heavy-duty" if is_hyd_shift else "fixed heavy-duty"
     else:
         if is_hyd_shift and is_hyd_door:
             duty_gr = "ημιβαρέου τύπου υδραυλικός με υδραυλική πόρτα"
@@ -515,6 +598,7 @@ def _extract_astras_specs(model_key, series_name, info_text, hp_val):
         "duty_en": duty_en,
         "is_hyd_shift": is_hyd_shift,
         "is_hyd_door": is_hyd_door,
+        "is_double_hitch": is_double_hitch,
         "is_economy": is_economy,
     }
 
@@ -545,24 +629,33 @@ def _build_astras_text_by_style(style_key, model_key, series_name, info_text, hp
             mech_en.append(f"weight {s['weight']}")
         mech_str = ", ".join(mech_en)
 
+        extras_en = []
+        if s["is_double_hitch"]:
+            extras_en.append("double linkage")
+        if s["is_hyd_shift"]:
+            extras_en.append("hydraulic side shift")
+        if s["is_hyd_door"]:
+            extras_en.append("hydraulically opening rear door")
+        extras_str = f" Includes {', '.join(extras_en)}." if extras_en else ""
+
         if style_key == "petropoulos":
             return (
                 f"A brand new and unused {s['duty_en']} mulcher/shredder manufactured by ASTRAS{econ_en}, "
-                f"model {model_key}{dims_str}. Equipped with {mech_str}, three-point linkage and protective guards."
+                f"model {model_key}{dims_str}. Equipped with {mech_str}, three-point linkage and protective guards.{extras_str}"
             )
         if style_key == "filis":
             return (
                 f"Brand new and unused ASTRAS {model_key} {s['duty_en']} flail mulcher{econ_en}{dims_str}, "
-                f"featuring {mech_str}."
+                f"featuring {mech_str}.{extras_str}"
             )
         if style_key == "sourtzis":
             return (
                 f"New and unused ASTRAS shredder model {model_key} ({s['duty_en']}{econ_en}){dims_str}, "
-                f"supplied with {mech_str}."
+                f"supplied with {mech_str}.{extras_str}"
             )
         return (
             f"Brand new and unused ASTRAS {model_key} {s['duty_en']} mulcher{econ_en}{dims_str}, "
-            f"with {mech_str}."
+            f"with {mech_str}.{extras_str}"
         )
 
     econ_gr = " έκδοσης Economy" if s["is_economy"] else ""
@@ -587,36 +680,41 @@ def _build_astras_text_by_style(style_key, model_key, series_name, info_text, hp
         tech_parts.append(f"βάρος {s['weight']}")
     tech_txt = ", ".join(tech_parts)
 
+    feat_parts = []
+    if s["is_double_hitch"]:
+        feat_parts.append("διπλή ζεύξη")
+    if s["is_hyd_shift"]:
+        feat_parts.append("υδραυλική μετατόπιση")
+    if s["is_hyd_door"]:
+        feat_parts.append("υδραυλικά ανοιγόμενη πίσω πόρτα")
+
     if style_key == "petropoulos":
-        extra_hyd = ""
-        if s["is_hyd_shift"] and s["is_hyd_door"]:
-            extra_hyd = " Διαθέτει υδραυλική μετατόπιση καθώς και υδραυλικά ανοιγόμενη πίσω πόρτα."
-        elif s["is_hyd_shift"]:
-            extra_hyd = " Διαθέτει υδραυλική μετατόπιση για ευέλικτη εργασία σε καλλιέργειες."
+        extra_txt = f" Διαθέτει {', '.join(feat_parts)}." if feat_parts else ""
         return apply_petropoulos_numbering(
             f"Ένα καινούριο και αμεταχείριστο μηχάνημα καταστροφής φυτικού υπολείμματος (καταστροφέας) "
             f"εργοστασίου ASTRAS, {s['duty_gr']}{econ_gr}, τύπου {model_key}{dims_txt}. "
-            f"Φέρει {tech_txt}, τριών σημείων ζεύξη και προστατευτικά στοιχεία ασφαλείας.{extra_hyd}",
+            f"Φέρει {tech_txt}, τριών σημείων ζεύξη και προστατευτικά στοιχεία ασφαλείας.{extra_txt}",
             is_en=False
         )
 
     if style_key == "filis":
-        hyd_note_f = " Με υδραυλική μετατόπιση και υδραυλική πόρτα." if (s["is_hyd_shift"] and s["is_hyd_door"]) else (" Με υδραυλική μετατόπιση." if s["is_hyd_shift"] else "")
+        extra_txt = f" Με {', '.join(feat_parts)}." if feat_parts else ""
         return (
             f"Καινούργιος και αμεταχείριστος καταστροφέας ASTRAS τύπου {model_key}, {s['duty_gr']}{econ_gr}{dims_txt}, "
-            f"με {tech_txt}.{hyd_note_f}"
+            f"με {tech_txt}.{extra_txt}"
         )
 
     if style_key == "sourtzis":
-        hyd_note_s = " Περιλαμβάνει υδραυλική μετατόπιση και υδραυλική πόρτα." if (s["is_hyd_shift"] and s["is_hyd_door"]) else (" Περιλαμβάνει υδραυλική μετατόπιση." if s["is_hyd_shift"] else "")
+        extra_txt = f" Περιλαμβάνει {', '.join(feat_parts)}." if feat_parts else ""
         return (
             f"Καινούργιος καταστροφέας ASTRAS {model_key} ({s['duty_gr']}{econ_gr}){dims_txt}, "
-            f"εφοδιασμένος με {tech_txt}.{hyd_note_s}"
+            f"εφοδιασμένος με {tech_txt}.{extra_txt}"
         )
 
+    extra_txt = f" Με {', '.join(feat_parts)}." if feat_parts else ""
     return (
         f"Καινούργιος και αμεταχείριστος καταστροφέας ASTRAS τύπου {model_key}, {s['duty_gr']}{econ_gr}{dims_txt}, "
-        f"με {tech_txt}."
+        f"με {tech_txt}.{extra_txt}"
     )
 
 def _extract_niubo_specs(model_key, series_name, info_text, hp_val):
@@ -1499,651 +1597,551 @@ def generate_pdf_bytes(client_data, seller_data, cart_items, region, company, is
         c.drawString(50, height - 120, f"Πελάτης: {client_data['name'].upper()}" if not is_english else f"Client: {client_data['name'].upper()}")
         c.drawString(50, height - 134, f"Διεύθυνση: {client_data['address'].upper()}" if not is_english else f"Address: {client_data['address'].upper()}")
         c.drawString(310, height - 120, f"ΑΦΜ: {client_data['afm']}" if not is_english else f"VAT: {client_data['afm']}")
-        c.drawString(310, height - 134, f"Τηλ: {client_data['phone_client']} | Επ.: {client_data['profession'].upper()}" if not is_english else f"Tel: {client_data['phone_client']} | Prof.: {client_data['profession'].upper()}")
+        c.drawString(310, height - 134, f"Τηλ: {client_data['phone_client']}  |  Επάγγελμα: {client_data['profession'].upper()}" if not is_english else f"Tel: {client_data['phone_client']}  |  Prof.: {client_data['profession'].upper()}")
 
-        y_sep = height - 148
         c.saveState()
-        c.setStrokeColorRGB(0.65, 0.22, 0.16)
-        c.setLineWidth(0.65)
-        c.line(50, y_sep, width - 50, y_sep)
+        c.setStrokeColorRGB(0.80, 0.15, 0.05)
+        c.setLineWidth(1)
+        c.line(50, height - 144, width - 50, height - 144)
         c.restoreState()
 
-        y = y_sep - 20
-        c.setFont(font_bld, 12)
-        c.drawString(50, y, "ΠΡΟΤΑΣΗ ΕΞΟΠΛΙΣΜΟΥ" if not is_english else "EQUIPMENT PROPOSAL")
-        y -= 18
-        c.setFont(font_reg, 9)
-        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}, παρακάτω ακολουθούν οι επιλογές εξοπλισμού:" if not is_english else f"Dear {client_data['name']}, please find the equipment options below:")
-        y -= 18
-
-    elif company == "Φίλης":
-        y = height - 98
-        c.setFont(font_bld, 12)
-        c.setFillColorRGB(0.08, 0.24, 0.48)
-        c.drawCentredString(width / 2.0, y, "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ" if not is_english else "COMMERCIAL OFFER")
-        c.setFillColorRGB(0, 0, 0)
-
-        y -= 18
-        c.setFont(font_reg, 9.5)
-        c.drawString(50, y, "Σας προσφέρουμε:" if not is_english else "We offer you:")
-
-        y -= 12
-        c.saveState()
-        c.setStrokeColorRGB(0.25, 0.45, 0.72)
-        c.setLineWidth(0.75)
-        c.line(50, y, width - 50, y)
-        c.restoreState()
-        y -= 16
-
-    else:  # Πετρόπουλος
+        y = height - 162
         c.setFont(font_bld, 11)
-        c.drawString(50, height - 98, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ:" if not is_english else "CLIENT DETAILS:")
-        c.setFont(font_reg, 9)
-        y_client = height - 112
-        c.drawString(50, y_client, f"ΠΡΟΣ: {client_data['name'].upper()}" if not is_english else f"TO: {client_data['name'].upper()}")
-        y_client -= 14
-        c.drawString(50, y_client, f"ΔΙΕΥΘΥΝΣΗ: {client_data['address'].upper()}" if not is_english else f"ADDRESS: {client_data['address'].upper()}")
-        y_client -= 14
-        c.drawString(50, y_client, f"ΑΦΜ: {client_data['afm']}  |  ΤΗΛΕΦΩΝΟ: {client_data['phone_client']}" if not is_english else f"VAT: {client_data['afm']}  |  PHONE: {client_data['phone_client']}")
-        y_client -= 14
-        c.drawString(50, y_client, f"ΕΠΑΓΓΕΛΜΑ: {client_data['profession'].upper()}" if not is_english else f"PROFESSION: {client_data['profession'].upper()}")
-
-        y_client -= 14
-        c.saveState()
-        c.setStrokeColorRGB(0.45, 0.48, 0.55)
-        c.setLineWidth(0.6)
-        c.line(50, y_client, width - 50, y_client)
-        c.restoreState()
-
-        y = y_client - 18
-        c.setFont(font_bld, 12)
-        c.drawCentredString(width / 2.0, y, "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ" if not is_english else "COMMERCIAL OFFER")
-
+        c.drawString(50, y, "ΠΡΟΣΦΟΡΑ ΜΗΧΑΝΗΜΑΤΟΣ" if not is_english else "EQUIPMENT QUOTATION")
         y -= 18
         c.setFont(font_reg, 9)
         c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
         y -= 14
-        c.drawString(50, y, "Κατόπιν επιθυμίας σας για την αγορά εξοπλισμού από την εταιρεία μας είμαστε στην ευχάριστη θέση να σας προσφέρουμε τα εξής:" if not is_english else "Following your request for equipment purchase, we are pleased to offer you the following:")
+        c.drawString(50, y, "Σας ευχαριστούμε για το ενδιαφέρον σας και σας υποβάλλουμε την προσφορά μας:" if not is_english else "Thank you for your interest. Please find our offer below:")
+        y -= 16
 
-        y -= 15
+    elif company == "Φίλης":
+        c.saveState()
+        c.setFillColorRGB(0.95, 0.97, 1.0)
+        c.rect(50, height - 148, width - 100, 56, stroke=0, fill=1)
+        c.setStrokeColorRGB(0.08, 0.24, 0.48)
+        c.setLineWidth(1)
+        c.rect(50, height - 148, width - 100, 56, stroke=1, fill=0)
+        c.restoreState()
 
-    body_p_style = ParagraphStyle(
-        'PdfBody',
+        c.setFont(font_bld, 9.5)
+        c.drawString(60, height - 104, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CLIENT DETAILS")
+        c.setFont(font_reg, 8.8)
+        c.drawString(60, height - 118, f"{'Πελάτης' if not is_english else 'Client'}: {client_data['name'].upper()}")
+        c.drawString(60, height - 131, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data['address'].upper()}")
+        c.drawString(320, height - 118, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}")
+        c.drawString(320, height - 131, f"{'Τηλ' if not is_english else 'Tel'}: {client_data['phone_client']} | {'Επ.' if not is_english else 'Prof.'}: {client_data['profession'].upper()}")
+
+        y = height - 166
+        c.setFont(font_bld, 11.5)
+        c.drawString(50, y, "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ" if not is_english else "COMMERCIAL OFFER")
+        y -= 17
+        c.setFont(font_reg, 9)
+        c.drawString(50, y, f"Αξιότιμε/η κ. {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
+        y -= 13
+        c.drawString(50, y, "Παρακάτω ακολουθεί η αναλυτική προσφορά μας:" if not is_english else "Please find our detailed offer below:")
+        y -= 16
+
+    else:  # Πετρόπουλος
+        c.setFont(font_reg, 9)
+        c.drawString(50, height - 100, f"ΠΡΟΣ: {client_data['name'].upper()}" if not is_english else f"TO: {client_data['name'].upper()}")
+        c.drawString(50, height - 114, f"ΔΙΕΥΘΥΝΣΗ: {client_data['address'].upper()}" if not is_english else f"ADDRESS: {client_data['address'].upper()}")
+        c.drawString(50, height - 128, f"Α.Φ.Μ.: {client_data['afm']}" if not is_english else f"VAT No.: {client_data['afm']}")
+        c.drawString(300, height - 114, f"ΤΗΛΕΦΩΝΟ: {client_data['phone_client']}" if not is_english else f"PHONE: {client_data['phone_client']}")
+        c.drawString(300, height - 128, f"ΕΠΑΓΓΕΛΜΑ: {client_data['profession'].upper()}" if not is_english else f"PROFESSION: {client_data['profession'].upper()}")
+
+        y = height - 150
+        c.setFont(font_bld, 12)
+        c.drawString(50, y, "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER")
+        y -= 18
+        c.setFont(font_reg, 9)
+        c.drawString(50, y, f"Αξιότιμε/η κύριε/κυρία {client_data['name']}," if not is_english else f"Dear {client_data['name']},")
+        y -= 14
+        c.drawString(50, y, "Σε συνέχεια της επικοινωνίας μας, σας υποβάλλουμε την παρακάτω προσφορά:" if not is_english else "Following our communication, we submit the following offer:")
+        y -= 16
+
+    bottom_limit = 92 if company == "Σούρτζης" else 56
+
+    style_desc = ParagraphStyle(
+        name="DescStyle",
         fontName=font_reg,
         fontSize=9,
         leading=12,
         alignment=TA_LEFT
     )
-    title_p_style = ParagraphStyle(
-        'PdfTitle',
-        fontName=font_bld,
-        fontSize=10,
-        leading=14,
+
+    style_opt = ParagraphStyle(
+        name="OptStyle",
+        fontName=font_reg,
+        fontSize=8.5,
+        leading=11,
         alignment=TA_LEFT
     )
 
-    bottom_margin = 95 if company == "Σούρτζης" else 60
+    total_net_value = 0.0
 
-    def check_new_page(needed_space=100):
-        nonlocal y, page_num
-        if y < max(needed_space, bottom_margin + 20):
+    for idx, item in enumerate(cart_items):
+        m_key = item["model"]
+        data = item["data"]
+        qty = item["qty"]
+        unit_price = item["unit_price"]
+        custom_desc = item["custom_desc"]
+        optional_eq = item["optional_eq"]
+        opt_price = item["opt_price"]
+
+        line_net = (unit_price + opt_price) * qty
+        total_net_value += line_net
+
+        needed_h = 44
+        if custom_desc:
+            p_temp = Paragraph(custom_desc.replace("\n", "<br/>"), style_desc)
+            _, h_desc = p_temp.wrap(width - 100, height)
+            needed_h += h_desc + 10
+
+        if optional_eq:
+            opt_title_txt = ("<b>Προαιρετικός εξοπλισμός:</b><br/>" if not is_english else "<b>Optional equipment:</b><br/>") + optional_eq.replace("\n", "<br/>")
+            p_opt_temp = Paragraph(opt_title_txt, style_opt)
+            _, h_opt = p_opt_temp.wrap(width - 110, height)
+            needed_h += h_opt + 14
+
+        if y - needed_h < bottom_limit:
             c.showPage()
             page_num += 1
             draw_header_footer()
-            y = height - 60
-
-    for idx, item in enumerate(cart_items, 1):
-        check_new_page(130)
-
-        if is_thessaloniki and p_cfg:
-            style_mode = p_cfg["outline_style"]
-            if style_mode == "left_bar":
-                model_title = f"Επιλογή {idx}: {item['model']}" if not is_english else f"Option {idx}: {item['model']}"
-            elif style_mode == "dashed_box":
-                model_title = f"• {idx}. Μοντέλο {item['model']}" if not is_english else f"• {idx}. Model {item['model']}"
-            else:
-                model_title = f"=== [{idx}] {item['model']} ==="
-        elif company == "Φίλης":
-            model_title = f"Είδος {idx} — {item['model']}" if not is_english else f"Item {idx} — {item['model']}"
-        elif company == "Σούρτζης":
-            model_title = f"[{idx}] {item['model']}"
-        else:
-            model_title = f"{idx}) Μοντέλο: {item['model']}" if not is_english else f"{idx}) Model: {item['model']}"
-
-        p_title = Paragraph(model_title, title_p_style)
-        p_title.wrap(width - 100, 40)
-        p_title.drawOn(c, 50, y - p_title.height)
-        y -= (p_title.height + 6)
-
-        desc_full = item.get('desc', item['info'])
-        if company == "Πετρόπουλος" and not is_english:
-            desc_full = apply_petropoulos_numbering(desc_full, is_en=False)
-
-        for desc_line in desc_full.split('\n'):
-            if desc_line.strip():
-                check_new_page(40)
-                p_desc = Paragraph(desc_line.strip(), body_p_style)
-                p_desc.wrap(width - 115, 250)
-                p_desc.drawOn(c, 65, y - p_desc.height)
-                y -= (p_desc.height + 4)
-        y -= 2
-
-        if item.get('include_ce', False):
-            check_new_page(40)
-            ce_text = "• Το μηχάνημα είναι καινούργιο και αμεταχείριστο και διαθέτει πιστοποιητικό CE." if not is_english else "• The machine is brand new and unused and has a CE certificate."
-            p_ce = Paragraph(ce_text, body_p_style)
-            p_ce.wrap(width - 115, 40)
-            p_ce.drawOn(c, 65, y - p_ce.height)
-            y -= (p_ce.height + 6)
-
-        opt_eq = item.get('optional_eq', '')
-        if opt_eq:
-            check_new_page(50)
-            p_opt_title = Paragraph("<b>Προαιρετικός Εξοπλισμός:</b>" if not is_english else "<b>Optional Equipment:</b>", body_p_style)
-            p_opt_title.wrap(width - 115, 40)
-            p_opt_title.drawOn(c, 65, y - p_opt_title.height)
-            y -= (p_opt_title.height + 4)
-
-            for line in opt_eq.split('\n'):
-                if line.strip():
-                    check_new_page(30)
-                    p_line = Paragraph(f"- {line.strip()}", body_p_style)
-                    p_line.wrap(width - 130, 40)
-                    p_line.drawOn(c, 80, y - p_line.height)
-                    y -= (p_line.height + 4)
-            y -= 4
-
-        check_new_page(50)
-        net_val = item['price']
-        item_vat = item['vat']
-        v_amount = net_val * (item_vat / 100.0)
-        tot_val = net_val + v_amount
+            y = height - 56
 
         if is_thessaloniki and p_cfg:
             r, g, b = p_cfg["color_rgb"]
-            ar, ag, ab = p_cfg["accent_rgb"]
-            style_mode = p_cfg["outline_style"]
             c.saveState()
-            if style_mode == "left_bar":
-                c.setFillColorRGB(r, g, b)
-                c.rect(65, y - 18, 4, 22, stroke=0, fill=1)
-                c.setStrokeColorRGB(ar, ag, ab)
-                c.setLineWidth(0.7)
-                c.rect(69, y - 18, width - 134, 22, stroke=1, fill=0)
-            elif style_mode == "dashed_box":
-                c.setStrokeColorRGB(r, g, b)
-                c.setLineWidth(0.9)
-                c.setDash(3, 2)
-                c.rect(65, y - 18, width - 130, 22, stroke=1, fill=0)
-            else:
-                c.setFillColorRGB(0.96, 0.94, 0.99)
-                c.rect(65, y - 18, width - 130, 22, stroke=0, fill=1)
-                c.setStrokeColorRGB(r, g, b)
-                c.setLineWidth(1.0)
-                c.line(65, y + 4, width - 65, y + 4)
-                c.line(65, y - 18, width - 65, y - 18)
-
-            c.setFont(font_bld, 8.8)
             c.setFillColorRGB(r, g, b)
-            c.drawString(76, y - 10, f"{'Καθαρή' if not is_english else 'Net'}: {net_val:,.2f} €   |   ΦΠΑ {item_vat}%: {v_amount:,.2f} €   |   {'Σύνολο' if not is_english else 'Total'}: {tot_val:,.2f} €")
+            c.rect(50, y - 13, width - 100, 17, stroke=0, fill=1)
+            c.setFillColorRGB(1, 1, 1)
+            c.setFont(font_bld, 9)
+            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
+            c.drawString(56, y - 8, title_line)
             c.restoreState()
-            y -= 34
-
-        elif company == "Πετρόπουλος":
-            c.setStrokeColorRGB(0.3, 0.4, 0.6)
-            c.setLineWidth(0.75)
-            c.rect(65, y - 18, width - 130, 24)
-
-            c.setFont(font_bld, 8)
-            c.drawString(80, y - 3, "Καθαρή Αξία" if not is_english else "Net Value")
-            c.drawString(230, y - 3, f"ΦΠΑ {item_vat}%")
-            c.drawString(380, y - 3, "Σύνολο" if not is_english else "Total")
-
-            c.setFont(font_reg, 9)
-            c.drawString(80, y - 14, f"{net_val:,.2f} €")
-            c.drawString(230, y - 14, f"{v_amount:,.2f} €")
-            c.drawString(380, y - 14, f"{tot_val:,.2f} €")
-            y -= 35
-
+            y -= 22
+        elif company == "Σούρτζης":
+            c.saveState()
+            c.setFillColorRGB(0.98, 0.94, 0.93)
+            c.rect(50, y - 13, width - 100, 17, stroke=0, fill=1)
+            c.setStrokeColorRGB(0.80, 0.15, 0.05)
+            c.setLineWidth(0.7)
+            c.rect(50, y - 13, width - 100, 17, stroke=1, fill=0)
+            c.setFillColorRGB(0.65, 0.10, 0.03)
+            c.setFont(font_bld, 9)
+            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
+            c.drawString(56, y - 8, title_line)
+            c.restoreState()
+            y -= 22
         elif company == "Φίλης":
             c.saveState()
-            c.setStrokeColorRGB(0.18, 0.42, 0.68)
-            c.setLineWidth(0.9)
-            c.line(65, y + 4, width - 65, y + 4)
-
+            c.setFillColorRGB(0.91, 0.94, 0.98)
+            c.rect(50, y - 13, width - 100, 17, stroke=0, fill=1)
+            c.setFillColorRGB(0.08, 0.24, 0.48)
             c.setFont(font_bld, 9)
-            net_lbl = "Καθαρή Αξία:" if not is_english else "Net:"
-            vat_lbl = f"ΦΠΑ {item_vat}%:" if not is_english else f"VAT {item_vat}%:"
-            tot_lbl = "Σύνολο:" if not is_english else "Total:"
-            c.drawString(65, y - 10, f"{net_lbl} {net_val:,.2f} €   |   {vat_lbl} {v_amount:,.2f} €   |   {tot_lbl} {tot_val:,.2f} €")
-
-            c.setStrokeColorRGB(0.55, 0.70, 0.85)
-            c.setLineWidth(0.5)
-            c.line(65, y - 18, width - 65, y - 18)
+            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
+            c.drawString(56, y - 8, title_line)
             c.restoreState()
-            y -= 32
+            y -= 22
+        else:
+            c.setFont(font_bld, 9.5)
+            title_line = f"{idx + 1}. {data['cat']} — {m_key}  |  {'Ποσότητα' if not is_english else 'Qty'}: {qty}  |  {'Τιμή Μον.' if not is_english else 'Unit Price'}: {unit_price:,.2f} €"
+            c.drawString(50, y, title_line)
+            y -= 14
 
-        else:  # Σούρτζης
-            c.setFont(font_bld, 9)
-            c.drawString(65, y - 8, ("Οικονομικά Στοιχεία:" if not is_english else "Pricing Details:"))
-            c.setFont(font_reg, 9)
-            c.drawString(80, y - 20, f"• {'Καθαρή Αξία' if not is_english else 'Net Value'}: {net_val:,.2f} €")
-            c.drawString(80, y - 32, f"• {'ΦΠΑ' if not is_english else 'VAT'} ({item_vat}%): {v_amount:,.2f} €")
-            c.setFont(font_bld, 9)
-            c.drawString(80, y - 44, f"• {'Τελικό Σύνολο' if not is_english else 'Total'}: {tot_val:,.2f} €")
-            y -= 58
+        if custom_desc:
+            p = Paragraph(custom_desc.replace("\n", "<br/>"), style_desc)
+            w_p, h_p = p.wrap(width - 100, height)
+            if y - h_p < bottom_limit:
+                c.showPage()
+                page_num += 1
+                draw_header_footer()
+                y = height - 56
+            p.drawOn(c, 50, y - h_p)
+            y -= (h_p + 6)
 
-    check_new_page(80)
-    y -= 10
-    note_text = (
-        "• Ο εξοπλισμός διαθέτει ελληνική και ευρωπαϊκή έγκριση τύπου, σήμανση CE, είναι σύμφωνος με τον Κ.Ο.Κ. και τις ελληνικές και ευρωπαϊκές διατάξεις που τον διέπουν & καλύπτεται από εργοστασιακή εγγύηση ενός έτους."
-        if not is_english else
-        "• The equipment has Greek and European type approval, CE marking, complies with the Highway Code (K.O.K.) and applicable Greek and European regulations & is covered by a one-year factory warranty."
-    )
-    p_note = Paragraph(note_text, body_p_style)
-    p_note.wrap(width - 100, 50)
-    p_note.drawOn(c, 50, y - p_note.height)
-    y -= (p_note.height + 16)
+        if optional_eq:
+            opt_title_txt = ("<b>Προαιρετικός εξοπλισμός:</b><br/>" if not is_english else "<b>Optional equipment:</b><br/>") + optional_eq.replace("\n", "<br/>")
+            p_opt = Paragraph(opt_title_txt, style_opt)
+            w_o, h_o = p_opt.wrap(width - 110, height)
+            if y - h_o - 8 < bottom_limit:
+                c.showPage()
+                page_num += 1
+                draw_header_footer()
+                y = height - 56
+            p_opt.drawOn(c, 56, y - h_o)
+            y -= (h_o + 4)
 
-    if seller_data['name'] or seller_data['title']:
-        check_new_page(40)
+            if opt_price > 0:
+                c.setFont(font_bld, 8.5)
+                opt_cost_txt = (
+                    f"Κόστος προαιρετικού εξοπλισμού: {opt_price:,.2f} €"
+                    if not is_english else
+                    f"Optional equipment cost: {opt_price:,.2f} €"
+                )
+                c.drawString(56, y - 10, opt_cost_txt)
+                y -= 14
+
         c.setFont(font_bld, 9)
-        c.drawString(50, y, f"{seller_data['name']} - {seller_data['title']}".strip(" -"))
-        y -= 16
+        sub_txt = (
+            f"Σύνολο γραμμής (καθαρή αξία): {line_net:,.2f} €"
+            if not is_english else
+            f"Line total (net amount): {line_net:,.2f} €"
+        )
+        c.drawRightString(width - 50, y - 10, sub_txt)
+        y -= 22
+        draw_company_divider(50, y + 6, width - 50)
+        y -= 8
+
+    vat_rate = 0.24
+    vat_amount = total_net_value * vat_rate
+    total_gross_value = total_net_value + vat_amount
+
+    summary_needed = 115
+    if y - summary_needed < bottom_limit:
+        c.showPage()
+        page_num += 1
+        draw_header_footer()
+        y = height - 56
+
+    y -= 6
+    c.setFont(font_bld, 9.5)
+    if not is_english:
+        c.drawRightString(width - 50, y, f"Καθαρή Αξία: {total_net_value:,.2f} €")
+        y -= 14
+        c.drawRightString(width - 50, y, f"Φ.Π.Α. (24%): {vat_amount:,.2f} €")
+        y -= 15
+        c.setFont(font_bld, 10.5)
+        c.drawRightString(width - 50, y, f"Συνολική Αξία (με Φ.Π.Α.): {total_gross_value:,.2f} €")
+    else:
+        c.drawRightString(width - 50, y, f"Net Amount: {total_net_value:,.2f} €")
+        y -= 14
+        c.drawRightString(width - 50, y, f"VAT (24%): {vat_amount:,.2f} €")
+        y -= 15
+        c.setFont(font_bld, 10.5)
+        c.drawRightString(width - 50, y, f"Total Amount (incl. VAT): {total_gross_value:,.2f} €")
+
+    y -= 24
+
+    c.setFont(font_reg, 8.5)
+    terms_lines = (
+        [
+            "Όροι Προσφοράς:",
+            "- Ισχύς προσφοράς: 15 ημέρες.",
+            "- Οι αναγραφόμενες τιμές δεν περιλαμβάνουν Φ.Π.Α. (εκτός όπου αναφέρεται το τελικό σύνολο με Φ.Π.Α.).",
+            "- Χρόνος παράδοσης: κατόπιν συνεννόησης / διαθεσιμότητας."
+        ]
+        if not is_english else
+        [
+            "Offer Terms:",
+            "- Offer validity: 15 days.",
+            "- Prices exclude VAT (except where total including VAT is explicitly stated).",
+            "- Delivery time: upon arrangement / stock availability."
+        ]
+    )
+
+    for t_line in terms_lines:
+        if y - 12 < bottom_limit:
+            c.showPage()
+            page_num += 1
+            draw_header_footer()
+            y = height - 56
+        c.drawString(50, y, t_line)
+        y -= 12
+
+    y -= 14
+    if y - 55 < bottom_limit:
+        c.showPage()
+        page_num += 1
+        draw_header_footer()
+        y = height - 56
+
+    c.setFont(font_reg, 9)
+    c.drawString(50, y, "Με εκτίμηση," if not is_english else "Sincerely,")
+    y -= 14
+
+    if seller_data.get("name"):
+        c.setFont(font_bld, 9)
+        c.drawString(50, y, seller_data["name"])
+        y -= 13
+    if seller_data.get("title"):
+        c.setFont(font_reg, 8.5)
+        c.drawString(50, y, seller_data["title"])
+        y -= 13
 
     if is_thessaloniki and p_sig and os.path.exists(p_sig):
-        sig_w = 185
-        sig_h = 54
-        sig_y_min = 56
-        check_new_page(sig_h + 24)
-        sig_y = max(y - sig_h, sig_y_min)
-        c.drawImage(p_sig, width - 50 - sig_w, sig_y, width=sig_w, height=sig_h, preserveAspectRatio=True, mask='auto')
-
-    if company == "Πετρόπουλος" and petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
-        stamp_w = 185
-        stamp_h = 56
-        stamp_y_min = 56
-        check_new_page(stamp_h + 24)
-        stamp_y = max(y - stamp_h, stamp_y_min)
-        c.drawImage(petropoulos_stamp_path, width - 50 - stamp_w, stamp_y, width=stamp_w, height=stamp_h, preserveAspectRatio=True, mask='auto')
+        c.drawImage(p_sig, 50, max(bottom_limit, y - 42), width=110, height=38, preserveAspectRatio=True, mask='auto')
+    elif company == "Πετρόπουλος" and petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
+        c.drawImage(petropoulos_stamp_path, 50, max(bottom_limit, y - 42), width=110, height=38, preserveAspectRatio=True, mask='auto')
 
     c.save()
+
     with open(pdf_filename, "rb") as f:
-        pdf_data = f.read()
-    return pdf_data
+        pdf_bytes = f.read()
+
+    return pdf_bytes
 
 # ==============================================================================
 # UI ΕΦΑΡΜΟΓΗΣ STREAMLIT
 # ==============================================================================
-st.title("🚜 " + ("Kubota Quotation System" if is_english else "Σύστημα Προσφορών Kubota"))
-st.markdown("Δημιουργήστε οικονομικές προσφορές εύκολα από το PC ή το κινητό σας!" if not is_english else "Easily create commercial offers from your PC or mobile!")
+st.title("🚜 Σύστημα Δημιουργίας Προσφορών" if not is_english else "🚜 Quotation Generator System")
 
-# ΜΕΝΟΥ ΕΠΙΛΟΓΗΣ ΠΕΡΙΟΧΗΣ ΣΤΗΝ ΑΡΧΗ: ΑΘΗΝΑ / ΘΕΣΣΑΛΟΝΙΚΗ
-region_choice = st.radio(
-    "📍 Περιοχή / Branch" if is_english else "📍 Επιλογή Περιοχής / Υποκαταστήματος",
-    ["Αθήνα", "Θεσσαλονίκη"],
-    horizontal=True
-)
-
-with st.expander("👤 1. Στοιχεία Πελάτη & Εταιρείας / Συνεργάτη", expanded=True):
+st.header("1. Περιοχή & Εταιρεία / Συνεργάτης" if not is_english else "1. Region & Company / Partner")
+col_r1, col_r2 = st.columns(2)
+with col_r1:
+    region_choice = st.selectbox(
+        "Περιοχή" if not is_english else "Region",
+        ["Αθήνα", "Θεσσαλονίκη"]
+    )
+with col_r2:
     if region_choice == "Αθήνα":
-        if is_english:
-            company_ui = st.selectbox("Company / Εταιρεία", ["Petropoulos", "Filis", "Sourtzis"])
-            company = "Πετρόπουλος" if company_ui == "Petropoulos" else ("Φίλης" if company_ui == "Filis" else "Σούρτζης")
-        else:
-            company = st.selectbox("Company / Εταιρεία", ATHENS_COMPANIES)
-        partner_logo_upload = None
-        partner_sig_upload = None
+        company_choice = st.selectbox(
+            "Εταιρεία" if not is_english else "Company",
+            ATHENS_COMPANIES
+        )
     else:
-        company = st.selectbox(
-            "Partner / Συνεργάτης Θεσσαλονίκης" if is_english else "Συνεργάτης / Εταιρεία Θεσσαλονίκης",
+        company_choice = st.selectbox(
+            "Συνεργάτης" if not is_english else "Partner",
             THESSALONIKI_PARTNERS
         )
-        p_cfg_ui = PARTNER_ASSETS_CONFIG.get(company, {})
-        found_logo = resolve_partner_asset(None, p_cfg_ui.get("logo_candidates", []))
-        found_sig = resolve_partner_asset(None, p_cfg_ui.get("sig_candidates", []))
-        st.caption(
-            f"Κεφαλίδα στον φάκελο: {'✅ ' + found_logo if found_logo else '⏳ Ανέβασε παρακάτω'} | "
-            f"Υπογραφή: {'✅ ' + found_sig if found_sig else '⏳ Ανέβασε παρακάτω'}"
-        )
-        col_u1, col_u2 = st.columns(2)
-        with col_u1:
-            partner_logo_upload = st.file_uploader(
-                f"Κεφαλίδα / Logo — {company}",
-                type=["png", "jpg", "jpeg"],
-                key=f"logo_up_{p_cfg_ui.get('slug', company)}"
-            )
-        with col_u2:
-            partner_sig_upload = st.file_uploader(
-                f"Υπογραφή — {company}",
-                type=["png", "jpg", "jpeg"],
-                key=f"sig_up_{p_cfg_ui.get('slug', company)}"
-            )
 
-    client_name = st.text_input("Client Name / Όνομα Πελάτη", value="")
-    client_profession = st.text_input("Profession / Επάγγελμα", value="")
-    col1, col2 = st.columns(2)
-    with col1:
-        client_afm = st.text_input("VAT No / ΑΦΜ", value="")
-    with col2:
-        client_phone = st.text_input("Phone / Τηλέφωνο", value="")
-    client_address = st.text_input("Address / Διεύθυνση", value="")
-
-# Συγχρονισμός προεπιλογών όταν αλλάζει η εταιρεία (ΠΡΙΝ τη δημιουργία των widgets)
-preset_key = f"{region_choice}_{company}"
-if st.session_state.get("last_company_preset_key") != preset_key:
-    st.session_state["last_company_preset_key"] = preset_key
-    if region_choice == "Αθήνα" and company in ATHENS_COMPANY_PRESETS:
-        c_preset = ATHENS_COMPANY_PRESETS[company]
-        st.session_state["seller_name_input"] = c_preset["seller_name"]
-        st.session_state["seller_title_input"] = c_preset["seller_title"]
-        st.session_state["seller_email_input"] = c_preset["seller_email"]
-        st.session_state["seller_phone_input"] = c_preset["seller_phone"]
-        st.session_state["seller_afm_input"] = c_preset["seller_afm"]
-        st.session_state["petro_email_dropdown"] = "Ελεύθερο email"
-        st.session_state["last_petro_email_opt"] = "Ελεύθερο email"
-    elif region_choice == "Θεσσαλονίκη":
-        st.session_state["seller_afm_input"] = ""
-
-def on_petro_email_dropdown_change():
-    selected_opt = st.session_state.get("petro_email_dropdown", "Ελεύθερο email")
-    if selected_opt != "Ελεύθερο email":
-        st.session_state["seller_email_input"] = selected_opt
-        p_seller = PETROPOULOS_SELLERS_BY_EMAIL.get(selected_opt, {})
-        if p_seller.get("name"):
-            st.session_state["seller_name_input"] = p_seller["name"]
-        if p_seller.get("title"):
-            st.session_state["seller_title_input"] = p_seller["title"]
-        if p_seller.get("phone"):
-            st.session_state["seller_phone_input"] = p_seller["phone"]
-        st.session_state["last_typed_petro_email"] = selected_opt.strip().lower()
-
-# Έλεγχος πληκτρολογημένου email ΠΡΙΝ τη δημιουργία των widgets
-if region_choice == "Αθήνα" and company == "Πετρόπουλος":
-    current_typed_email = (st.session_state.get("seller_email_input", "") or "").strip().lower()
-    if current_typed_email in PETROPOULOS_SELLERS_BY_EMAIL and st.session_state.get("last_typed_petro_email") != current_typed_email:
-        st.session_state["last_typed_petro_email"] = current_typed_email
-        p_seller_typed = PETROPOULOS_SELLERS_BY_EMAIL[current_typed_email]
-        if p_seller_typed.get("name"):
-            st.session_state["seller_name_input"] = p_seller_typed["name"]
-        if p_seller_typed.get("title"):
-            st.session_state["seller_title_input"] = p_seller_typed["title"]
-        if p_seller_typed.get("phone"):
-            st.session_state["seller_phone_input"] = p_seller_typed["phone"]
-        st.session_state["petro_email_dropdown"] = current_typed_email
-
-base_offer_date = st.session_state.get("base_offer_date_val", datetime.today().date())
-
-with st.sidebar:
-    st.header("👤 Στοιχεία Πωλητή / Συντάκτη" if not is_english else "👤 Salesperson Details")
-
-    if region_choice == "Αθήνα" and company == "Πετρόπουλος":
-        petro_email_options = ["Ελεύθερο email"] + list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
-        st.selectbox(
-            "Email Πωλητή Πετρόπουλου",
-            petro_email_options,
-            key="petro_email_dropdown",
-            on_change=on_petro_email_dropdown_change
-        )
-
-    seller_name = st.text_input(
-        "Ονοματεπώνυμο Πωλητή" if not is_english else "Salesperson Name",
-        key="seller_name_input"
-    )
-    seller_title = st.text_input(
-        "Τίτλος Θέσης / Επάγγελμα" if not is_english else "Job Title",
-        key="seller_title_input"
-    )
-    seller_email = st.text_input(
-        "Email Πωλητή" if not is_english else "Salesperson Email",
-        key="seller_email_input"
-    )
-    seller_phone = st.text_input(
-        "Τηλέφωνο / Κινητό Πωλητή" if not is_english else "Salesperson Mobile/Phone",
-        key="seller_phone_input"
-    )
-    seller_afm = st.text_input(
-        "ΑΦΜ Εταιρείας / Πωλητή" if not is_english else "Company / Seller VAT",
-        key="seller_afm_input"
-    )
-    base_date_picked = st.date_input(
-        "Βασική Ημερομηνία Προσφοράς (Πετρόπουλος)" if not is_english else "Base Offer Date (Petropoulos)",
-        value=base_offer_date,
-        key="base_date_picker"
-    )
-    st.session_state["base_offer_date_val"] = base_date_picked
-    offer_date = get_company_offer_date(base_date_picked, region_choice, company)
-    if region_choice == "Αθήνα":
-        day_diff = ATHENS_COMPANY_PRESETS.get(company, {}).get("day_offset", 0)
-        if day_diff != 0:
-            st.caption(f"Ημερομηνία {company}: **{offer_date.strftime('%d/%m/%Y')}** ({day_diff:+d} ημέρες από Πετρόπουλο)")
-        else:
-            st.caption(f"Ημερομηνία {company}: **{offer_date.strftime('%d/%m/%Y')}**")
-
-    petropoulos_stamp_upload = st.file_uploader(
-        "Σφραγίδα Πωλητή (Πετρόπουλος)",
-        type=["png", "jpg", "jpeg"],
-        key="petropoulos_seller_stamp_up"
-    )
-
-if region_choice == "Αθήνα" and company == "Πετρόπουλος":
-    detected_stamp = resolve_petropoulos_seller_stamp(seller_email, petropoulos_stamp_upload)
+base_offer_date = st.date_input(
+    "Ημερομηνία Προσφοράς (Βασική / Πετρόπουλος)" if not is_english else "Offer Date (Base / Petropoulos)",
+    value=datetime.today().date()
+)
+effective_offer_date = get_company_offer_date(base_offer_date, region_choice, company_choice)
+if region_choice == "Αθήνα" and company_choice != "Πετρόπουλος":
+    offset_val = ATHENS_COMPANY_PRESETS.get(company_choice, {}).get("day_offset", 0)
     st.caption(
-        f"Σφραγίδα πωλητή ({seller_email or 'χωρίς email'}): "
-        f"{'✅ ' + detected_stamp if detected_stamp else '⏳ Δεν βρέθηκε σφραγίδα — βάλε email ή ανέβασε αρχείο από το πλαϊνό μενού'}"
+        f"Ημερομηνία προσφοράς για **{company_choice}**: **{effective_offer_date.strftime('%d/%m/%Y')}** "
+        f"({offset_val:+d} ημέρες σε σχέση με Πετρόπουλο)"
     )
 
-with st.expander("⚙️ 2. Επιλογή Προϊόντος, Τιμής, ΦΠΑ & Εξοπλισμού", expanded=True):
-    raw_categories = sorted(list(set(item["cat"] for item in database.values())))
-    cat_map = {
-        "Τρακτέρ": "Tractor",
-        "Χωματουργικό": "Excavator",
-        "Μανέζ Λοζάνο": "Manez Lozano",
-        "Νιούμπο": "Niubo",
-        "Κοπροδιανομείς ID DAVID": "ID DAVID Manure Spreaders",
-        "Τρυγητικές Μηχανές": "Grape Harvesters",
-        "Καταστροφείς Astras": "Astras Mulchers",
-    }
-    if is_english:
-        categories = [cat_map.get(c, c) for c in raw_categories]
+partner_assets_selected = {}
+petropoulos_stamp_selected = None
+
+if region_choice == "Θεσσαλονίκη":
+    p_cfg_ui = PARTNER_ASSETS_CONFIG.get(company_choice, {})
+    with st.expander("Λογότυπο & Υπογραφή Συνεργάτη" if not is_english else "Partner Logo & Signature", expanded=False):
+        c_up1, c_up2 = st.columns(2)
+        with c_up1:
+            up_logo = st.file_uploader("Ανέβασμα Λογοτύπου" if not is_english else "Upload Logo", type=["png", "jpg", "jpeg"], key=f"logo_{company_choice}")
+        with c_up2:
+            up_sig = st.file_uploader("Ανέβασμα Υπογραφής" if not is_english else "Upload Signature", type=["png", "jpg", "jpeg"], key=f"sig_{company_choice}")
+        partner_assets_selected["logo"] = resolve_partner_asset(up_logo, p_cfg_ui.get("logo_candidates", []))
+        partner_assets_selected["sig"] = resolve_partner_asset(up_sig, p_cfg_ui.get("sig_candidates", []))
+
+# --- ΣΤΟΙΧΕΙΑ ΠΩΛΗΤΗ ---
+st.subheader("Στοιχεία Πωλητή" if not is_english else "Seller Details")
+athens_preset = ATHENS_COMPANY_PRESETS.get(company_choice, {}) if region_choice == "Αθήνα" else {}
+
+default_seller_email = athens_preset.get("seller_email", "")
+default_seller_name = athens_preset.get("seller_name", "")
+default_seller_title = athens_preset.get("seller_title", "")
+default_seller_phone = athens_preset.get("seller_phone", "")
+default_seller_afm = athens_preset.get("seller_afm", "")
+
+if region_choice == "Αθήνα" and company_choice == "Πετρόπουλος":
+    petro_emails = list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
+    selected_petro_email = st.selectbox(
+        "Email Πωλητή Πετρόπουλου",
+        options=[""] + petro_emails + ["Άλλο email..."],
+        index=0
+    )
+    if selected_petro_email == "Άλλο email...":
+        seller_email = st.text_input("Εισαγωγή Email Πωλητή", value="")
     else:
-        categories = raw_categories
+        seller_email = selected_petro_email
 
-    selected_cat_ui = st.selectbox("Category / Κατηγορία", categories)
+    if seller_email in PETROPOULOS_SELLERS_BY_EMAIL:
+        s_info = PETROPOULOS_SELLERS_BY_EMAIL[seller_email]
+        default_seller_name = s_info.get("name", "")
+        default_seller_title = s_info.get("title", "")
+        default_seller_phone = s_info.get("phone", "")
 
-    if is_english:
-        inv_cat_map = {v: k for k, v in cat_map.items()}
-        selected_cat = inv_cat_map.get(selected_cat_ui, selected_cat_ui)
-    else:
-        selected_cat = selected_cat_ui
+    up_petro_stamp = st.file_uploader(
+        "Σφραγίδα / Υπογραφή Πωλητή Πετρόπουλου (προαιρετικό)",
+        type=["png", "jpg", "jpeg"],
+        key="petro_stamp_upload"
+    )
+    petropoulos_stamp_selected = resolve_petropoulos_seller_stamp(seller_email, up_petro_stamp)
+else:
+    seller_email = st.text_input("Email", value=default_seller_email, key=f"s_email_{region_choice}_{company_choice}")
 
-    series_list = sorted(list(set(item["series"] for item in database.values() if item["cat"] == selected_cat)))
-    if is_english:
-        display_series_list = [translate_info(s, True) for s in series_list]
-    else:
-        display_series_list = series_list
+c_s1, c_s2, c_s3 = st.columns(3)
+with c_s1:
+    seller_name = st.text_input("Ονοματεπώνυμο Πωλητή" if not is_english else "Seller Name", value=default_seller_name, key=f"s_name_{region_choice}_{company_choice}")
+with c_s2:
+    seller_title = st.text_input("Ιδιότητα / Τίτλος" if not is_english else "Title", value=default_seller_title, key=f"s_title_{region_choice}_{company_choice}")
+with c_s3:
+    seller_phone = st.text_input("Τηλέφωνο Πωλητή" if not is_english else "Seller Phone", value=default_seller_phone, key=f"s_phone_{region_choice}_{company_choice}")
 
-    selected_series_ui = st.selectbox("Series / Σειρά", display_series_list)
-    selected_series = series_list[display_series_list.index(selected_series_ui)]
+seller_afm = st.text_input("ΑΦΜ Εταιρείας (αν απαιτείται)" if not is_english else "Company VAT", value=default_seller_afm, key=f"s_afm_{region_choice}_{company_choice}")
 
-    model_list = [model for model, item in database.items() if item["cat"] == selected_cat and item["series"] == selected_series]
-    selected_model = st.selectbox("Model / Μοντέλο", model_list)
+seller_data = {
+    "name": seller_name,
+    "title": seller_title,
+    "email": seller_email,
+    "phone": seller_phone,
+    "afm": seller_afm,
+}
 
-    if selected_model:
-        current_item = database[selected_model]
+# --- ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ ---
+st.header("2. Στοιχεία Πελάτη" if not is_english else "2. Client Details")
+c_c1, c_c2 = st.columns(2)
+with c_c1:
+    client_name = st.text_input("Ονοματεπώνυμο / Επωνυμία Πελάτη" if not is_english else "Client Name")
+    client_address = st.text_input("Διεύθυνση" if not is_english else "Address")
+    client_afm = st.text_input("Α.Φ.Μ." if not is_english else "VAT Number")
+with c_c2:
+    client_phone = st.text_input("Τηλέφωνο Πελάτη" if not is_english else "Client Phone")
+    client_profession = st.text_input("Επάγγελμα" if not is_english else "Profession")
 
-        col_opt1, col_opt2, col_opt3 = st.columns(3)
-        with col_opt1:
-            has_front_linkage = st.checkbox(
-                "Front Linkage / Εμπρόσθια Ανάρτηση" if is_english else "Εμπρόσθια Ανάρτηση",
-                value=False,
-                key=f"front_link_{selected_model}"
+client_data = {
+    "name": client_name,
+    "address": client_address,
+    "afm": client_afm,
+    "phone_client": client_phone,
+    "profession": client_profession,
+}
+
+# --- ΕΠΙΛΟΓΗ ΜΗΧΑΝΗΜΑΤΟΣ & ΠΡΟΣΘΗΚΗ ΣΤΗ ΛΙΣΤΑ ---
+st.header("3. Επιλογή Μηχανήματος / Εξοπλισμού" if not is_english else "3. Select Machine / Equipment")
+
+categories = sorted(list(set(v["cat"] for v in database.values())))
+selected_cat = st.selectbox("Κατηγορία" if not is_english else "Category", categories)
+
+filtered_models = [k for k, v in database.items() if v["cat"] == selected_cat]
+selected_model = st.selectbox("Μοντέλο / Κωδικός" if not is_english else "Model / Code", filtered_models)
+
+item_info = database[selected_model]
+st.info(f"**{item_info.get('series', '')}** — {translate_info(item_info.get('info', ''), is_english)} | **Τιμή καταλόγου:** {item_info['price']:,.2f} €")
+
+col_opt_flags1, col_opt_flags2 = st.columns(2)
+with col_opt_flags1:
+    add_front_linkage = st.checkbox("Προσθήκη αναφοράς εμπρόσθιας ανάρτησης" if not is_english else "Add front linkage note", value=False)
+with col_opt_flags2:
+    add_extras_block = st.checkbox("Προσθήκη λίστας βασικού εξοπλισμού" if not is_english else "Add included equipment list", value=False)
+
+auto_desc_text = generate_auto_description(
+    selected_model,
+    item_info,
+    company_gr=company_choice,
+    has_front_linkage=add_front_linkage,
+    include_extras_block=add_extras_block,
+    is_en=is_english,
+    region_gr=region_choice
+)
+
+custom_desc_input = st.text_area(
+    "Περιγραφή Μηχανήματος (μπορείτε να την επεξεργαστείτε)" if not is_english else "Machine Description (editable)",
+    value=auto_desc_text,
+    height=150,
+    key=f"desc_{selected_model}_{company_choice}_{region_choice}_{is_english}_{add_front_linkage}_{add_extras_block}"
+)
+
+# Διαθεσιμότητα επιλογής «Ζεύγος τροχών» ανάλογα με το μοντέλο ASTRAS
+available_preset_keys = []
+for preset_k in PRESET_OPTIONAL_EQUIPMENT.keys():
+    if preset_k == "Ζεύγος τροχών" and item_info.get("cat") == "Καταστροφείς Astras":
+        if not item_info.get("has_wheels_option", False):
+            continue
+    available_preset_keys.append(preset_k)
+
+col_eq1, col_eq2, col_eq3 = st.columns([2, 2, 1])
+with col_eq1:
+    preset_choice = st.selectbox(
+        "Έτοιμες Επιλογές Προαιρετικού Εξοπλισμού" if not is_english else "Optional Equipment Presets",
+        available_preset_keys
+    )
+with col_eq2:
+    default_opt_txt = ""
+    if preset_choice != "Ελεύθερο κείμενο":
+        raw_preset = PRESET_OPTIONAL_EQUIPMENT[preset_choice] or ""
+        default_opt_txt = translate_optional_equipment(raw_preset, is_english)
+    optional_eq_input = st.text_area(
+        "Προαιρετικός Εξοπλισμός" if not is_english else "Optional Equipment",
+        value=default_opt_txt,
+        height=90,
+        key=f"opt_eq_{selected_model}_{preset_choice}_{is_english}"
+    )
+with col_eq3:
+    default_opt_price = 308.0 if (preset_choice == "Ζεύγος τροχών" or "Ζεύγος τροχών" in optional_eq_input or "Pair of wheels" in optional_eq_input) else 0.0
+    opt_price_input = st.number_input(
+        "Κόστος Προαιρετικού (€)" if not is_english else "Optional Cost (€)",
+        min_value=0.0,
+        value=default_opt_price,
+        step=50.0,
+        key=f"opt_price_{selected_model}_{preset_choice}"
+    )
+
+col_p1, col_p2, col_p3 = st.columns([1, 1, 1])
+with col_p1:
+    qty_input = st.number_input("Ποσότητα" if not is_english else "Quantity", min_value=1, value=1, step=1)
+with col_p2:
+    unit_price_input = st.number_input("Τιμή Μονάδας (€)" if not is_english else "Unit Price (€)", min_value=0.0, value=float(item_info["price"]), step=100.0)
+with col_p3:
+    st.write("")
+    st.write("")
+    if st.button("➕ Προσθήκη στην Προσφορά" if not is_english else "➕ Add to Offer", use_container_width=True):
+        st.session_state.cart.append({
+            "model": selected_model,
+            "data": item_info,
+            "qty": int(qty_input),
+            "unit_price": float(unit_price_input),
+            "custom_desc": custom_desc_input.strip(),
+            "optional_eq": optional_eq_input.strip(),
+            "opt_price": float(opt_price_input),
+        })
+        st.success(f"Προστέθηκε το {selected_model}" if not is_english else f"Added {selected_model}")
+
+# --- ΛΙΣΤΑ ΕΠΙΛΕΓΜΕΝΩΝ ΕΙΔΩΝ ---
+st.header("4. Επιλεγμένα Είδη Προσφοράς" if not is_english else "4. Selected Offer Items")
+
+if not st.session_state.cart:
+    st.warning("Δεν έχετε προσθέσει ακόμη κάποιο μηχάνημα στη λίστα." if not is_english else "No items added to the offer yet.")
+else:
+    for i, c_item in enumerate(st.session_state.cart):
+        line_total = (c_item["unit_price"] + c_item["opt_price"]) * c_item["qty"]
+        col_i1, col_i2 = st.columns([5, 1])
+        with col_i1:
+            st.markdown(
+                f"**{i + 1}. {c_item['model']}** ({c_item['data']['cat']}) — "
+                f"Ποσότητα: **{c_item['qty']}** | Τιμή μον.: **{c_item['unit_price']:,.2f} €** | "
+                f"Προαιρετικά: **{c_item['opt_price']:,.2f} €** | Σύνολο: **{line_total:,.2f} €**"
             )
-        with col_opt2:
-            include_extras_block = st.checkbox(
-                "Include 'Includes:' block" if is_english else "Μπλοκ «Περιλαμβάνει:»",
-                value=False,
-                key=f"inc_block_{selected_model}"
-            )
-        with col_opt3:
-            include_ce_line = st.checkbox(
-                "CE & Brand New line" if is_english else "Γραμμή CE & Καινούργιο",
-                value=False,
-                key=f"ce_line_{selected_model}"
-            )
+            if c_item["optional_eq"]:
+                st.caption(f"Προαιρετικός εξοπλισμός: {c_item['optional_eq'].replace(chr(10), ', ')}")
+        with col_i2:
+            if st.button("🗑️", key=f"del_{i}", help="Αφαίρεση" if not is_english else "Remove"):
+                st.session_state.cart.pop(i)
+                st.rerun()
 
-        auto_desc = generate_auto_description(
-            selected_model,
-            current_item,
-            company_gr=company,
-            has_front_linkage=has_front_linkage,
-            include_extras_block=include_extras_block,
-            is_en=is_english,
-            region_gr=region_choice
+    if st.button("🧹 Καθαρισμός Λίστας" if not is_english else "🧹 Clear Cart"):
+        st.session_state.cart = []
+        st.rerun()
+
+    st.divider()
+
+    if st.button("📄 Δημιουργία PDF Προσφοράς" if not is_english else "📄 Generate Offer PDF", type="primary", use_container_width=True):
+        pdf_bytes = generate_pdf_bytes(
+            client_data=client_data,
+            seller_data=seller_data,
+            cart_items=st.session_state.cart,
+            region=region_choice,
+            company=company_choice,
+            is_english=is_english,
+            offer_date=effective_offer_date,
+            partner_assets=partner_assets_selected,
+            petropoulos_stamp_path=petropoulos_stamp_selected,
         )
-
-        col_p1, col_p2 = st.columns(2)
-        with col_p1:
-            custom_price = st.number_input("Τιμή Μοντέλου (€)", value=float(current_item['price']), step=100.0)
-        with col_p2:
-            item_vat_rate = st.selectbox("ΦΠΑ Προϊόντος (%)", [13, 24], index=0)
-
-        desc_widget_key = f"desc_area_{region_choice}_{company}_{selected_model}_{has_front_linkage}_{include_extras_block}_{is_english}"
-        custom_desc = st.text_area("Αναλυτική Περιγραφή Μηχανήματος στο PDF", value=auto_desc, height=160, key=desc_widget_key)
-    else:
-        current_item = {}
-        custom_price = 0.0
-        item_vat_rate = 13
-        custom_desc = ""
-        include_ce_line = False
-
-    base_preset_labels = ["Ελεύθερο κείμενο", "Επιλογή Α", "Επιλογή Β", "Επιλογή Γ"]
-    if current_item.get("has_wheels_option"):
-        preset_labels = base_preset_labels + ["Ζεύγος τροχών"]
-    else:
-        preset_labels = base_preset_labels
-
-    selected_preset_label = st.selectbox(
-        "Έτοιμες Επιλογές Προαιρετικού Εξοπλισμού" if not is_english else "Preset Optional Equipment",
-        preset_labels,
-        index=0,
-        key=f"opt_preset_{selected_model}"
-    )
-
-    preset_val = PRESET_OPTIONAL_EQUIPMENT.get(selected_preset_label)
-    opt_eq_area_key = f"opt_eq_area_{selected_model}_{selected_preset_label}"
-    if preset_val is None and opt_eq_area_key not in st.session_state:
-        st.session_state[opt_eq_area_key] = ""
-    elif preset_val is not None and opt_eq_area_key not in st.session_state:
-        st.session_state[opt_eq_area_key] = preset_val
-
-    item_optional_equipment = st.text_area(
-        "Προαιρετικός Εξοπλισμός για ΑΥΤΟ το προϊόν (ένα σε κάθε γραμμή)",
-        height=85,
-        key=opt_eq_area_key
-    )
-
-    if st.button("➕ " + ("Add to Quote" if is_english else "Προσθήκη στην Προσφορά")):
-        if selected_model:
-            final_item_eq = translate_optional_equipment(item_optional_equipment, is_english)
-            st.session_state.cart.append({
-                "model": selected_model,
-                "cat": current_item["cat"],
-                "series": current_item["series"],
-                "price": custom_price,
-                "vat": item_vat_rate,
-                "info": current_item["info"],
-                "desc": custom_desc,
-                "optional_eq": final_item_eq,
-                "include_ce": include_ce_line
-            })
-            st.success("Product added with its options and custom price!" if is_english else f"Το προϊόν {selected_model} προστέθηκε με επιτυχία!")
-        else:
-            st.error("Select valid model." if is_english else "Επιλέξτε έγκυρο μοντέλο.")
-
-with st.expander("🛒 " + ("3. Selected Quote Items" if is_english else "3. Επιλεγμένα Είδη Προσφοράς"), expanded=True):
-    if st.session_state.cart:
-        for idx, cart_item in enumerate(st.session_state.cart):
-            if is_english:
-                en_cat_display = {
-                    "Τρακτέρ": "Tractor",
-                    "Χωματουργικό": "Excavator",
-                    "Μανέζ Λοζάνο": "Manez Lozano",
-                    "Νιούμπο": "Niubo",
-                    "Κοπροδιανομείς ID DAVID": "ID David Spreader",
-                    "Τρυγητικές Μηχανές": "Grape Harvester",
-                    "Καταστροφείς Astras": "Astras Mulcher",
-                }
-                display_cat = en_cat_display.get(cart_item['cat'], cart_item['cat'])
-            else:
-                display_cat = cart_item['cat']
-
-            col_a, col_b = st.columns([4, 1])
-            with col_a:
-                st.write(f"**{idx+1}. {display_cat} | {cart_item['model']}** — {cart_item['price']:,.2f} EUR (ΦΠΑ: {cart_item['vat']}%)")
-                if cart_item['optional_eq']:
-                    st.caption(f"Εξοπλισμός: {cart_item['optional_eq'].replace(chr(10), ' | ')}")
-            with col_b:
-                if st.button("❌", key=f"del_{idx}"):
-                    st.session_state.cart.pop(idx)
-                    st.rerun()
-
-        if st.button("🗑️ " + ("Clear Cart" if is_english else "Εκκαθάριση Καλαθιού")):
-            st.session_state.cart = []
-            st.rerun()
-    else:
-        st.info("Cart is empty." if is_english else "Το καλάθι είναι κενό.")
-
-st.markdown("---")
-if st.button("📄 " + ("Generate Summary PDF" if is_english else "Δημιουργία Επαγγελματικού PDF Προσφοράς"), type="primary", use_container_width=True):
-    if not client_name:
-        st.warning("Please fill in the client's name!" if is_english else "Παρακαλώ συμπληρώστε το όνομα του πελάτη!")
-    elif not st.session_state.cart:
-        st.warning("The cart is empty!" if is_english else "Το καλάθι προσφοράς είναι κενό! Προσθέστε τουλάχιστον ένα προϊόν.")
-    else:
-        client_data = {
-            "name": client_name,
-            "profession": client_profession,
-            "afm": client_afm,
-            "phone_client": client_phone,
-            "address": client_address
-        }
-        seller_data = {
-            "name": seller_name,
-            "title": seller_title,
-            "email": seller_email,
-            "phone": seller_phone,
-            "afm": seller_afm
-        }
-
-        p_cfg_run = PARTNER_ASSETS_CONFIG.get(company, {})
-        resolved_partner_assets = {
-            "logo": resolve_partner_asset(partner_logo_upload if region_choice == "Θεσσαλονίκη" else None, p_cfg_run.get("logo_candidates", [])),
-            "sig": resolve_partner_asset(partner_sig_upload if region_choice == "Θεσσαλονίκη" else None, p_cfg_run.get("sig_candidates", []))
-        }
-        petropoulos_stamp_path = resolve_petropoulos_seller_stamp(seller_email, petropoulos_stamp_upload) if company == "Πετρόπουλος" else None
-
-        pdf_data = generate_pdf_bytes(
-            client_data,
-            seller_data,
-            st.session_state.cart,
-            region_choice,
-            company,
-            is_english,
-            offer_date,
-            partner_assets=resolved_partner_assets,
-            petropoulos_stamp_path=petropoulos_stamp_path
-        )
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        safe_region = "Athens" if region_choice == "Αθήνα" else "Thessaloniki"
-        safe_company = company.replace(" ", "_")
-        safe_client = client_name.replace(" ", "_")
-        pdf_filename = f"Profora_{safe_region}_{safe_company}_{safe_client}_{timestamp}.pdf"
-
+        safe_client = re.sub(r"[^A-Za-z0-9α-ωΑ-Ω_-]", "_", (client_name or "Pelatis").strip())
+        file_name_out = f"Prosfora_{company_choice}_{safe_client}_{effective_offer_date.strftime('%Y%m%d')}.pdf"
         st.download_button(
-            label="📥 " + ("Download PDF File" if is_english else "Λήψη Αρχείου PDF"),
-            data=pdf_data,
-            file_name=pdf_filename,
+            label="⬇️ Λήψη PDF Προσφοράς" if not is_english else "⬇️ Download Offer PDF",
+            data=pdf_bytes,
+            file_name=file_name_out,
             mime="application/pdf",
             use_container_width=True
         )
