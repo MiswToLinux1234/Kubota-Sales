@@ -39,13 +39,14 @@ ATHENS_COMPANY_PRESETS = {
         "day_offset": -2,  # 2 ημέρες νωρίτερα από Πετρόπουλο
     },
     "Σούρτζης": {
-        "seller_name": "",
+        "seller_name": "Στάθης Σούρτζης",
         "seller_title": "",
         "seller_email": "stsourtzis@hotmail.com",
         "seller_phone": "22310 93045",
         "seller_afm": "999352130",
         "day_offset": -1,  # 1 ημέρα νωρίτερα από Πετρόπουλο
     },
+
 }
 
 # --- ΠΩΛΗΤΕΣ ΠΕΤΡΟΠΟΥΛΟΥ ΑΝΑ EMAIL ---
@@ -335,21 +336,21 @@ database = {
     "FEET -1.40/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "24-30", "price": 2922.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.4m (Ολικό 1.55m) — 24-30 HP — 16 Σφυριά — 240 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.40/S-B."},
     "FEET -1.50/S-B": {"cat": "Καταστροφείς Astras", "series": "Ελαφρού Τύπου Σταθερός (FEET S-B)", "hp": "24-30", "price": 2999.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.5m (Ολικό 1.65m) — 24-30 HP — 16 Σφυριά — 250 kg — Στροφέιο 102mm, Group Comer T310, Ιμάντες", "desc": "Καταστροφέας ελαφρού τύπου σταθερός ASTRAS FEET -1.50/S-B."},
 
-    "FETE -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "24-26", "price": 3462.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.30/M-B."},
-    "FETE -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "26-30", "price": 3562.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 12 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.40/M-B."},
-    "FETE -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "30-35", "price": 3647.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 16 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.50/M-B."},
-    "FETE-1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "35-40", "price": 3732.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 360 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-1.60/M-B."},
-    "FETE -1.70/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "40-45", "price": 3817.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 16 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.70/M-B."},
-    "FETE -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "45-50", "price": 3902.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 18 Σφυριά — 400 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.80/M-B."},
-    "FETE-2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-B)", "hp": "50-55", "price": 4056.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-55 HP — 18 Σφυριά — 440 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-2.00/M-B."},
+    "FET -1.30/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "24-26", "price": 3975.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 390 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.30/M-B."},
+    "FET -1.40/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "26-30", "price": 4090.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 16 Σφυριά — 420 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.40/M-B."},
+    "FET -1.50/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "30-35", "price": 4205.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 16 Σφυριά — 460 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.50/M-B."},
+    "FET -1.60/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "35-40", "price": 4320.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 16 Σφυριά — 500 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.60/M-B."},
+    "FET -1.70/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "40-45", "price": 3817.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 16 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.70/M-B."},
+    "FET -1.80/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "45-50", "price": 4550.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 18 Σφυριά — 530 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.80/M-B."},
+    "FET -2.00/M-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-B)", "hp": "50-60", "price": 4780.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 20 Σφυριά — 580 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -2.00/M-B."},
 
-    "FETE -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "24-26", "price": 3616.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.30/M-L."},
-    "FETE -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "26-30", "price": 3716.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.40/M-L."},
-    "FETE -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "30-35", "price": 3801.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 340 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.50/M-L."},
-    "FETE-1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "35-40", "price": 3886.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 360 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-1.60/M-L."},
-    "FETE -1.70/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "40-45", "price": 3971.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 30 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.70/M-L."},
-    "FETE -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "45-50", "price": 4056.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 400 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE -1.80/M-L."},
-    "FETE-2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός Economy (FETE M-L)", "hp": "50-55", "price": 4210.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-55 HP — 32 Σφυριά — 440 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός Economy ASTRAS FETE-2.00/M-L."},
+    "FET -1.30/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "24-26", "price": 4157.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 20 Σφυριά — 390 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.30/M-L."},
+    "FET -1.40/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "26-30", "price": 4292.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 24 Σφυριά — 420 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.40/M-L."},
+    "FET -1.50/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "30-35", "price": 4407.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.50m (Ολικό 1.65m) — 30-35 HP — 24 Σφυριά — 460 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.50/M-L."},
+    "FET -1.60/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "35-40", "price": 4522.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.60m (Ολικό 1.75m) — 35-40 HP — 28 Σφυριά — 500 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.60/M-L."},
+    "FET -1.70/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "40-45", "price": 3971.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.70m (Ολικό 1.85m) — 40-45 HP — 30 Σφυριά — 380 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.70/M-L."},
+    "FET -1.80/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "45-50", "price": 4782.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 1.80m (Ολικό 1.95m) — 45-50 HP — 30 Σφυριά — 530 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -1.80/M-L."},
+    "FET -2.00/M-L": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Υδραυλικός (FET M-L)", "hp": "50-60", "price": 5012.00, "has_wheels_option": True, "info": "Πλάτος Εργασίας 2.00m (Ολικό 2.15m) — 50-60 HP — 32 Σφυριά — 580 kg — Στροφέιο 133mm, Group Comer T311 Ιταλικό, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου υδραυλικός ASTRAS FET -2.00/M-L."},
 
     "FETE -1.30/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "24-26", "price": 3230.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.30m (Ολικό 1.45m) — 24-26 HP — 12 Σφυριά — 300 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.30/S-B."},
     "FETE -1.40/S-B": {"cat": "Καταστροφείς Astras", "series": "Ημιβαρέου Σταθερός Economy (FETE S-B)", "hp": "26-30", "price": 3310.00, "has_wheels_option": False, "info": "Πλάτος Εργασίας 1.40m (Ολικό 1.55m) — 26-30 HP — 12 Σφυριά — 320 kg — Στροφέιο 133mm, Group Comer T311, Ιμάντες", "desc": "Καταστροφέας ημιβαρέου τύπου σταθερός Economy ASTRAS FETE -1.40/S-B."},
@@ -541,6 +542,9 @@ THESSALONIKI_PARTNERS = ["Πετρόπουλος","Τσιόγκα Αικατερ
 PARTNER_ASSETS_CONFIG = {
     "Τσιόγκα Αικατερίνη": {
         "slug": "tsiogka",
+        "pdf_prefix": "Tsiogka",
+        "header_title": "ΤΣΙΟΓΚΑ ΑΙΚΑΤΕΡΙΝΗ",
+        "header_subtitle": "ΕΜΠΟΡΙΑ ΓΕΩΡΓΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ",
         "logo_pos": "top_left",
         "logo_candidates": ["tsiogka_logo.png", "tsiogka_logo.jpg", "tsiogka logo.png", "tsiogka logo.jpg"],
         "sig_candidates": ["tsiogka_sig.png", "tsiogka_sig.jpg", "tsiogka_ypografh.png", "tsiogka_ypografh.jpg"],
@@ -552,6 +556,9 @@ PARTNER_ASSETS_CONFIG = {
     },
     "Μιμιλίδης Χρήστος": {
         "slug": "mimilidis",
+        "pdf_prefix": "Mimilidis",
+        "header_title": "ΜΙΜΙΛΙΔΗΣ ΧΡΗΣΤΟΣ",
+        "header_subtitle": "ΕΜΠΟΡΙΑ ΓΕΩΡΓΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ",
         "logo_pos": "top_center",
         "logo_candidates": ["mimilidis_logo.png", "mimilidis_logo.jpg", "mimilidis logo.png", "mimilidis logo.jpg"],
         "sig_candidates": ["mimilidis_sig.png", "mimilidis_sig.jpg", "mimilidis_ypografh.png", "mimilidis_ypografh.jpg"],
@@ -563,6 +570,9 @@ PARTNER_ASSETS_CONFIG = {
     },
     "Γεωργούλης Ιωάννης": {
         "slug": "georgoulis",
+        "pdf_prefix": "Georgoulis",
+        "header_title": "ΓΕΩΡΓΟΥΛΗΣ ΙΩΑΝΝΗΣ",
+        "header_subtitle": "ΕΜΠΟΡΙΑ ΓΕΩΡΓΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ",
         "logo_pos": "top_right",
         "logo_candidates": ["georgoulis_logo.png", "georgoulis_logo.jpg", "georgoulis logo.png", "georgoulis logo.jpg"],
         "sig_candidates": ["georgoulis_sig.png", "georgoulis_sig.jpg", "georgoulis_ypografh.png", "georgoulis_ypografh.jpg"],
@@ -2272,6 +2282,7 @@ with st.container(border=True):
     )
 
     if st.button("Προσθήκη στη Λίστα Προσφοράς", type="primary"):
+        is_custom_desc = (desc_input.strip() != auto_desc.strip())
         st.session_state.cart.append({
             "cat": selected_cat,
             "model": selected_model,
@@ -2279,6 +2290,9 @@ with st.container(border=True):
             "price": float(custom_price),
             "desc": desc_input,
             "opt_eq": opt_eq_input.strip(),
+            "has_front_linkage": has_front_linkage,
+            "include_extras_block": include_extras_block,
+            "custom_desc": is_custom_desc,
         })
         st.success(f"Προστέθηκε το {selected_model} (x{qty}).")
 
@@ -2305,10 +2319,15 @@ with st.container(border=True):
             item_gross = item_net + item_vat
             c_col1, c_col2, c_col3 = st.columns([5.5, 1.5, 1])
             with c_col1:
-                st.write(
-                    f"**{idx + 1}. {c_item['model']}** — {c_item['qty']} τεμ. × {c_item['price']:,.2f} € = "
-                    f"**{item_net:,.2f} €** + Φ.Π.Α. {vat_choice}% ({item_vat:,.2f} €) = **{item_gross:,.2f} €**"
-                )
+                if vat_rate > 0:
+                    st.write(
+                        f"**{idx + 1}. {c_item['model']}** — {c_item['qty']} τεμ. × {c_item['price']:,.2f} € = "
+                        f"**{item_net:,.2f} €** + Φ.Π.Α. {vat_choice}% ({item_vat:,.2f} €) = **{item_gross:,.2f} €**"
+                    )
+                else:
+                    st.write(
+                        f"**{idx + 1}. {c_item['model']}** — {c_item['qty']} τεμ. × {c_item['price']:,.2f} € = **{item_net:,.2f} €** (Χωρίς Φ.Π.Α.)"
+                    )
             with c_col2:
                 st.caption(c_item["cat"])
             with c_col3:
@@ -2321,6 +2340,24 @@ with st.container(border=True):
             st.rerun()
 
         st.divider()
+
+        def _build_cart_for_target_company(target_comp):
+            adapted = []
+            for item in st.session_state.cart:
+                copy_item = dict(item)
+                m_key = copy_item.get("model")
+                if not copy_item.get("custom_desc", False) and m_key in database:
+                    copy_item["desc"] = generate_auto_description(
+                        model_key=m_key,
+                        item_data=database[m_key],
+                        company_gr=target_comp,
+                        has_front_linkage=copy_item.get("has_front_linkage", False),
+                        include_extras_block=copy_item.get("include_extras_block", False),
+                        is_en=is_english,
+                        region_gr=region
+                    )
+                adapted.append(copy_item)
+            return adapted
 
         client_payload = {
             "name": client_name.strip() or ("ΠΕΛΑΤΗΣ" if not is_english else "CUSTOMER"),
@@ -2337,10 +2374,11 @@ with st.container(border=True):
             "afm": seller_afm.strip(),
         }
 
+        single_cart = _build_cart_for_target_company(company)
         pdf_data = generate_pdf_bytes(
             client_data=client_payload,
             seller_data=seller_payload,
-            cart_items=st.session_state.cart,
+            cart_items=single_cart,
             region=region,
             company=company,
             is_english=is_english,
@@ -2350,14 +2388,95 @@ with st.container(border=True):
             vat_rate=vat_rate
         )
 
-        safe_client = re.sub(r"[^A-Za-z0-9Α-Ωα-ωάέήίόύώ_-]+", "_", client_payload["name"]).strip("_") or "Profora"
-        file_name_out = f"Profora_{safe_client}_{effective_offer_date.strftime('%Y%m%d')}.pdf"
+        safe_client = re.sub(r"[^A-Za-z0-9Α-Ωα-ωάέήίόύώ_-]+", "_", client_payload["name"]).strip("_") or "Prosfora"
+        file_name_out = f"Prosfora_{company}_{safe_client}_{effective_offer_date.strftime('%Y%m%d')}.pdf"
 
-        st.download_button(
-            label="📄 Λήψη Προσφοράς σε PDF",
-            data=pdf_data,
-            file_name=file_name_out,
-            mime="application/pdf",
-            type="primary"
-        )
+        import io
+        import zipfile
+
+        zip_buf = io.BytesIO()
+        all_region_companies = ATHENS_COMPANIES if region == "Αθήνα" else THESSALONIKI_PARTNERS
+        with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
+            for comp_iter in all_region_companies:
+                if comp_iter == company:
+                    c_seller = seller_payload
+                    c_date = effective_offer_date
+                    c_p_assets = partner_assets
+                    c_stamp = petropoulos_stamp_path
+                elif comp_iter == "Πετρόπουλος":
+                    s_map = _get_petropoulos_sellers_dict(region)
+                    first_em = list(s_map.keys())[0]
+                    s_inf = s_map[first_em]
+                    c_seller = {
+                        "name": s_inf.get("name", ""),
+                        "title": s_inf.get("title", ""),
+                        "email": first_em,
+                        "phone": s_inf.get("phone", ""),
+                        "afm": s_inf.get("afm", PETROPOULOS_COMMON_AFM),
+                    }
+                    c_date = get_company_offer_date(base_offer_date, region, comp_iter)
+                    c_p_assets = {}
+                    c_stamp = resolve_petropoulos_seller_stamp(first_em, None)
+                elif region == "Αθήνα":
+                    pr = ATHENS_COMPANY_PRESETS.get(comp_iter, {})
+                    c_seller = {
+                        "name": pr.get("seller_name", ""),
+                        "title": pr.get("seller_title", ""),
+                        "email": pr.get("seller_email", ""),
+                        "phone": pr.get("seller_phone", ""),
+                        "afm": pr.get("seller_afm", ""),
+                    }
+                    c_date = get_company_offer_date(base_offer_date, region, comp_iter)
+                    c_p_assets = {}
+                    c_stamp = None
+                else:
+                    pc = PARTNER_ASSETS_CONFIG.get(comp_iter, {})
+                    afm_m = re.search(r"ΑΦΜ:\s*(\d+)", pc.get("footer_gr", ""))
+                    c_seller = {
+                        "name": comp_iter,
+                        "title": "",
+                        "email": "",
+                        "phone": "",
+                        "afm": afm_m.group(1) if afm_m else "",
+                    }
+                    c_date = base_offer_date
+                    c_p_assets = {
+                        "logo": resolve_partner_asset(None, pc.get("logo_candidates", [])),
+                        "sig": resolve_partner_asset(None, pc.get("sig_candidates", [])),
+                    }
+                    c_stamp = None
+
+                comp_pdf = generate_pdf_bytes(
+                    client_data=client_payload,
+                    seller_data=c_seller,
+                    cart_items=_build_cart_for_target_company(comp_iter),
+                    region=region,
+                    company=comp_iter,
+                    is_english=is_english,
+                    offer_date=c_date,
+                    partner_assets=c_p_assets,
+                    petropoulos_stamp_path=c_stamp,
+                    vat_rate=vat_rate
+                )
+                zf.writestr(f"Prosfora_{comp_iter}_{safe_client}_{c_date.strftime('%Y%m%d')}.pdf", comp_pdf)
+
+        col_dl1, col_dl2 = st.columns(2)
+        with col_dl1:
+            st.download_button(
+                label=f"📄 Λήψη Προσφοράς ({company})",
+                data=pdf_data,
+                file_name=file_name_out,
+                mime="application/pdf",
+                use_container_width=True
+            )
+        with col_dl2:
+            st.download_button(
+                label=f"📦 Λήψη Όλων ({region}) σε ZIP",
+                data=zip_buf.getvalue(),
+                file_name=f"Prosfores_{region}_{safe_client}_{base_offer_date.strftime('%Y%m%d')}.zip",
+                mime="application/zip",
+                type="primary",
+                use_container_width=True
+            )
+            
 
