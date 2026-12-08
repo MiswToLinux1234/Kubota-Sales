@@ -1456,16 +1456,28 @@ def register_fonts():
 def get_company_fonts(company):
     register_fonts()
     registered = pdfmetrics.getRegisteredFontNames()
+    fallback_reg, fallback_bld = get_greek_fonts()
+
     if company in ["Πετρόπουλος", "Petropoulos", "Γεωργούλης Ιωάννης"]:
-        reg = 'WinTimes' if 'WinTimes' in registered else 'WinArial'
-        bld = 'WinTimes-Bold' if 'WinTimes-Bold' in registered else 'WinArial-Bold'
+        if 'WinTimes' in registered:
+            return 'WinTimes', 'WinTimes-Bold'
+        if 'WinArial' in registered:
+            return 'WinArial', 'WinArial-Bold'
+        return fallback_reg, fallback_bld
     elif company in ["Φίλης", "Filis", "Τσιόγκα Αικατερίνη"]:
-        reg = 'WinArial' if 'WinArial' in registered else 'WinTimes'
-        bld = 'WinArial-Bold' if 'WinArial-Bold' in registered else 'WinTimes-Bold'
+        if 'WinArial' in registered:
+            return 'WinArial', 'WinArial-Bold'
+        if 'WinTimes' in registered:
+            return 'WinTimes', 'WinTimes-Bold'
+        return fallback_reg, fallback_bld
     else:
-        reg = 'WinVerdana' if 'WinVerdana' in registered else ('WinArial' if 'WinArial' in registered else 'WinTimes')
-        bld = 'WinVerdana-Bold' if 'WinVerdana-Bold' in registered else ('WinArial-Bold' if 'WinArial-Bold' in registered else 'WinTimes-Bold')
-    return reg, bld
+        if 'WinVerdana' in registered:
+            return 'WinVerdana', 'WinVerdana-Bold'
+        if 'WinArial' in registered:
+            return 'WinArial', 'WinArial-Bold'
+        if 'WinTimes' in registered:
+            return 'WinTimes', 'WinTimes-Bold'
+        return fallback_reg, fallback_bld
 
 if "cart" not in st.session_state:
     st.session_state.cart = []
@@ -1541,7 +1553,7 @@ def generate_pdf_bytes(
     pdf_filename = f"Prosfora_{prefix}_{offer_date.strftime('%Y%m%d')}.pdf"
     c = canvas.Canvas(pdf_filename, pagesize=A4)
     width, height = A4
-    font_reg, font_bld = get_greek_fonts()
+    font_reg, font_bld = get_company_fonts(company)
     page_num = 1
 
     company_afm = seller_data.get("afm", "").strip()
@@ -2478,5 +2490,5 @@ with st.container(border=True):
                 type="primary",
                 use_container_width=True
             )
-            
+
 
