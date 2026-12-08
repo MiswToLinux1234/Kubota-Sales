@@ -2025,30 +2025,36 @@ def generate_pdf_bytes(
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
 st.title("🚜 Σύστημα Δημιουργίας Προσφορών")
+def _get_petropoulos_sellers_dict(region_val):
+    if region_val == "Θεσσαλονίκη":
+        return PETROPOULOS_THESS_SELLERS_BY_EMAIL
+    return PETROPOULOS_SELLERS_BY_EMAIL
 
-def _apply_seller_email_fields(email_value):
-    info = PETROPOULOS_SELLERS_BY_EMAIL.get(email_value, {})
+def _apply_seller_email_fields(email_value, region_val="Αθήνα"):
+    sellers_map = _get_petropoulos_sellers_dict(region_val)
+    info = sellers_map.get(email_value, {})
     st.session_state["seller_name"] = info.get("name", "")
     st.session_state["seller_title"] = info.get("title", "")
     st.session_state["seller_phone"] = info.get("phone", "")
     st.session_state["seller_afm"] = info.get("afm", PETROPOULOS_COMMON_AFM)
 
 def _sync_publisher_defaults(region_val, company_val):
-    if region_val == "Αθήνα":
+    if company_val == "Πετρόπουλος":
+        sellers_map = _get_petropoulos_sellers_dict(region_val)
+        st.session_state["seller_afm"] = PETROPOULOS_COMMON_AFM
+        emails_list = list(sellers_map.keys())
+        current_email = st.session_state.get("seller_email", "")
+        if current_email not in emails_list and emails_list:
+            st.session_state["seller_email"] = emails_list[0]
+            current_email = emails_list[0]
+        _apply_seller_email_fields(current_email, region_val)
+    elif region_val == "Αθήνα":
         preset = ATHENS_COMPANY_PRESETS.get(company_val, ATHENS_COMPANY_PRESETS["Πετρόπουλος"])
         st.session_state["seller_afm"] = preset.get("seller_afm", "")
-        if company_val == "Πετρόπουλος":
-            emails_list = list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
-            current_email = st.session_state.get("seller_email", "")
-            if current_email not in emails_list:
-                st.session_state["seller_email"] = emails_list[0]
-                current_email = emails_list[0]
-            _apply_seller_email_fields(current_email)
-        else:
-            st.session_state["seller_name"] = preset.get("seller_name", "")
-            st.session_state["seller_title"] = preset.get("seller_title", "")
-            st.session_state["seller_email"] = preset.get("seller_email", "")
-            st.session_state["seller_phone"] = preset.get("seller_phone", "")
+        st.session_state["seller_name"] = preset.get("seller_name", "")
+        st.session_state["seller_title"] = preset.get("seller_title", "")
+        st.session_state["seller_email"] = preset.get("seller_email", "")
+        st.session_state["seller_phone"] = preset.get("seller_phone", "")
     else:
         p_cfg = PARTNER_ASSETS_CONFIG.get(company_val, {})
         st.session_state["seller_name"] = company_val
@@ -2091,7 +2097,7 @@ with st.container(border=True):
     partner_assets = {}
     petropoulos_stamp_path = None
 
-    if region == "Θεσσαλονίκη":
+    if region == "Θεσσαλονίκη" and company != "Πετρόπουλος":
         p_cfg = PARTNER_ASSETS_CONFIG.get(company, {})
         col_up1, col_up2 = st.columns(2)
         with col_up1:
@@ -2104,14 +2110,15 @@ with st.container(border=True):
 
     col_s1, col_s2, col_s3 = st.columns(3)
     with col_s1:
-        if region == "Αθήνα" and company == "Πετρόπουλος":
-            petropoulos_emails = list(PETROPOULOS_SELLERS_BY_EMAIL.keys())
-            if st.session_state.get("seller_email") not in petropoulos_emails:
+        if company == "Πετρόπουλος":
+            sellers_map = _get_petropoulos_sellers_dict(region)
+            petropoulos_emails = list(sellers_map.keys())
+            if st.session_state.get("seller_email") not in petropoulos_emails and petropoulos_emails:
                 st.session_state["seller_email"] = petropoulos_emails[0]
-                _apply_seller_email_fields(petropoulos_emails[0])
+                _apply_seller_email_fields(petropoulos_emails[0], region)
 
             def _on_petropoulos_email_change():
-                _apply_seller_email_fields(st.session_state["seller_email"])
+                _apply_seller_email_fields(st.session_state["seller_email"], region)
 
             seller_email = st.selectbox(
                 "Email Πωλητή",
@@ -2134,14 +2141,14 @@ with st.container(border=True):
     with col_s5:
         seller_afm = st.text_input("ΑΦΜ Εταιρείας", key="seller_afm")
 
-    if region == "Αθήνα" and company == "Πετρόπουλος":
+    if company == "Πετρόπουλος":
         up_petropoulos_stamp = st.file_uploader(
             "Σφραγίδα / Υπογραφή Πωλητή Πετρόπουλου (προαιρετικό — αν δεν υπάρχει ήδη αρχείο στον φάκελο)",
             type=["png", "jpg", "jpeg"],
-            key=f"petropoulos_stamp_{seller_email}"
+            key=f"petropoulos_stamp_{region}_{seller_email}"
         )
         petropoulos_stamp_path = resolve_petropoulos_seller_stamp(seller_email, up_petropoulos_stamp)
-
+        
 # --- ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ ---
 with st.container(border=True):
     st.subheader("👤 Στοιχεία Πελάτη")
