@@ -1640,22 +1640,23 @@ def generate_pdf_bytes(
 
             elif company == "Πετρόπουλος":
                 logo_path = _find_first_asset([
-                    "logo.png", "Logo.png", "logo.jpg", "Logo.jpg",
-                    "logo_petropoulos.png", "logo_petropoulos.jpg",
-                    "petropoulos_logo.png", "petropoulos_logo.jpg",
-                    "petropoulos.png", "petropoulos.jpg"
+                    "PETROPOULOS_GROUP_Logo_Colour-1.png",
+                    "PETROPOULOS_GROUP_Logo_Colour-1.jpg",
+                    "PETROPOULOS_GROUP_Logo_Colour-1.jpeg",
+                    "petropoulos_logo.jpeg",
+                    "petropoulos_logo.png",
+                    "logo.png"
                 ])
                 if logo_path:
-                    c.drawImage(logo_path, 50, height - 75, width=160, height=40, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(logo_path, 50, height - 75, width=165, height=42, preserveAspectRatio=True, mask='auto')
                 else:
                     c.setFont(font_bld, 12)
                     c.drawString(50, height - 55, "ΠΕΤΡΟΣ ΠΕΤΡΟΠΟΥΛΟΣ ΑΕΒΕ")
 
                 elxis_logo = _find_first_asset([
-                    "elxis.png", "Elxis.png", "ELXIS.png",
-                    "elxis.jpg", "Elxis.jpg", "ELXIS.jpg",
-                    "logo_elxis.png", "logo_elxis.jpg",
-                    "elxis_logo.png", "elxis_logo.jpg"
+                    "ΕΛΞΙΣ-03.png",
+                    "ΕΛΞΙΣ-03.jpg",
+                    "elxis.png"
                 ])
                 if elxis_logo:
                     c.drawImage(elxis_logo, width - 165, height - 62, width=115, height=30, preserveAspectRatio=True, mask='auto')
