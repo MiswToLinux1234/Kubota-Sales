@@ -96,35 +96,65 @@ PETROPOULOS_SELLERS_BY_EMAIL = {
     },
 }
 
-def resolve_petropoulos_seller_stamp(seller_email, uploaded_stamp=None):
-    if uploaded_stamp is not None:
-        temp_path = f"uploaded_stamp_{uploaded_stamp.name}"
+PETROPOULOS_THESS_SELLERS_BY_EMAIL = {
+    "georgege@petropoulos.com": {
+        "name": "ΓΙΩΡΓΟΣ ΓΕΩΡΓΙΑΔΗΣ",
+        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "23160 120 80",
+        "afm": PETROPOULOS_COMMON_AFM,
+        "stamps": [
+            "georgege_sig.jpg", "georgege_sig.jpeg", "George_sig.png",
+            "georgege_stamp.jpg", "georgege_stamp.png", "georgege.jpg", "georgege.png"
+        ],
+    },
+    "tasos@petropoulos.com": {
+        "name": "ΤΑΣΟΣ",
+        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "23160 120 80",
+        "afm": PETROPOULOS_COMMON_AFM,
+        "stamps": [
+            "tasos_sig.jpg", "tasos_sig.jpeg", "Tasos_sig.png",
+            "tasos_stamp.jpg", "tasos_stamp.png", "tasos.jpg", "tasos.png"
+        ],
+    },
+    "dimitris@petropoulos.com": {
+        "name": "ΔΗΜΗΤΡΗΣ",
+        "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
+        "phone": "23160 120 80",
+        "afm": PETROPOULOS_COMMON_AFM,
+        "stamps": [
+            "dimitris_sig.jpg", "dimitris_sig.jpeg", "Dimitris_sig.png",
+            "dimitris_stamp.jpg", "dimitris_stamp.png", "dimitris.jpg", "dimitris.png"
+        ],
+    },
+}
+
+def resolve_petropoulos_seller_stamp(seller_email, uploaded_file):
+    if uploaded_file is not None:
+        os.makedirs("temp_assets", exist_ok=True)
+        temp_path = os.path.join("temp_assets", uploaded_file.name)
         with open(temp_path, "wb") as f:
-            f.write(uploaded_stamp.getbuffer())
+            f.write(uploaded_file.getbuffer())
         return temp_path
 
-    email_clean = (seller_email or "").strip().lower()
-    if not email_clean:
-        return None
+    seller_info = (
+        PETROPOULOS_SELLERS_BY_EMAIL.get(seller_email)
+        or PETROPOULOS_THESS_SELLERS_BY_EMAIL.get(seller_email)
+        or {}
+    )
+    for cand in seller_info.get("stamps", []):
+        found = find_asset_file(cand)
+        if found:
+            return found
 
-    seller_cfg = PETROPOULOS_SELLERS_BY_EMAIL.get(email_clean, {})
-    for cand in seller_cfg.get("stamps", []):
-        if os.path.exists(cand):
-            return cand
-
-    local_part = email_clean.split("@")[0] if "@" in email_clean else email_clean
-    safe_local = re.sub(r"[^a-z0-9_.-]", "", local_part)
-    if safe_local:
-        auto_candidates = [
-            f"{safe_local}_sig.jpg", f"{safe_local}_sig.jpeg", f"{safe_local}_sig.png",
-            f"{safe_local}_stamp.png", f"{safe_local}_stamp.jpg", f"{safe_local}_stamp.jpeg",
-            f"stamp_{safe_local}.png", f"stamp_{safe_local}.jpg", f"stamp_{safe_local}.jpeg",
-            f"{safe_local}.png", f"{safe_local}.jpg", f"{safe_local}.jpeg"
-        ]
-        for cand in auto_candidates:
-            if os.path.exists(cand):
-                return cand
+    prefix = seller_email.split("@")[0].strip().lower() if seller_email else ""
+    for ext in [".png", ".jpg", ".jpeg"]:
+        for name in [f"{prefix}_sig{ext}", f"stamp_{prefix}{ext}", f"{prefix}_stamp{ext}", f"{prefix}{ext}"]:
+            found = find_asset_file(name)
+            if found:
+                return found
     return None
+
 
 # --- ΚΩΔΙΚΟΠΟΙΗΜΕΝΕΣ ΕΤΟΙΜΕΣ ΕΠΙΛΟΓΕΣ ΠΡΟΑΙΡΕΤΙΚΟΥ ΕΞΟΠΛΙΣΜΟΥ ---
 PRESET_OPTIONAL_EQUIPMENT = {
@@ -506,7 +536,7 @@ database = {
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
 ATHENS_COMPANIES = ["Πετρόπουλος", "Φίλης", "Σούρτζης"]
-THESSALONIKI_PARTNERS = ["Τσιόγκα Αικατερίνη", "Μιμιλίδης Χρήστος", "Γεωργούλης Ιωάννης"]
+THESSALONIKI_PARTNERS = ["Πετρόπουλος","Τσιόγκα Αικατερίνη", "Μιμιλίδης Χρήστος", "Γεωργούλης Ιωάννης"]
 
 PARTNER_ASSETS_CONFIG = {
     "Τσιόγκα Αικατερίνη": {
@@ -1086,12 +1116,12 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
     elif "T2A" in full_search_text:
         t_category = "T2a"
 
-    if region_gr == "Θεσσαλονίκη":
+    if company_gr == "Πετρόπουλος":
+        style_key = "petropoulos"
+    elif region_gr == "Θεσσαλονίκη":
         style_key = PARTNER_ASSETS_CONFIG.get(company_gr, {}).get("slug", "tsiogka")
     else:
-        if company_gr == "Πετρόπουλος":
-            style_key = "petropoulos"
-        elif company_gr == "Φίλης":
+        if company_gr == "Φίλης":
             style_key = "filis"
         else:
             style_key = "sourtzis"
@@ -1292,6 +1322,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
 
     return text
 
+
       # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---#
     if is_en:
         if cat_name == "Τρακτέρ":
@@ -1483,7 +1514,7 @@ def generate_pdf_bytes(
     vat_rate=0.24
 ):
     partner_assets = partner_assets or {}
-    is_thessaloniki = (region == "Θεσσαλονίκη")
+    is_thessaloniki = (region == "Θεσσαλονίκη" and company != "Πετρόπουλος")
     p_cfg = PARTNER_ASSETS_CONFIG.get(company) if is_thessaloniki else None
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
