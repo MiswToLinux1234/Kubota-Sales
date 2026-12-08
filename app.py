@@ -1639,19 +1639,36 @@ def generate_pdf_bytes(
                 c.restoreState()
 
             elif company == "Πετρόπουλος":
-                logo_path = find_asset_file("logo.png")
+                logo_path = _find_first_asset([
+                    "logo.png", "Logo.png", "logo.jpg", "Logo.jpg",
+                    "logo_petropoulos.png", "logo_petropoulos.jpg",
+                    "petropoulos_logo.png", "petropoulos_logo.jpg",
+                    "petropoulos.png", "petropoulos.jpg"
+                ])
                 if logo_path:
                     c.drawImage(logo_path, 50, height - 75, width=160, height=40, preserveAspectRatio=True, mask='auto')
                 else:
                     c.setFont(font_bld, 12)
                     c.drawString(50, height - 55, "ΠΕΤΡΟΣ ΠΕΤΡΟΠΟΥΛΟΣ ΑΕΒΕ")
 
+                elxis_logo = _find_first_asset([
+                    "elxis.png", "Elxis.png", "ELXIS.png",
+                    "elxis.jpg", "Elxis.jpg", "ELXIS.jpg",
+                    "logo_elxis.png", "logo_elxis.jpg",
+                    "elxis_logo.png", "elxis_logo.jpg"
+                ])
+                if elxis_logo:
+                    c.drawImage(elxis_logo, width - 165, height - 62, width=115, height=30, preserveAspectRatio=True, mask='auto')
+                    hy = height - 70
+                else:
+                    hy = height - 42
+
                 c.setFont(font_reg, 8.5)
-                c.drawRightString(width - 50, height - 42, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-                c.drawRightString(width - 50, height - 53, f"Email: {seller_data['email']}")
-                c.drawRightString(width - 50, height - 64, f"{'Κιν.' if not is_english else 'Mob.'}: {seller_data['phone']}")
+                c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                c.drawRightString(width - 50, hy - 11, f"Email: {seller_data['email']}")
+                c.drawRightString(width - 50, hy - 22, f"{'Κιν.' if not is_english else 'Mob.'}: {seller_data['phone']}")
                 c.setFont(font_bld, 9)
-                c.drawRightString(width - 50, height - 76, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+                c.drawRightString(width - 50, hy - 34, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
             elif company == "Φίλης":
                 filis_logo = find_asset_file("logo_filis.png")
@@ -2148,7 +2165,7 @@ with st.container(border=True):
             key=f"petropoulos_stamp_{region}_{seller_email}"
         )
         petropoulos_stamp_path = resolve_petropoulos_seller_stamp(seller_email, up_petropoulos_stamp)
-        
+
 # --- ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ ---
 with st.container(border=True):
     st.subheader("👤 Στοιχεία Πελάτη")
