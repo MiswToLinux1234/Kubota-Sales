@@ -1567,21 +1567,26 @@ def generate_pdf_bytes(
                 c.setStrokeColorRGB(ar, ag, ab)
                 c.setLineWidth(0.45)
                 c.line(x1, y_pos - 2.3, x2, y_pos - 2.3)
-        elif company == "Φίλης":
-            c.setStrokeColorRGB(0.08, 0.24, 0.48)
-            c.setLineWidth(1.0)
+        elif company == "Πετρόπουλος":
+            # Εταιρικό σκούρο navy-μπλε & ασημί-γκρι (Petros Petropoulos Group)
+            c.setStrokeColorRGB(0.11, 0.22, 0.36)
+            c.setLineWidth(0.8)
             c.line(x1, y_pos, x2, y_pos)
-            c.setStrokeColorRGB(0.55, 0.70, 0.88)
-            c.setLineWidth(0.45)
+            c.setStrokeColorRGB(0.72, 0.76, 0.82)
+            c.setLineWidth(0.4)
             c.line(x1, y_pos - 2.2, x2, y_pos - 2.2)
+        elif company == "Φίλης":
+            c.setStrokeColorRGB(0.08, 0.38, 0.22)
+            c.setLineWidth(1.1)
+            c.line(x1, y_pos, x2, y_pos)
         elif company == "Σούρτζης":
             c.setStrokeColorRGB(0.80, 0.15, 0.05)
             c.setLineWidth(0.85)
             c.setDash(3, 2)
             c.line(x1, y_pos, x2, y_pos)
         else:
-            c.setStrokeColorRGB(0.84, 0.34, 0.0)
-            c.setLineWidth(0.9)
+            c.setStrokeColorRGB(0.35, 0.35, 0.35)
+            c.setLineWidth(0.8)
             c.line(x1, y_pos, x2, y_pos)
         c.restoreState()
 
@@ -1866,13 +1871,19 @@ def generate_pdf_bytes(
             ty -= 14
         y = box_bottom - 18
 
-    else:  # Πετρόπουλος
+    else:  # Πετρόπουλος — Διακριτική αριστερή κάθετη μπάρα (navy) χωρίς κουτί
         ty = height - 96
+        box_top_p = ty + 11
         for f_n, f_s, txt_l in client_lines:
             c.setFont(f_n, f_s)
-            c.drawString(50, ty, txt_l)
+            c.drawString(60, ty, txt_l)
             ty -= 14
-        y = ty - 8
+        box_bot_p = ty + 8
+        c.saveState()
+        c.setFillColorRGB(0.11, 0.22, 0.36)
+        c.rect(50, box_bot_p, 3.2, box_top_p - box_bot_p, stroke=0, fill=1)
+        c.restoreState()
+        y = ty - 10
 
     c.setFont(font_bld, 12)
     title_str = "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER"
@@ -1880,7 +1891,18 @@ def generate_pdf_bytes(
     title_w = c.stringWidth(title_str, font_bld, 12)
     c.setLineWidth(1.0)
     c.line((width / 2.0) - (title_w / 2.0), y - 2, (width / 2.0) + (title_w / 2.0), y - 2)
-    y -= 26
+    y -= 24
+
+    if company == "Πετρόπουλος":
+        intro_msg = (
+            "Αξιότιμε κύριε/α, κατόπιν επιθυμίας σας για την αγορά γεωργικού εξοπλισμού σας προσφέρουμε τα εξής:"
+            if not is_english else
+            "Dear Sir/Madam, following your inquiry for the purchase of agricultural equipment, we are pleased to offer you the following:"
+        )
+        c.setFont(font_reg, 9.2)
+        c.drawString(50, y, intro_msg)
+        y -= 18
+        
 
     bottom_limit = 90 if company == "Σούρτζης" else 62
 
