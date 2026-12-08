@@ -1511,7 +1511,7 @@ def generate_pdf_bytes(
     offer_date,
     partner_assets=None,
     petropoulos_stamp_path=None,
-    vat_rate=0.24
+    vat_rate=0.13
 ):
     partner_assets = partner_assets or {}
     is_thessaloniki = (region == "Θεσσαλονίκη" and company != "Πετρόπουλος")
@@ -1677,12 +1677,21 @@ def generate_pdf_bytes(
                 c.drawRightString(width - 50, hy - 34, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
             elif company == "Φίλης":
-                filis_logo = find_asset_file("logo_filis.png")
+                filis_logo = _find_first_asset([
+                    "Filis_logo.jpeg",
+                    "Filis_logo.jpg",
+                    "Filis_logo.png",
+                    "filis_logo.jpeg",
+                    "filis_logo.jpg",
+                    "filis_logo.png",
+                    "logo_filis.png",
+                    "logo_filis.jpg"
+                ])
                 if filis_logo:
-                    c.drawImage(filis_logo, 50, height - 76, width=165, height=42, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(filis_logo, 50, height - 82, width=56, height=56, preserveAspectRatio=True, mask='auto')
                 else:
                     c.saveState()
-                    c.setFillColorRGB(0.08, 0.24, 0.48)
+                    c.setFillColorRGB(0.08, 0.38, 0.22)
                     c.setFont(font_bld, 14)
                     c.drawString(50, height - 50, "ΦΙΛΗΣ ΒΑΣΙΛΕΙΟΣ")
                     c.setFont(font_reg, 8.5)
@@ -1705,9 +1714,9 @@ def generate_pdf_bytes(
                 c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
                 c.saveState()
-                c.setStrokeColorRGB(0.08, 0.24, 0.48)
+                c.setStrokeColorRGB(0.08, 0.38, 0.22)
                 c.setLineWidth(1.5)
-                c.line(50, height - 85, width - 50, height - 85)
+                c.line(50, height - 88, width - 50, height - 88)
                 c.restoreState()
 
             else:  # Σούρτζης — BANNER ΠΑΝΩ ΚΑΙ ΣΤΗ ΜΕΣΗ
@@ -1838,16 +1847,16 @@ def generate_pdf_bytes(
         y = box_bottom - 18
 
     elif company == "Φίλης":
-        box_bottom = height - 94 - box_h
+        # Κυπαρισσί απαλό πλαίσιο με στρογγυλεμένες γωνίες (ξεχωρίζει από όλους τους υπόλοιπους)
+        box_bottom = height - 98 - box_h
         c.saveState()
-        c.setFillColorRGB(0.95, 0.97, 1.0)
-        c.rect(50, box_bottom, width - 100, box_h, stroke=0, fill=1)
-        c.setStrokeColorRGB(0.08, 0.24, 0.48)
+        c.setFillColorRGB(0.94, 0.98, 0.95)
+        c.setStrokeColorRGB(0.08, 0.38, 0.22)
         c.setLineWidth(1.0)
-        c.rect(50, box_bottom, width - 100, box_h, stroke=1, fill=0)
+        c.roundRect(50, box_bottom, width - 100, box_h, 6, stroke=1, fill=1)
         c.restoreState()
 
-        ty = height - 110
+        ty = height - 114
         for f_n, f_s, txt_l in client_lines:
             c.setFont(f_n, f_s)
             c.drawString(60, ty, txt_l)
@@ -1902,7 +1911,6 @@ def generate_pdf_bytes(
         c.setFont(font_reg, 9.2)
         c.drawString(50, y, intro_msg)
         y -= 18
-        
 
     bottom_limit = 90 if company == "Σούρτζης" else 62
 
@@ -1987,16 +1995,26 @@ def generate_pdf_bytes(
         c.setFont(font_reg, 9)
         if not is_english:
             c.drawString(50, y, f"Τιμή Μονάδας: {unit_price:,.2f} €   |   Καθαρή Αξία: {line_net:,.2f} €")
-            c.drawRightString(width - 50, y, f"+ Φ.Π.Α. {vat_pct_int}%: {line_vat:,.2f} €")
-            y -= 15
-            c.setFont(font_bld, 9.8)
-            c.drawRightString(width - 50, y, f"Αξία Είδους (με Φ.Π.Α. {vat_pct_int}%): {line_gross:,.2f} €")
+            if vat_rate and vat_rate > 0:
+                c.drawRightString(width - 50, y, f"+ Φ.Π.Α. {vat_pct_int}%: {line_vat:,.2f} €")
+                y -= 15
+                c.setFont(font_bld, 9.8)
+                c.drawRightString(width - 50, y, f"Αξία Είδους (με Φ.Π.Α. {vat_pct_int}%): {line_gross:,.2f} €")
+            else:
+                y -= 15
+                c.setFont(font_bld, 9.8)
+                c.drawRightString(width - 50, y, f"Αξία Είδους: {line_net:,.2f} €")
         else:
             c.drawString(50, y, f"Unit Price: {unit_price:,.2f} €   |   Net Value: {line_net:,.2f} €")
-            c.drawRightString(width - 50, y, f"+ VAT {vat_pct_int}%: {line_vat:,.2f} €")
-            y -= 15
-            c.setFont(font_bld, 9.8)
-            c.drawRightString(width - 50, y, f"Item Total (incl. {vat_pct_int}% VAT): {line_gross:,.2f} €")
+            if vat_rate and vat_rate > 0:
+                c.drawRightString(width - 50, y, f"+ VAT {vat_pct_int}%: {line_vat:,.2f} €")
+                y -= 15
+                c.setFont(font_bld, 9.8)
+                c.drawRightString(width - 50, y, f"Item Total (incl. {vat_pct_int}% VAT): {line_gross:,.2f} €")
+            else:
+                y -= 15
+                c.setFont(font_bld, 9.8)
+                c.drawRightString(width - 50, y, f"Item Total: {line_net:,.2f} €")
         y -= 12
 
         draw_company_divider(50, y, width - 50)
@@ -2061,6 +2079,7 @@ def generate_pdf_bytes(
     with open(pdf_filename, "rb") as f:
         pdf_bytes = f.read()
     return pdf_bytes
+
 # ==============================================================================
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
@@ -2269,9 +2288,9 @@ with st.container(border=True):
 
     vat_choice = st.radio(
         "Συντελεστής Φ.Π.Α. ανά είδος",
-        options=[13, 24],
-        format_func=lambda x: f"{x}%",
-        index=1,
+        options=[13, 24, 0],
+        format_func=lambda x: "Χωρίς Φ.Π.Α." if x == 0 else f"{x}%",
+        index=0,
         horizontal=True,
         key="vat_rate_choice"
     )
