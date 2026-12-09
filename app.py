@@ -532,7 +532,127 @@ database = {
         "info": "12 m³ — Πόρτα αδειάσματος & κανόνι στρωσίματος",
         "desc": "Ένα καινούργιο και αμεταχείριστο ενσιροδιανομέα STRAUTMANN VERTI-MIX 1401, δώδεκα κυβικών με πόρτα αδειάσματος και κανόνι στρωσίματος."
     },
+
+     # 10. ARCADIATERRA 2026 (ΑΡΧΙΚΕΣ ΤΙΜΕΣ ΚΑΤΑΛΟΓΟΥ ΧΩΡΙΣ ΦΠΑ)
+    # ==========================================================================
+    # --- ΑΝΑΡΤΩΜΕΝΑ ΨΕΚΑΣΤΙΚΑ DIAS ---
+    "DIAS 300L (ΠΟΛ/ΝΙΟ)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Αναρτώμενα", "price": 730.00, "info": "300L Πολυαιθυλενίου — Χωρίς χειριστήριο", "desc": "Αναρτώμενο ψεκαστικό μηχάνημα ARCADIATERRA DIAS 300L με δεξαμενή πολυαιθυλενίου, πλαίσιο ηλεκτροστατικής βαφής, δοχείο πλυσίματος χεριών και φιλτράρισμα 3 σταδίων."},
+    "DIAS 400L (ΠΟΛ/ΝΙΟ)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Αναρτώμενα", "price": 770.00, "info": "400L Πολυαιθυλενίου — Χωρίς χειριστήριο", "desc": "Αναρτώμενο ψεκαστικό μηχάνημα ARCADIATERRA DIAS 400L με δεξαμενή πολυαιθυλενίου, πλαίσιο ηλεκτροστατικής βαφής, δοχείο πλυσίματος χεριών και φιλτράρισμα 3 σταδίων."},
+    "DIAS 500L (ΠΟΛ/ΝΙΟ)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Αναρτώμενα", "price": 860.00, "info": "500L Πολυαιθυλενίου — Χωρίς χειριστήριο", "desc": "Αναρτώμενο ψεκαστικό μηχάνημα ARCADIATERRA DIAS 500L με δεξαμενή πολυαιθυλενίου, πλαίσιο ηλεκτροστατικής βαφής, δοχείο πλυσίματος χεριών και φιλτράρισμα 3 σταδίων."},
+    "DIAS 600L (ΠΟΛ/ΝΙΟ)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Αναρτώμενα", "price": 980.00, "info": "600L Πολυαιθυλενίου — Δοχείο πλύσης κυκλώματος", "desc": "Αναρτώμενο ψεκαστικό μηχάνημα ARCADIATERRA DIAS 600L με δεξαμενή πολυαιθυλενίου, ενσωματωμένο δοχείο πλύσης κυκλώματος και φιλτράρισμα 3 σταδίων."},
+    "DIAS 800L (ΠΟΛ/ΝΙΟ)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Αναρτώμενα", "price": 1350.00, "info": "800L Πολυαιθυλενίου — Δοχείο πλύσης κυκλώματος", "desc": "Αναρτώμενο ψεκαστικό μηχάνημα ARCADIATERRA DIAS 800L βαρέως πλαισίου με δεξαμενή πολυαιθυλενίου, δοχείο πλύσης κυκλώματος και χεριών."},
+    "DIAS 1000L (ΠΟΛ/ΝΙΟ)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Αναρτώμενα", "price": 1440.00, "info": "1000L Πολυαιθυλενίου — Δοχείο πλύσης κυκλώματος", "desc": "Αναρτώμενο ψεκαστικό μηχάνημα ARCADIATERRA DIAS 1000L βαρέως πλαισίου με δεξαμενή πολυαιθυλενίου, δοχείο πλύσης κυκλώματος και χεριών."},
+    "DIAS 600L ΠΛΗΡΕΣ (ZETA 85)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Πλήρη Σετ", "price": 1730.00, "info": "600L — Αντλία UDOR ZETA 85 — Χειριστήριο 3 εξόδων", "desc": "Πλήρες αναρτώμενο ψεκαστικό ARCADIATERRA DIAS 600L με ιταλική αντλία UDOR ZETA 85 (85 lt/min, 20 bar) και χειριστήριο 3 εξόδων."},
+    "DIAS 800L ΠΛΗΡΕΣ (ZETA 85)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Πλήρη Σετ", "price": 2120.00, "info": "800L — Αντλία UDOR ZETA 85 — Χειριστήριο 3 εξόδων", "desc": "Πλήρες αναρτώμενο ψεκαστικό ARCADIATERRA DIAS 800L με ιταλική αντλία UDOR ZETA 85 (85 lt/min, 20 bar) και χειριστήριο 3 εξόδων."},
+    "DIAS 1000L ΠΛΗΡΕΣ (ZETA 100)": {"cat": "Ψεκαστικά ArcadiaTerra", "series": "DIAS Πλήρη Σετ", "price": 2250.00, "info": "1000L — Αντλία UDOR ZETA 100 — Χειριστήριο 3 εξόδων", "desc": "Πλήρες αναρτώμενο ψεκαστικό ARCADIATERRA DIAS 1000L με ιταλική αντλία UDOR ZETA 100 (100 lt/min, 20 bar) και χειριστήριο 3 εξόδων."},
+
+    # --- ΑΝΑΡΤΩΜΕΝΑ ΝΕΦΕΛΟΨΕΚΑΣΤΙΚΑ CRONOS ---
+    "CRONOS 300L (Φ600 / KAPPA 43)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "CRONOS Αναρτώμενα", "price": 2700.00, "info": "300L — Φτερωτή Ø600mm — Αντλία UDOR KAPPA 43 — 8 διπλά μπεκ", "desc": "Αναρτώμενο νεφελοψεκαστικό ARCADIATERRA CRONOS 300L με φτερωτή Ø600mm, ιταλική αντλία UDOR KAPPA 43 (40 bar) και 8 ορειχάλκινα διπλά αντισταγονικά μπεκ."},
+    "CRONOS 400L (Φ600 / KAPPA 43)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "CRONOS Αναρτώμενα", "price": 2760.00, "info": "400L — Φτερωτή Ø600mm — Αντλία UDOR KAPPA 43 — 8 διπλά μπεκ", "desc": "Αναρτώμενο νεφελοψεκαστικό ARCADIATERRA CRONOS 400L με φτερωτή Ø600mm, ιταλική αντλία UDOR KAPPA 43 (40 bar) και 8 ορειχάλκινα διπλά αντισταγονικά μπεκ."},
+    "CRONOS 500L (Φ700 / KAPPA 55)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "CRONOS Αναρτώμενα", "price": 3040.00, "info": "500L — Φτερωτή Ø700mm — Αντλία UDOR KAPPA 55 — 10 διπλά μπεκ", "desc": "Αναρτώμενο νεφελοψεκαστικό ARCADIATERRA CRONOS 500L με φτερωτή Ø700mm, αντλία UDOR KAPPA 55 (40 bar) και 10 ορειχάλκινα διπλά αντισταγονικά μπεκ."},
+    "CRONOS 600L (Φ700 / KAPPA 55)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "CRONOS Αναρτώμενα", "price": 3290.00, "info": "600L — Φτερωτή Ø700mm — Αντλία UDOR KAPPA 55 — 10 διπλά μπεκ", "desc": "Αναρτώμενο νεφελοψεκαστικό ARCADIATERRA CRONOS 600L με φτερωτή Ø700mm, αντλία UDOR KAPPA 55 (40 bar), δοχείο πλύσης κυκλώματος και 10 διπλά μπεκ."},
+    "CRONOS 800L (Φ800 / KAPPA 75)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "CRONOS Αναρτώμενα", "price": 4140.00, "info": "800L — Φτερωτή Ø800mm (2 ταχ.) — Αντλία UDOR KAPPA 75 — 12 διπλά μπεκ", "desc": "Αναρτώμενο νεφελοψεκαστικό ARCADIATERRA CRONOS 800L βαρέως τύπου με φτερωτή Ø800mm 2 ταχυτήτων, αντλία UDOR KAPPA 75 (40 bar) και 12 διπλά μπεκ."},
+    "CRONOS 1000L (Φ800 / KAPPA 75)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "CRONOS Αναρτώμενα", "price": 4240.00, "info": "1000L — Φτερωτή Ø800mm (2 ταχ.) — Αντλία UDOR KAPPA 75 — 12 διπλά μπεκ", "desc": "Αναρτώμενο νεφελοψεκαστικό ARCADIATERRA CRONOS 1000L βαρέως τύπου με φτερωτή Ø800mm 2 ταχυτήτων, αντλία UDOR KAPPA 75 (40 bar) και 12 διπλά μπεκ."},
+
+    # --- ΣΥΡΟΜΕΝΑ ΝΕΦΕΛΟΨΕΚΑΣΤΙΚΑ HELIOS ---
+    "HELIOS 1000L (Φ800 / KAPPA 75)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "HELIOS Συρόμενα", "price": 5690.00, "info": "1000L — Γαλβανισμένο σασί — Φτερωτή Ø800mm (2 ταχ.) — Αντλία UDOR KAPPA 75", "desc": "Συρόμενο νεφελοψεκαστικό ARCADIATERRA HELIOS 1000L με γαλβανισμένο εν θερμώ σασί, φτερωτή Ø800mm 2 ταχυτήτων, αντλία UDOR KAPPA 75 και 12 διπλά μπεκ."},
+    "HELIOS 1500L (Φ800 / KAPPA 100)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "HELIOS Συρόμενα", "price": 6670.00, "info": "1500L — Γαλβανισμένο σασί — Φτερωτή Ø800mm (2 ταχ.) — Αντλία UDOR KAPPA 100", "desc": "Συρόμενο νεφελοψεκαστικό ARCADIATERRA HELIOS 1500L με γαλβανισμένο εν θερμώ σασί, φτερωτή Ø800mm 2 ταχυτήτων, αντλία UDOR KAPPA 100 και 14 διπλά μπεκ."},
+    "HELIOS 2000L (Φ800 / KAPPA 125)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "HELIOS Συρόμενα", "price": 7680.00, "info": "2000L — Γαλβανισμένο σασί — Υδραυλικά φρένα — Φτερωτή Ø800mm — KAPPA 125", "desc": "Συρόμενο νεφελοψεκαστικό ARCADIATERRA HELIOS 2000L με γαλβανισμένο σασί, υδραυλικά φρένα, φτερωτή Ø800mm 2 ταχυτήτων και αντλία UDOR KAPPA 125."},
+    "HELIOS 2500L (Φ900 / KAPPA 150)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "HELIOS Συρόμενα", "price": 9140.00, "info": "2500L — Γαλβανισμένο σασί — Υδραυλικά φρένα — Φτερωτή Ø900mm — KAPPA 150", "desc": "Συρόμενο νεφελοψεκαστικό ARCADIATERRA HELIOS 2500L βαρέως τύπου με γαλβανισμένο σασί, υδραυλικά φρένα, φτερωτή Ø900mm και αντλία UDOR KAPPA 150."},
+    "HELIOS 3000L (Φ900 / KAPPA 150)": {"cat": "Νεφελοψεκαστικά ArcadiaTerra", "series": "HELIOS Συρόμενα", "price": 9950.00, "info": "3000L — Γαλβανισμένο σασί — Υδραυλικά φρένα — Φτερωτή Ø900mm — KAPPA 150", "desc": "Συρόμενο νεφελοψεκαστικό ARCADIATERRA HELIOS 3000L βαρέως τύπου με γαλβανισμένο σασί, υδραυλικά φρένα, φτερωτή Ø900mm και αντλία UDOR KAPPA 150."},
+
+    # --- ΚΑΤΑΣΤΡΟΦΕΙΣ & ΘΡΥΜΜΑΤΙΣΤΕΣ ARCADIATERRA ---
+    "AT ML120": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά ML (Ελαφρού)", "hp": "20-35", "price": 1720.00, "info": "Πλάτος 1.20m — 20-35 HP — 220 kg", "desc": "Καταστροφέας ελαφρού τύπου ARCADIATERRA ML120 πλάτους εργασίας 1.20m, ιδανικός για χόρτα και ελαφριά υπολείμματα."},
+    "AT ML140": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά ML (Ελαφρού)", "hp": "25-40", "price": 1840.00, "info": "Πλάτος 1.40m — 25-40 HP — 245 kg", "desc": "Καταστροφέας ελαφρού τύπου ARCADIATERRA ML140 πλάτους εργασίας 1.40m, ιδανικός για χόρτα και ελαφριά υπολείμματα."},
+    "AT ML160": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά ML (Ελαφρού)", "hp": "30-45", "price": 1960.00, "info": "Πλάτος 1.60m — 30-45 HP — 270 kg", "desc": "Καταστροφέας ελαφρού τύπου ARCADIATERRA ML160 πλάτους εργασίας 1.60m, ιδανικός για χόρτα και ελαφριά υπολείμματα."},
+    "AT MGH140": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά MGH (Ημιβαρέου Υδρ.)", "hp": "35-55", "price": 2590.00, "info": "Πλάτος 1.40m — Υδραυλική μετατόπιση — 35-55 HP — 380 kg", "desc": "Καταστροφέας ημιβαρέου τύπου ARCADIATERRA MGH140 πλάτους 1.40m με υδραυλική μετατόπιση και σφυριά."},
+    "AT MGH160": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά MGH (Ημιβαρέου Υδρ.)", "hp": "40-65", "price": 2740.00, "info": "Πλάτος 1.60m — Υδραυλική μετατόπιση — 40-65 HP — 415 kg", "desc": "Καταστροφέας ημιβαρέου τύπου ARCADIATERRA MGH160 πλάτους 1.60m με υδραυλική μετατόπιση και σφυριά."},
+    "AT MGH180": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά MGH (Ημιβαρέου Υδρ.)", "hp": "45-75", "price": 2890.00, "info": "Πλάτος 1.80m — Υδραυλική μετατόπιση — 45-75 HP — 450 kg", "desc": "Καταστροφέας ημιβαρέου τύπου ARCADIATERRA MGH180 πλάτους 1.80m με υδραυλική μετατόπιση και σφυριά."},
+    "AT MGH200": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά MGH (Ημιβαρέου Υδρ.)", "hp": "50-80", "price": 3080.00, "info": "Πλάτος 2.00m — Υδραυλική μετατόπιση — 50-80 HP — 485 kg", "desc": "Καταστροφέας ημιβαρέου τύπου ARCADIATERRA MGH200 πλάτους 2.00m με υδραυλική μετατόπιση και σφυριά."},
+    "AT V200-160": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά V200 (Βαρέου Τύπου)", "hp": "50-80", "price": 3480.00, "info": "Πλάτος 1.60m — Βαρέου τύπου υδραυλικός — 560 kg", "desc": "Καταστροφέας βαρέου τύπου ARCADIATERRA V200-160 πλάτους 1.60m με υδραυλική μετατόπιση, για κλαδιά ελιάς και αμπελιού."},
+    "AT V200-180": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά V200 (Βαρέου Τύπου)", "hp": "60-90", "price": 3690.00, "info": "Πλάτος 1.80m — Βαρέου τύπου υδραυλικός — 610 kg", "desc": "Καταστροφέας βαρέου τύπου ARCADIATERRA V200-180 πλάτους 1.80m με υδραυλική μετατόπιση, για κλαδιά ελιάς και αμπελιού."},
+    "AT V200-200": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά V200 (Βαρέου Τύπου)", "hp": "70-100", "price": 3920.00, "info": "Πλάτος 2.00m — Βαρέου τύπου υδραυλικός — 660 kg", "desc": "Καταστροφέας βαρέου τύπου ARCADIATERRA V200-200 πλάτους 2.00m με υδραυλική μετατόπιση, για κλαδιά ελιάς και αμπελιού."},
+    "AT V200-220": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά V200 (Βαρέου Τύπου)", "hp": "80-110", "price": 4190.00, "info": "Πλάτος 2.20m — Βαρέου τύπου υδραυλικός — 710 kg", "desc": "Καταστροφέας βαρέου τύπου ARCADIATERRA V200-220 πλάτους 2.20m με υδραυλική μετατόπιση, για κλαδιά ελιάς και αμπελιού."},
+    "AT D200-220": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά D200 (Υπερβαρέου)", "hp": "90-140", "price": 5150.00, "info": "Πλάτος 2.20m — Υπερβαρέου τύπου υδραυλικός — 880 kg", "desc": "Καταστροφέας υπερβαρέου τύπου ARCADIATERRA D200-220 πλάτους 2.20m για κλαδιά έως 8 εκ."},
+    "AT D200-250": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά D200 (Υπερβαρέου)", "hp": "100-160", "price": 5580.00, "info": "Πλάτος 2.50m — Υπερβαρέου τύπου υδραυλικός — 960 kg", "desc": "Καταστροφέας υπερβαρέου τύπου ARCADIATERRA D200-250 πλάτους 2.50m για κλαδιά έως 8 εκ."},
+    "AT B140 (ΠΡΑΝΩΝ)": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά B (Πρανών)", "hp": "45-75", "price": 4250.00, "info": "Πλάτος 1.40m — Πλευρικός μπράτσου για πρανή", "desc": "Πλευρικός καταστροφέας μπράτσου ARCADIATERRA B140 πλάτους 1.40m για πρανή, χαντάκια και αναχώματα."},
+    "AT B160 (ΠΡΑΝΩΝ)": {"cat": "Καταστροφείς ArcadiaTerra", "series": "Σειρά B (Πρανών)", "hp": "55-85", "price": 4490.00, "info": "Πλάτος 1.60m — Πλευρικός μπράτσου για πρανή", "desc": "Πλευρικός καταστροφέας μπράτσου ARCADIATERRA B160 πλάτους 1.60m για πρανή, χαντάκια και αναχώματα."},
+    "AT BT100 (ΘΡΥΜΜΑΤΙΣΤΗΣ)": {"cat": "Θρυμματιστές ArcadiaTerra", "series": "Σειρά BT", "hp": "35-65", "price": 4850.00, "info": "Διάμετρος κλαδιών έως 10cm — Υδραυλική τροφοδοσία", "desc": "Θρυμματιστής κλαδιών ARCADIATERRA BT100 για ξύλο διαμέτρου έως 10 εκ., με υδραυλικά ράουλα τροφοδοσίας και βαλβίδα αντιστροφής."},
+    "AT BT130 (ΘΡΥΜΜΑΤΙΣΤΗΣ)": {"cat": "Θρυμματιστές ArcadiaTerra", "series": "Σειρά BT", "hp": "50-90", "price": 7500.00, "info": "Διάμετρος κλαδιών έως 13cm — Υδραυλική τροφοδοσία", "desc": "Βαρέως τύπου θρυμματιστής κλαδιών ARCADIATERRA BT130 για ξύλο διαμέτρου έως 13 εκ., με υδραυλική τροφοδοσία και ρύθμιση ταχύτητας."},
+
+    # --- ΛΙΠΑΣΜΑΤΟΔΙΑΝΟΜΕΙΣ & ΘΕΙΩΤΗΡΕΣ ARCADIATERRA ---
+    "AT ΛΙΠ/ΣΗΣ 300L (ΜΟΝΟΔΙΣΚΟΣ)": {"cat": "Λιπασματοδιανομείς ArcadiaTerra", "series": "Μονόδισκοι", "price": 470.00, "info": "300L — Κωνική χοάνη", "desc": "Αναρτώμενος μονόδισκος λιπασματοδιανομέας ARCADIATERRA 300L."},
+    "AT ΛΙΠ/ΣΗΣ 500L (ΜΟΝΟΔΙΣΚΟΣ)": {"cat": "Λιπασματοδιανομείς ArcadiaTerra", "series": "Μονόδισκοι", "price": 530.00, "info": "500L — Κωνική χοάνη", "desc": "Αναρτώμενος μονόδισκος λιπασματοδιανομέας ARCADIATERRA 500L."},
+    "AT IN-OX 600L (ΔΙΔΙΣΚΟΣ)": {"cat": "Λιπασματοδιανομείς ArcadiaTerra", "series": "Δίδισκοι Ανοξείδωτοι", "price": 2380.00, "info": "600L — Δίδισκος ανοξείδωτος — Υδραυλικό άνοιγμα", "desc": "Δίδισκος λιπασματοδιανομέας ARCADIATERRA IN-OX 600L με ανοξείδωτα πτερύγια/δίσκους και υδραυλικό άνοιγμα."},
+    "AT IN-OX 1000L (ΔΙΔΙΣΚΟΣ)": {"cat": "Λιπασματοδιανομείς ArcadiaTerra", "series": "Δίδισκοι Ανοξείδωτοι", "price": 2690.00, "info": "1000L — Δίδισκος ανοξείδωτος — Υδραυλικό άνοιγμα", "desc": "Δίδισκος λιπασματοδιανομέας ARCADIATERRA IN-OX 1000L με ανοξείδωτα πτερύγια/δίσκους και υδραυλικό άνοιγμα."},
+    "AT IN-OX 1500L (ΔΙΔΙΣΚΟΣ)": {"cat": "Λιπασματοδιανομείς ArcadiaTerra", "series": "Δίδισκοι Ανοξείδωτοι", "price": 3150.00, "info": "1500L — Δίδισκος ανοξείδωτος — Υδραυλικό άνοιγμα", "desc": "Δίδισκος λιπασματοδιανομέας ARCADIATERRA IN-OX 1500L με ανοξείδωτα πτερύγια/δίσκους και υδραυλικό άνοιγμα."},
+    "AT PULVO 100KG (ΘΕΙΩΤΗΡΑΣ)": {"cat": "Θειωτήρες ArcadiaTerra", "series": "PULVO Αναρτώμενοι", "price": 1090.00, "info": "100 kg — Αναρτώμενος θειωτήρας σκόνης", "desc": "Αναρτώμενος θειωτήρας σκόνης ARCADIATERRA PULVO 100kg για αμπελώνες και κηπευτικά."},
+    "AT PULVO 200KG (ΘΕΙΩΤΗΡΑΣ)": {"cat": "Θειωτήρες ArcadiaTerra", "series": "PULVO Αναρτώμενοι", "price": 1240.00, "info": "200 kg — Αναρτώμενος θειωτήρας σκόνης", "desc": "Αναρτώμενος θειωτήρας σκόνης ARCADIATERRA PULVO 200kg για αμπελώνες και δενδρώδεις καλλιέργειες."},
+    "AT TEYME 400KG (ΘΕΙΩΤΗΡΑΣ)": {"cat": "Θειωτήρες ArcadiaTerra", "series": "TEYME Επαγγελματικοί", "price": 2980.00, "info": "400 kg — Αναρτώμενος θειωτήρας υψηλής απόδοσης", "desc": "Επαγγελματικός θειωτήρας ARCADIATERRA TEYME 400kg υψηλής πίεσης αέρα."},
+
+    # --- ΧΟΡΤΟΣΥΛΛΕΚΤΕΣ, ΚΑΛΛΙΕΡΓΗΤΕΣ, RIPPER & ΛΟΙΠΑ ARCADIATERRA ---
+    "AT ΧΟΡΤΟΣΥΛΛΕΚΤΗΣ 4-ΑΣΤΕΡΟΣ": {"cat": "Χορτοσυλλέκτες ArcadiaTerra", "series": "Αστεροειδείς", "price": 900.00, "info": "4 τροχοί — Δόντια 7mm", "desc": "Αναρτώμενος αστεροειδής χορτοσυλλέκτης ARCADIATERRA 4 τροχών με ενισχυμένα δόντια 7mm."},
+    "AT ΧΟΡΤΟΣΥΛΛΕΚΤΗΣ 5-ΑΣΤΕΡΟΣ": {"cat": "Χορτοσυλλέκτες ArcadiaTerra", "series": "Αστεροειδείς", "price": 1080.00, "info": "5 τροχοί — Δόντια 7mm", "desc": "Αναρτώμενος αστεροειδής χορτοσυλλέκτης ARCADIATERRA 5 τροχών με ενισχυμένα δόντια 7mm."},
+    "AT ΧΟΡΤΟΣΥΛΛΕΚΤΗΣ ΚΕΝΤΡΟΦΟΡΟΣ 3.20M": {"cat": "Χορτοσυλλέκτες ArcadiaTerra", "series": "Κεντροφόροι", "price": 2260.00, "info": "Πλάτος εργασίας 3.20m — Κεντροφόρος", "desc": "Κεντροφόρος χορτοσυλλέκτης ARCADIATERRA πλάτους εργασίας 3.20m για ομοιόμορφη συγκέντρωση χορτονομής."},
+    "AT ΚΑΛΛΙΕΡΓΗΤΗΣ 9 ΣΤΑΒΑΡΙΩΝ": {"cat": "Καλλιεργητές & Ripper ArcadiaTerra", "series": "Καλλιεργητές Ελατηρίων", "hp": "45-65", "price": 1490.00, "info": "9 σταβάρια — Πλάτος 2.10m", "desc": "Αναρτώμενος καλλιεργητής ARCADIATERRA 9 σταβαριών με διπλά ελατήρια."},
+    "AT ΚΑΛΛΙΕΡΓΗΤΗΣ 11 ΣΤΑΒΑΡΙΩΝ": {"cat": "Καλλιεργητές & Ripper ArcadiaTerra", "series": "Καλλιεργητές Ελατηρίων", "hp": "60-85", "price": 1750.00, "info": "11 σταβάρια — Πλάτος 2.50m", "desc": "Αναρτώμενος καλλιεργητής ARCADIATERRA 11 σταβαριών με διπλά ελατήρια."},
+    "AT RIPPER 5 ΣΤΑΒΑΡΙΩΝ": {"cat": "Καλλιεργητές & Ripper ArcadiaTerra", "series": "Υπεδάφια Ripper", "hp": "75-110", "price": 2450.00, "info": "5 σταβάρια — Βίδα ασφαλείας", "desc": "Υπεδάφιος καλλιεργητής (Ripper) ARCADIATERRA 5 σταβαριών βαρέως τύπου."},
+    "AT RIPPER 7 ΣΤΑΒΑΡΙΩΝ": {"cat": "Καλλιεργητές & Ripper ArcadiaTerra", "series": "Υπεδάφια Ripper", "hp": "100-140", "price": 3180.00, "info": "7 σταβάρια — Βίδα ασφαλείας", "desc": "Υπεδάφιος καλλιεργητής (Ripper) ARCADIATERRA 7 σταβαριών βαρέως τύπου."},
+    "AT ΠΕΤΡΟΣΥΛΛΕΚΤΗΣ 1.60M": {"cat": "Ειδικά Μηχανήματα ArcadiaTerra", "series": "Πετροσυλλέκτες", "hp": "65-95", "price": 6450.00, "info": "Πλάτος 1.60m — Υδραυλική ανατροπή κάδου", "desc": "Αναρτώμενος/συρόμενος πετροσυλλέκτης ARCADIATERRA 1.60m με υδραυλική εκκένωση κάδου."},
+    "AT ΠΑΤΑΤΟΕΞΑΓΩΓΕΑΣ 1 ΣΕΙΡΑΣ": {"cat": "Ειδικά Μηχανήματα ArcadiaTerra", "series": "Πατατοεξαγωγείς", "hp": "30-50", "price": 1450.00, "info": "1 σειράς — Δονητικό κόσκινο", "desc": "Αναρτώμενος πατατοεξαγωγέας 1 σειράς ARCADIATERRA με δονητικό κόσκινο καθαρισμού."},
+
+    # ==========================================================================
+    # 11. ΦΡΕΖΕΣ MASCHIO (ΤΙΜΕΣ ΚΑΤΑΛΟΓΟΥ ΧΩΡΙΣ ΦΠΑ)
+    # ==========================================================================
+    "MASCHIO SILVA 105": {"cat": "Φρέζες Maschio", "series": "SILVA (Ελαφρού Τύπου)", "hp": "15-30", "price": 1750.00, "info": "Πλάτος 105cm — 15-30 HP — 125 kg — 1 ταχ. 540 rpm", "desc": "Ελαφρού τύπου φρέζα MASCHIO SILVA 105 πλάτους εργασίας 105cm, βάρος 125 kg, για τρακτέρ 15-30 HP."},
+    "MASCHIO SILVA 125": {"cat": "Φρέζες Maschio", "series": "SILVA (Ελαφρού Τύπου)", "hp": "15-30", "price": 1800.00, "info": "Πλάτος 125cm — 15-30 HP — 140 kg — 1 ταχ. 540 rpm", "desc": "Ελαφρού τύπου φρέζα MASCHIO SILVA 125 πλάτους εργασίας 125cm, βάρος 140 kg, για τρακτέρ 15-30 HP."},
+    "MASCHIO SILVA 145": {"cat": "Φρέζες Maschio", "series": "SILVA (Ελαφρού Τύπου)", "hp": "20-30", "price": 1850.00, "info": "Πλάτος 145cm — 20-30 HP — 155 kg — 1 ταχ. 540 rpm", "desc": "Ελαφρού τύπου φρέζα MASCHIO SILVA 145 πλάτους εργασίας 145cm, βάρος 155 kg, για τρακτέρ 20-30 HP."},
+    "MASCHIO B 155": {"cat": "Φρέζες Maschio", "series": "B (Μεσαίου Τύπου)", "hp": "30-65", "price": 3250.00, "info": "Πλάτος 155cm — 30-65 HP — 405 kg — Κιβώτιο 1 ταχ. 540 rpm", "desc": "Μεσαίου τύπου φρέζα MASCHIO B 155 πλάτους εργασίας 155cm (405 kg) για τρακτέρ 30-65 HP, με πλευρική μετάδοση γραναζιών σε λουτρό λαδιού."},
+    "MASCHIO B 180": {"cat": "Φρέζες Maschio", "series": "B (Μεσαίου Τύπου)", "hp": "35-65", "price": 3450.00, "info": "Πλάτος 180cm — 35-65 HP — 445 kg — Κιβώτιο 1 ταχ. 540 rpm", "desc": "Μεσαίου τύπου φρέζα MASCHIO B 180 πλάτους εργασίας 180cm (445 kg) για τρακτέρ 35-65 HP, με πλευρική μετάδοση γραναζιών σε λουτρό λαδιού."},
+    "MASCHIO B 205": {"cat": "Φρέζες Maschio", "series": "B (Μεσαίου Τύπου)", "hp": "40-65", "price": 3600.00, "info": "Πλάτος 205cm — 40-65 HP — 480 kg — Κιβώτιο 1 ταχ. 540 rpm", "desc": "Μεσαίου τύπου φρέζα MASCHIO B 205 πλάτους εργασίας 205cm (480 kg) για τρακτέρ 40-65 HP, με πλευρική μετάδοση γραναζιών σε λουτρό λαδιού."},
+    "MASCHIO B 230": {"cat": "Φρέζες Maschio", "series": "B (Μεσαίου Τύπου)", "hp": "45-65", "price": 3750.00, "info": "Πλάτος 230cm — 45-65 HP — 512 kg — Κιβώτιο 1 ταχ. 540 rpm", "desc": "Μεσαίου τύπου φρέζα MASCHIO B 230 πλάτους εργασίας 230cm (512 kg) για τρακτέρ 45-65 HP, με πλευρική μετάδοση γραναζιών σε λουτρό λαδιού."},
+    "MASCHIO SUPER B 180": {"cat": "Φρέζες Maschio", "series": "SUPER B (Ενισχυμένη)", "hp": "45-80", "price": 4750.00, "info": "Πλάτος 180cm — 45-80 HP — 550 kg — Κιβώτιο 4 ταχ.", "desc": "Ενισχυμένη φρέζα MASCHIO SUPER B 180 πλάτους 180cm (550 kg) για τρακτέρ 45-80 HP, με κιβώτιο 4 ταχυτήτων και στεγανοποιήσεις Amphibious."},
+    "MASCHIO SUPER B 205": {"cat": "Φρέζες Maschio", "series": "SUPER B (Ενισχυμένη)", "hp": "50-80", "price": 4950.00, "info": "Πλάτος 205cm — 50-80 HP — 595 kg — Κιβώτιο 4 ταχ.", "desc": "Ενισχυμένη φρέζα MASCHIO SUPER B 205 πλάτους 205cm (595 kg) για τρακτέρ 50-80 HP, με κιβώτιο 4 ταχυτήτων και στεγανοποιήσεις Amphibious."},
+    "MASCHIO SUPER B 230": {"cat": "Φρέζες Maschio", "series": "SUPER B (Ενισχυμένη)", "hp": "55-80", "price": 5200.00, "info": "Πλάτος 230cm — 55-80 HP — 645 kg — Κιβώτιο 4 ταχ.", "desc": "Ενισχυμένη φρέζα MASCHIO SUPER B 230 πλάτους 230cm (645 kg) για τρακτέρ 55-80 HP, με κιβώτιο 4 ταχυτήτων και στεγανοποιήσεις Amphibious."},
+    "MASCHIO C 205": {"cat": "Φρέζες Maschio", "series": "C (Βαρέως Τύπου)", "hp": "55-110", "price": 6650.00, "info": "Πλάτος 205cm — 55-110 HP — 715 kg — Κιβώτιο 4 ταχ.", "desc": "Βαρέως τύπου φρέζα MASCHIO C 205 πλάτους 205cm (715 kg) για τρακτέρ 55-110 HP, με κιβώτιο 4 ταχυτήτων και 6 μαχαίρια ανά φλάντζα."},
+    "MASCHIO C 230": {"cat": "Φρέζες Maschio", "series": "C (Βαρέως Τύπου)", "hp": "65-110", "price": 7100.00, "info": "Πλάτος 230cm — 65-110 HP — 765 kg — Κιβώτιο 4 ταχ.", "desc": "Βαρέως τύπου φρέζα MASCHIO C 230 πλάτους 230cm (765 kg) για τρακτέρ 65-110 HP, με κιβώτιο 4 ταχυτήτων και 6 μαχαίρια ανά φλάντζα."},
+    "MASCHIO C 250": {"cat": "Φρέζες Maschio", "series": "C (Βαρέως Τύπου)", "hp": "75-110", "price": 7500.00, "info": "Πλάτος 250cm — 75-110 HP — 815 kg — Κιβώτιο 4 ταχ.", "desc": "Βαρέως τύπου φρέζα MASCHIO C 250 πλάτους 250cm (815 kg) για τρακτέρ 75-110 HP, με κιβώτιο 4 ταχυτήτων και 6 μαχαίρια ανά φλάντζα."},
+    "MASCHIO SUPER C 250": {"cat": "Φρέζες Maschio", "series": "SUPER C (Υπερβαρέως)", "hp": "80-130", "price": 8350.00, "info": "Πλάτος 250cm — 80-130 HP — 945 kg — Ρότορας Ø520mm", "desc": "Υπερβαρέως τύπου φρέζα MASCHIO SUPER C 250 πλάτους 250cm (945 kg) για τρακτέρ 80-130 HP, με ενισχυμένο ρότορα Ø520mm και κιβώτιο 4 ταχυτήτων."},
+    "MASCHIO SUPER C 300": {"cat": "Φρέζες Maschio", "series": "SUPER C (Υπερβαρέως)", "hp": "100-130", "price": 9600.00, "info": "Πλάτος 300cm — 100-130 HP — 1070 kg — Ρότορας Ø520mm", "desc": "Υπερβαρέως τύπου φρέζα MASCHIO SUPER C 300 πλάτους 300cm (1070 kg) για τρακτέρ 100-130 HP, με ενισχυμένο ρότορα Ø520mm και κιβώτιο 4 ταχυτήτων."},
+
+    # ==========================================================================
+    # 12. ΦΡΕΖΕΣ ASTRAS (ΑΡΧΙΚΕΣ ΤΙΜΕΣ ΚΑΤΑΛΟΓΟΥ 2026 ΧΩΡΙΣ ΦΠΑ)
+    # ==========================================================================
+    "ASTRAS ΦΡΕΖΑ ΕΛΑΦΡΟΥ 1.25M": {"cat": "Φρέζες Astras", "series": "Ελαφρού Τύπου", "hp": "18-30", "price": 2250.00, "info": "Πλάτος 1.25m — 18-30 HP — Κιβώτιο 1 ταχ.", "desc": "Φρέζα ελαφρού τύπου ASTRAS πλάτους εργασίας 1.25m για τρακτέρ 18-30 HP, με πλευρική μετάδοση γραναζιών."},
+    "ASTRAS ΦΡΕΖΑ ΕΛΑΦΡΟΥ 1.45M": {"cat": "Φρέζες Astras", "series": "Ελαφρού Τύπου", "hp": "25-35", "price": 2420.00, "info": "Πλάτος 1.45m — 25-35 HP — Κιβώτιο 1 ταχ.", "desc": "Φρέζα ελαφρού τύπου ASTRAS πλάτους εργασίας 1.45m για τρακτέρ 25-35 HP, με πλευρική μετάδοση γραναζιών."},
+    "ASTRAS ΦΡΕΖΑ ΜΕΣΑΙΟΥ 1.65M": {"cat": "Φρέζες Astras", "series": "Μεσαίου Τύπου", "hp": "35-55", "price": 3480.00, "info": "Πλάτος 1.65m — 35-55 HP — Κιβώτιο 1 ταχ.", "desc": "Φρέζα μεσαίου τύπου ASTRAS πλάτους εργασίας 1.65m για τρακτέρ 35-55 HP, με ενισχυμένο σασί και γρανάζια σε λουτρό λαδιού."},
+    "ASTRAS ΦΡΕΖΑ ΜΕΣΑΙΟΥ 1.85M": {"cat": "Φρέζες Astras", "series": "Μεσαίου Τύπου", "hp": "45-65", "price": 3790.00, "info": "Πλάτος 1.85m — 45-65 HP — Κιβώτιο 1 ταχ.", "desc": "Φρέζα μεσαίου τύπου ASTRAS πλάτους εργασίας 1.85m για τρακτέρ 45-65 HP, με ενισχυμένο σασί και γρανάζια σε λουτρό λαδιού."},
+    "ASTRAS ΦΡΕΖΑ ΜΕΣΑΙΟΥ ΥΔΡ. 1.65M": {"cat": "Φρέζες Astras", "series": "Μεσαίου Υδραυλική", "hp": "35-55", "price": 4150.00, "info": "Πλάτος 1.65m — Υδραυλική μετατόπιση — 35-55 HP", "desc": "Φρέζα μεσαίου τύπου ASTRAS πλάτους 1.65m με υδραυλική μετατόπιση για δενδρώδεις καλλιέργειες."},
+    "ASTRAS ΦΡΕΖΑ ΜΕΣΑΙΟΥ ΥΔΡ. 1.85M": {"cat": "Φρέζες Astras", "series": "Μεσαίου Υδραυλική", "hp": "45-65", "price": 4460.00, "info": "Πλάτος 1.85m — Υδραυλική μετατόπιση — 45-65 HP", "desc": "Φρέζα μεσαίου τύπου ASTRAS πλάτους 1.85m με υδραυλική μετατόπιση για δενδρώδεις καλλιέργειες."},
+    "ASTRAS ΦΡΕΖΑ ΒΑΡΕΟΥ 2.05M (4 ΤΑΧ.)": {"cat": "Φρέζες Astras", "series": "Βαρέου Τύπου 4 Ταχυτήτων", "hp": "65-100", "price": 5890.00, "info": "Πλάτος 2.05m — 65-100 HP — Κιβώτιο 4 ταχ.", "desc": "Βαρέως τύπου φρέζα ASTRAS πλάτους εργασίας 2.05m με σασμάν 4 ταχυτήτων, 6 μαχαίρια ανά φλάντζα και ενισχυμένο ρότορα."},
+    "ASTRAS ΦΡΕΖΑ ΒΑΡΕΟΥ 2.30M (4 ΤΑΧ.)": {"cat": "Φρέζες Astras", "series": "Βαρέου Τύπου 4 Ταχυτήτων", "hp": "75-115", "price": 6350.00, "info": "Πλάτος 2.30m — 75-115 HP — Κιβώτιο 4 ταχ.", "desc": "Βαρέως τύπου φρέζα ASTRAS πλάτους εργασίας 2.30m με σασμάν 4 ταχυτήτων, 6 μαχαίρια ανά φλάντζα και ενισχυμένο ρότορα."},
+    "ASTRAS ΦΡΕΖΑ ΥΨΗΛΗΣ ΙΣΧΥΟΣ 2.50M": {"cat": "Φρέζες Astras", "series": "Υψηλής Ισχύος", "hp": "90-140", "price": 7250.00, "info": "Πλάτος 2.50m — 90-140 HP — Κιβώτιο 4 ταχ.", "desc": "Υπερβαρέως τύπου φρέζα υψηλής ισχύος ASTRAS πλάτους 2.50m με σασμάν 4 ταχυτήτων για απαιτητικές εδαφικές συνθήκες."},
+    "ASTRAS ΦΡΕΖΑ ΥΨΗΛΗΣ ΙΣΧΥΟΣ 2.80M": {"cat": "Φρέζες Astras", "series": "Υψηλής Ισχύος", "hp": "110-150", "price": 7900.00, "info": "Πλάτος 2.80m — 110-150 HP — Κιβώτιο 4 ταχ.", "desc": "Υπερβαρέως τύπου φρέζα υψηλής ισχύος ASTRAS πλάτους 2.80m με σασμάν 4 ταχυτήτων για απαιτητικές εδαφικές συνθήκες."},
+
+    # ==========================================================================
+    # 13. GEOTRACK (ΧΩΡΙΣ ΤΙΜΗ ΚΑΤΑΛΟΓΟΥ -> 0.00€ ΓΙΑ ΣΥΜΠΛΗΡΩΣΗ ΣΤΗΝ ΠΡΟΣΦΟΡΑ)
+    # ==========================================================================
+    "GEOTRACK LIGHT (7-13 ΣΤΑΒΑΡΙΑ)": {"cat": "Geotrack", "series": "Καλλιεργητές Light", "hp": "35-65", "price": 0.00, "info": "Πλάτος 1.40m–2.60m — 35-65 HP — Σταθερός", "desc": "Αναρτώμενος καλλιεργητής ελαφρού τύπου GEOTRACK LIGHT (7 έως 13 σταβάρια, πλάτος 1.40m–2.60m) με σπειροειδή ελατήρια."},
+    "GEOTRACK V-SIR (9-15 ΣΤΑΒΑΡΙΑ)": {"cat": "Geotrack", "series": "Καλλιεργητές V-SIR", "hp": "55-95", "price": 0.00, "info": "Πλάτος 2.00m–3.30m — 55-95 HP — Διπλό ελατήριο", "desc": "Καλλιεργητής μεσαίου-βαρέου τύπου GEOTRACK V-SIR (9 έως 15 σταβάρια, πλάτος 2.00m–3.30m) με σύστημα διπλού ελατηρίου."},
+    "GEOTRACK HERCULES (11-21 ΣΤΑΒΑΡΙΑ)": {"cat": "Geotrack", "series": "Καλλιεργητές Hercules", "hp": "85-180", "price": 0.00, "info": "Πλάτος 2.50m–4.80m — Σταθερός ή Υδρ. Αναδιπλούμενος", "desc": "Βαρέως τύπου καλλιεργητής GEOTRACK HERCULES (11 έως 21 σταβάρια, πλάτος 2.50m–4.80m) με διπλά ελατήρια και οδοντωτό κύλινδρο."},
+    "GEOTRACK POWER (15-29 ΣΤΑΒΑΡΙΑ)": {"cat": "Geotrack", "series": "Καλλιεργητές Power", "hp": "130-300", "price": 0.00, "info": "Πλάτος 3.50m–6.20m — Υδραυλικά αναδιπλούμενος", "desc": "Υπερβαρέως τύπου υδραυλικά αναδιπλούμενος καλλιεργητής GEOTRACK POWER (15 έως 29 σταβάρια, πλάτος 3.50m–6.20m)."},
+    "GEOTRACK RIPPER PTK (5-9 ΣΤΑΒΑΡΙΑ)": {"cat": "Geotrack", "series": "Υπεδάφια Ripper PTK", "hp": "90-280", "price": 0.00, "info": "5–9 σταβάρια — Βάθος έως 60cm — Υδρ. διπλός κύλινδρος", "desc": "Υπεδάφιος καλλιεργητής (Ripper) βαρέως τύπου GEOTRACK PTK (5 έως 9 σταβάρια) με βάθος εργασίας έως 60 εκ. και υδραυλικό διπλό οδοντωτό κύλινδρο."},
+    "GEOTRACK SH-TR (3.50M-6.00M)": {"cat": "Geotrack", "series": "Προετοιμαστές Εδάφους SH-TR", "hp": "110-240", "price": 0.00, "info": "Πλάτος 3.50m–6.00m — Υδραυλικά αναδιπλούμενος", "desc": "Συνδυαστικός προετοιμαστής σποροκλίνης GEOTRACK SH-TR πλάτους 3.50m–6.00m με πολλαπλές σειρές ελατηρίων, ισοπεδωτικά ελάσματα και κυλίνδρους."},
+    "GEOTRACK ΚΥΛΙΝΔΡΟΣ CAMBRIDGE": {"cat": "Geotrack", "series": "Κύλινδροι Εδάφους", "hp": "60-180", "price": 0.00, "info": "Πλάτος 2.50m–6.40m — Σταθερός ή Αναδιπλούμενος", "desc": "Κύλινδρος διάσπασης βώλων και συμπίεσης εδάφους GEOTRACK (οδοντωτός ή Cambridge) πλάτους 2.50m–6.40m."},
+    "GEOTRACK ΙΣΟΠΕΔΩΤΗΣ (2.00M-3.50M)": {"cat": "Geotrack", "series": "Ισοπεδωτές Χώματος", "hp": "50-130", "price": 0.00, "info": "Πλάτος 2.00m–3.50m — Υδραυλική κλίση/περιστροφή", "desc": "Αναρτώμενος ισοπεδωτής χώματος βαρέως τύπου GEOTRACK πλάτους 2.00m–3.50m με υδραυλική ρύθμιση κλίσης και γωνίας."},
+    "GEOTRACK ΑΝΑΡΤΩΜΕΝΟΣ ΚΟΥΒΑΣ": {"cat": "Geotrack", "series": "Κουβάδες & Πλατφόρμες", "hp": "35-100", "price": 0.00, "info": "Πλάτος 1.50m–2.20m — Υδραυλική ανατροπή", "desc": "Αναρτώμενος κουβάς μεταφοράς/φόρτωσης GEOTRACK πλάτους 1.50m–2.20m με υδραυλικό έμβολο ανατροπής."},
+    "GEOTRACK ΠΛΑΤΦΟΡΜΑ ΜΕΤΑΦΟΡΑΣ": {"cat": "Geotrack", "series": "Κουβάδες & Πλατφόρμες", "hp": "40-100", "price": 0.00, "info": "Πλάτος 2.00m–3.00m — Ωφέλιμο φορτίο 1.200 kg", "desc": "Αναρτώμενη πλατφόρμα μεταφοράς κιβωτίων και αγροτικών εφοδίων GEOTRACK 2.00m–3.00m (φορτίο έως 1.200 kg)."},
+    "GEOTRACK ΣΤΕΛΕΧΟΚΟΠΤΗΣ + ΠΛΕΥΡΙΚΟ": {"cat": "Geotrack", "series": "Στελεχοκόπτες", "hp": "40-90", "price": 0.00, "info": "Πλάτος 1.40m–1.95m — Υδραυλικό πλευρικό στροφείο", "desc": "Στελεχοκόπτης βαρέως τύπου GEOTRACK (1.40m–1.95m) με υδραυλικό πλευρικό στροφείο και αισθητήρα αποφυγής κορμών."},
+    "GEOTRACK ΠΕΤΡΟΣΥΛΛΕΚΤΗΣ (1.40M-1.80M)": {"cat": "Geotrack", "series": "Πετροσυλλέκτες & Κλαδοσυλλέκτες", "hp": "65-110", "price": 0.00, "info": "Πλάτος 1.40m–1.80m — Υδραυλική εκκένωση", "desc": "Πετροσυλλέκτης αγρών GEOTRACK πλάτους 1.40m–1.80m με υδραυλικό κάδο εκφόρτωσης."},
+    "GEOTRACK ΚΛΑΔΟΣΥΛΛΕΚΤΗΣ (1.50M-1.90M)": {"cat": "Geotrack", "series": "Πετροσυλλέκτες & Κλαδοσυλλέκτες", "hp": "45-85", "price": 0.00, "info": "Πλάτος 1.50m–1.90m — Υδραυλική εκκένωση", "desc": "Αναρτώμενος κλαδοσυλλέκτης GEOTRACK πλάτους 1.50m–1.90m για συγκέντρωση και απομάκρυνση κλαδιών."},
+    "GEOTRACK ΑΝΑΡΤΩΜΕΝΟ ΠΕΡΟΝΟΦΟΡΟ": {"cat": "Geotrack", "series": "Περονοφόρα", "hp": "45-100", "price": 0.00, "info": "Ανύψωση 1.500 kg — Ύψος 2.80m–3.50m", "desc": "Αναρτώμενο υδραυλικό περονοφόρο (κλαρκ) τρακτέρ GEOTRACK ανυψωτικής ικανότητας 1.500 kg και ύψους 2.80m–3.50m."},
 }
+
 
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
@@ -1113,6 +1233,99 @@ def _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is
     )
 
 # --- ΕΞΥΠΝΗ ΑΥΤΟΜΑΤΗ ΔΗΜΙΟΥΡΓΙΑ ΠΕΡΙΓΡΑΦΗΣ ---
+def _build_implements_text_by_style(style_key, model_key, item_data, is_en=False):
+    cat = item_data.get("cat", "")
+    series = item_data.get("series", "")
+    hp = item_data.get("hp", "")
+    info = item_data.get("info", "")
+    base_desc = item_data.get("desc", "").rstrip(".")
+
+    is_sprayer = ("Ψεκαστικ" in cat) or ("Νεφελοψεκαστικ" in cat) or ("Θειωτήρ" in cat)
+    is_trailed = ("Συρόμεν" in series) or ("Συρόμεν" in base_desc)
+
+    # 1. ΠΕΤΡΟΠΟΥΛΟΣ (Επίσημο, αναλυτικό & τεχνικά ακριβές στυλ)
+    if style_key == "petropoulos":
+        if is_en:
+            lines = [
+                f"A brand new and unused agricultural machine {model_key} ({cat} — {series}).",
+                f"• Technical Configuration: {info}.",
+            ]
+            if hp:
+                lines.append(f"• Required Tractor Power: {hp} HP.")
+            if is_sprayer:
+                hitch_txt = "Trailed drawbar hitch with heavy-duty galvanized chassis" if is_trailed else "Three-point linkage frame with electrostatic powder coating"
+                lines.append(f"• Chassis & Application System: {hitch_txt}, multi-stage filtration, and precision pressure/flow control.")
+            else:
+                lines.append("• Structure & Drivetrain: Reinforced heavy-duty steel frame, 3-point hitch linkage (Cat. I/II), and precision power transmission.")
+            lines.append(f"• Description & Use: {base_desc}. Complies with all European CE safety directives.")
+            return "\n".join(lines)
+        else:
+            intro = apply_petropoulos_numbering(
+                f"Ένα καινούριο και αμεταχείριστο γεωργικό μηχάνημα {model_key} ({cat} — {series}).",
+                is_en=False
+            )
+            lines = [
+                intro,
+                f"• Βασικά Τεχνικά Στοιχεία: {info}.",
+            ]
+            if hp:
+                lines.append(f"• Απαιτούμενη Ισχύς Ελκυστήρα: {hp} HP.")
+            if is_sprayer:
+                chassis_txt = (
+                    "Συρόμενο γαλβανισμένο σασί βαρέως τύπου με ρυθμιζόμενο άξονα και πλήρες κύκλωμα φιλτραρίσματος"
+                    if is_trailed else
+                    "Αναρτώμενο πλαίσιο ηλεκτροστατικής βαφής, δοχείο πλύσης χεριών και φιλτράρισμα πολλαπλών σταδίων"
+                )
+                lines.append(f"• Κατασκευή & Κύκλωμα Ψεκασμού: {chassis_txt}.")
+            else:
+                lines.append("• Κατασκευή & Μετάδοση: Ενισχυμένο πλαίσιο βαρέως τύπου, ζεύξη τριών σημείων (Κατ. Ι/ΙΙ) και προστατευτικά καλύμματα ασφαλείας.")
+            lines.append(f"• Αναλυτική Περιγραφή: {base_desc}. Διαθέτει σήμανση CE και πλήρη συμμόρφωση με την ευρωπαϊκή νομοθεσία.")
+            return "\n".join(lines)
+
+    # 2. ΦΙΛΗΣ (Άμεσο, σύντομο & τεχνικό)
+    if style_key == "filis":
+        hp_txt = f" — Ισχύς: {hp} HP" if hp else ""
+        if is_en:
+            return f"Brand new and unused {model_key} ({series}), {info}{hp_txt}."
+        return f"Ένα καινούριο και αμεταχείριστο {model_key} ({series}), {info}{hp_txt}."
+
+    # 3. ΣΟΥΡΤΖΗΣ (Κλασικό, εμπορικό & περιεκτικό)
+    if style_key == "sourtzis":
+        hp_txt = f", για τρακτέρ {hp} HP" if hp else ""
+        if is_en:
+            return f"Brand new and unused agricultural machine {model_key} ({series}){hp_txt}. Specifications: {info}."
+        return f"Καινούργιο και αμεταχείριστο γεωργικό μηχάνημα {model_key} της σειράς {series}{hp_txt}. Χαρακτηριστικά: {info}."
+
+    # 4. ΤΣΙΟΓΚΑ (Δομημένο με παύλες & έμφαση στη λειτουργικότητα)
+    if style_key == "tsiogka":
+        hp_line = f"\n- Απαιτούμενη ισχύς: {hp} HP" if hp else ""
+        if is_en:
+            return (
+                f"Brand new and unused {model_key} ({series}).\n"
+                f"- Specifications: {info}{hp_line}\n"
+                f"- Application: {base_desc}."
+            )
+        return (
+            f"Καινούργιο και αμεταχείριστο {model_key} ({series}).\n"
+            f"- Τεχνικά στοιχεία: {info}{hp_line}\n"
+            f"- Εφαρμογή: {base_desc}."
+        )
+
+    # 5. ΜΙΜΙΛΙΔΗΣ (Ρέουσα παράγραφος απόδοσης & αξιοπιστίας)
+    if style_key == "mimilidis":
+        hp_txt = f" ({hp} HP)" if hp else ""
+        if is_en:
+            return f"New and unused {model_key} from the {series} series{hp_txt}, featuring {info}. {base_desc}."
+        return f"Ένα καινούργιο και αμεταχείριστο {model_key} της σειράς {series}{hp_txt}, εξοπλισμένο με {info}. {base_desc}."
+
+    # 6. ΓΕΩΡΓΟΥΛΗΣ (Διακριτό στυλ — έμφαση σε στιβαρή κατασκευή & ετοιμότητα εργασίας)
+    hp_txt = f" (απαιτούμενη ισχύς {hp} HP)" if hp else ""
+    if is_en:
+        return f"Brand new {model_key} agricultural implement ({cat} - {series}){hp_txt}, equipped with {info}, ready for immediate field operation."
+    return f"Καινούργιο γεωργικό μηχάνημα {model_key} ({cat} — {series}){hp_txt}, με εξοπλισμό {info}, έτοιμο για άμεση εργασία στο πεδίο."
+
+
+# --- ΕΞΥΠΝΗ ΑΥΤΟΜΑΤΗ ΔΗΜΙΟΥΡΓΙΑ ΠΕΡΙΓΡΑΦΗΣ ---
 def generate_auto_description(model_key, item_data, company_gr="Πετρόπουλος", has_front_linkage=False, include_extras_block=False, is_en=False, region_gr="Αθήνα"):
     cat_name = item_data.get("cat", "Μηχάνημα")
     series_name = item_data.get("series", "")
@@ -1253,6 +1466,29 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             base += f"\n{get_includes_block_text(False, is_en=is_en)}"
         return base
 
+    # --- ΝΕΕΣ ΚΑΤΗΓΟΡΙΕΣ (ARCADIATERRA, MASCHIO, ΦΡΕΖΕΣ ASTRAS, GEOTRACK) ---
+    new_cats = {
+        "Ψεκαστικά ArcadiaTerra",
+        "Νεφελοψεκαστικά ArcadiaTerra",
+        "Καταστροφείς ArcadiaTerra",
+        "Θρυμματιστές ArcadiaTerra",
+        "Λιπασματοδιανομείς ArcadiaTerra",
+        "Θειωτήρες ArcadiaTerra",
+        "Χορτοσυλλέκτες ArcadiaTerra",
+        "Καλλιεργητές & Ripper ArcadiaTerra",
+        "Ειδικά Μηχανήματα ArcadiaTerra",
+        "Φρέζες Maschio",
+        "Φρέζες Astras",
+        "Geotrack",
+    }
+    if cat_name in new_cats:
+        base = _build_implements_text_by_style(style_key, model_key, item_data, is_en=is_en)
+        if has_front_linkage:
+            base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+        if include_extras_block:
+            base += f"\n{get_includes_block_text(False, is_en=is_en)}"
+        return base
+
     if cat_name == "Φορτωτές Tenias":
         if is_en:
             base = f"A brand new and unused mounted front loader TENIAS {model_key} with 2.00m bucket for Kubota M5092."
@@ -1289,51 +1525,6 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
         return base
 
     # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---
-    if is_en:
-        if cat_name == "Τρακτέρ":
-            hp_str = f"with a diesel engine stage V, power of {hp_val} HP" if hp_val else ""
-            text = f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key} {hp_str}, equipped with an approved safety roll-bar. "
-            text += f"It features standard equipment of series {series_name}."
-            if t_category:
-                text += f" It is category {t_category}."
-        elif cat_name == "Χωματουργικό":
-            text = f"A brand new and unused KUBOTA excavation machine type {model_key} ({info_text})."
-        elif cat_name == "Μανέζ Λοζάνο":
-            text = f"A brand new and unused Manez Lozano sprayer type {model_key} ({info_text})."
-        elif cat_name == "Κοπροδιανομείς ID DAVID":
-            text = f"A brand new and unused ID DAVID manure spreader type {model_key} ({info_text})."
-        else:
-            text = f"Machine {model_key} ({info_text})."
-        if has_front_linkage:
-            text += f" {get_front_linkage_text(company_gr, is_en=True)}"
-        if include_extras_block:
-            text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=True)}"
-    else:
-        if cat_name == "Τρακτέρ":
-            hp_str = f"με κινητήρα diesel stage V, ισχύος {hp_val} HP" if hp_val else ""
-            text = f"Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} {hp_str} και αψίδα προστασίας εγκεκριμένου τύπου. "
-            text += f"Διαθέτει βασικό εξοπλισμό σειράς {series_name}."
-            if t_category:
-                text += f" Είναι κατηγορίας {t_category}."
-        elif cat_name == "Χωματουργικό":
-            text = f"Ένα καινούριο και αμεταχείριστό χωματουργικό μηχάνημα KUBOTA τύπου {model_key} ({info_text})."
-        elif cat_name == "Μανέζ Λοζάνο":
-            text = f"Ψεκαστικό μηχάνημα Manez Lozano τύπου {model_key} ({info_text})."
-        elif cat_name == "Κοπροδιανομείς ID DAVID":
-            text = f"Κοπροδιανομέας ID DAVID τύπου {model_key} ({info_text})."
-        else:
-            text = f"Μηχάνημα {model_key} ({info_text})."
-        if has_front_linkage:
-            text += f" {get_front_linkage_text(company_gr, is_en=False)}"
-        if include_extras_block:
-            text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=False)}"
-        if style_key == "petropoulos":
-            text = apply_petropoulos_numbering(text, is_en=False)
-
-    return text
-
-
-      # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---#
     if is_en:
         if cat_name == "Τρακτέρ":
             hp_str = f"with a diesel engine stage V, power of {hp_val} HP" if hp_val else ""
