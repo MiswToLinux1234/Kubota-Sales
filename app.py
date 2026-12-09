@@ -108,7 +108,7 @@ PETROPOULOS_THESS_SELLERS_BY_EMAIL = {
             "georgege_stamp.jpg", "georgege_stamp.png", "georgege.jpg", "georgege.png"
         ],
     },
-    "tasos@petropoulos.com": {
+    "anastasiost@petropoulos.com": {
         "name": "ΤΑΣΟΣ",
         "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
         "phone": "23160 120 80",
@@ -118,7 +118,7 @@ PETROPOULOS_THESS_SELLERS_BY_EMAIL = {
             "tasos_stamp.jpg", "tasos_stamp.png", "tasos.jpg", "tasos.png"
         ],
     },
-    "dimitris@petropoulos.com": {
+    "dimitrisv@petropoulos.com": {
         "name": "ΔΗΜΗΤΡΗΣ",
         "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
         "phone": "23160 120 80",
