@@ -208,9 +208,9 @@ database = {
     "M5112NC": {"cat": "Τρακτέρ", "series": "Σειρά M5 Narrow - T2a", "hp": 114.78, "price": 80000, "info": "114.78 HP - T2a (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5112N C."},
 
     "M5092R": {"cat": "Τρακτέρ", "series": "Σειρά M5 - T1a", "hp": 93.84, "price": 64500, "info": "93.84 HP - T1a (ROPS)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5092 R."},
-    "M5092C": {"cat": "Τρακτέρ", "series": "Σειρά M5 - T1a", "hp": 96.42, "price": 67500, "info": "96.42 HP - T1a (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5092 C."},
+    "M5092Q": {"cat": "Τρακτέρ", "series": "Σειρά M5 - T1a", "hp": 96.42, "price": 67500, "info": "96.42 HP - T1a (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5092 C."},
     "M5112R": {"cat": "Τρακτέρ", "series": "Σειρά M5 - T1a", "hp": 107.17, "price": 68500, "info": "107.17 HP - T1a (ROPS)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5112 R."},
-    "M5112C": {"cat": "Τρακτέρ", "series": "Σειρά M5 - T1a", "hp": 114.78, "price": 72000, "info": "114.78 HP - T1a (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5112 C."},
+    "M5112Q": {"cat": "Τρακτέρ", "series": "Σειρά M5 - T1a", "hp": 114.78, "price": 72000, "info": "114.78 HP - T1a (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5112 C."},
 
     "M6121U": {"cat": "Τρακτέρ", "series": "Σειρά M6 - T1a", "hp": 123.49, "price": 89000, "info": "123.49 HP - T1a", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M6121 U."},
     "M6131U": {"cat": "Τρακτέρ", "series": "Σειρά M6 - T1a", "hp": 133.42, "price": 93000, "info": "133.42 HP - T1a", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M6131 U."},
@@ -739,7 +739,7 @@ def is_narrow_tractor(model_key, item_data):
 
 def is_cab_model(model_key, item_data):
     combined = f"{model_key} {item_data.get('info', '')}".upper()
-    return ("CAB" in combined) or ("ΚΑΜΠΙΝ" in combined) or ("NQ" in model_key.upper()) or (model_key.upper().endswith("C"))
+    return ("CAB" in combined) or ("ΚΑΜΠΙΝ" in combined) or ("NQ" in model_key.upper()) or (model_key.upper().endswith("Q"))
 
 def format_hp_gr(hp_val):
     if isinstance(hp_val, float):
@@ -1525,10 +1525,13 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
         return base
 
     # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---
+       has_cab_general = is_cab_model(model_key, item_data)
+
     if is_en:
         if cat_name == "Τρακτέρ":
             hp_str = f"with a diesel engine stage V, power of {hp_val} HP" if hp_val else ""
-            text = f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key} {hp_str}, equipped with an approved safety roll-bar. "
+            cab_or_rops_en = "equipped with an approved safety cabin with A/C" if has_cab_general else "equipped with an approved safety roll-bar"
+            text = f"A brand new and unused agricultural tractor manufactured by KUBOTA Japan type {model_key} {hp_str}, {cab_or_rops_en}. "
             text += f"It features standard equipment of series {series_name}."
             if t_category:
                 text += f" It is category {t_category}."
@@ -1543,11 +1546,12 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
         if has_front_linkage:
             text += f" {get_front_linkage_text(company_gr, is_en=True)}"
         if include_extras_block:
-            text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=True)}"
+            text += f"\n{get_includes_block_text(has_cab_general, is_en=True)}"
     else:
         if cat_name == "Τρακτέρ":
             hp_str = f"με κινητήρα diesel stage V, ισχύος {hp_val} HP" if hp_val else ""
-            text = f"Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} {hp_str} και αψίδα προστασίας εγκεκριμένου τύπου. "
+            cab_or_rops_gr = "με θάλαμο ασφαλείας (καμπίνα) με A/C" if has_cab_general else "και αψίδα προστασίας εγκεκριμένου τύπου"
+            text = f"Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} {hp_str} {cab_or_rops_gr}. "
             text += f"Διαθέτει βασικό εξοπλισμό σειράς {series_name}."
             if t_category:
                 text += f" Είναι κατηγορίας {t_category}."
@@ -1562,10 +1566,10 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
         if has_front_linkage:
             text += f" {get_front_linkage_text(company_gr, is_en=False)}"
         if include_extras_block:
-            text += f"\n{get_includes_block_text(is_cab_model(model_key, item_data), is_en=False)}"
+            text += f"\n{get_includes_block_text(has_cab_general, is_en=False)}"
         if style_key == "petropoulos":
             text = apply_petropoulos_numbering(text, is_en=False)
-
+            
     return text
 
 optional_equipment_translations = {
