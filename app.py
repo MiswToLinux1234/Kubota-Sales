@@ -680,7 +680,7 @@ THESSALONIKI_PARTNERS = [
     "Τσιόγκα Αικατερίνη",
     "Μιμιλίδης Χρήστος",
     "Γεωργούλης Ιωάννης",
-    "Τσότσης Π. Χρυσάνθη",
+    "Τσότση Π. Χρυσάνθη",
     "Κουτζιάρης Γεώργιος & Υιοί Ο.Ε.",
     "Ταραλίδης Παντελής",]
 
@@ -2413,7 +2413,8 @@ def generate_pdf_bytes(
 ):
     partner_assets = partner_assets or {}
     is_thessaloniki = (region == "Θεσσαλονίκη" and company != "Πετρόπουλος")
-    p_cfg = PARTNER_ASSETS_CONFIG.get(company) if is_thessaloniki else None
+    company_lookup = "Τσότση Π. Χρυσάνθη" if "Τσώτσ" in company or "Τσότσ" in company else company
+    p_cfg = PARTNER_ASSETS_CONFIG.get(company_lookup) if is_thessaloniki else None
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
 
