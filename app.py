@@ -651,13 +651,36 @@ database = {
     "GEOTRACK ΠΕΤΡΟΣΥΛΛΕΚΤΗΣ (1.40M-1.80M)": {"cat": "Geotrack", "series": "Πετροσυλλέκτες & Κλαδοσυλλέκτες", "hp": "65-110", "price": 0.00, "info": "Πλάτος 1.40m–1.80m — Υδραυλική εκκένωση", "desc": "Πετροσυλλέκτης αγρών GEOTRACK πλάτους 1.40m–1.80m με υδραυλικό κάδο εκφόρτωσης."},
     "GEOTRACK ΚΛΑΔΟΣΥΛΛΕΚΤΗΣ (1.50M-1.90M)": {"cat": "Geotrack", "series": "Πετροσυλλέκτες & Κλαδοσυλλέκτες", "hp": "45-85", "price": 0.00, "info": "Πλάτος 1.50m–1.90m — Υδραυλική εκκένωση", "desc": "Αναρτώμενος κλαδοσυλλέκτης GEOTRACK πλάτους 1.50m–1.90m για συγκέντρωση και απομάκρυνση κλαδιών."},
     "GEOTRACK ΑΝΑΡΤΩΜΕΝΟ ΠΕΡΟΝΟΦΟΡΟ": {"cat": "Geotrack", "series": "Περονοφόρα", "hp": "45-100", "price": 0.00, "info": "Ανύψωση 1.500 kg — Ύψος 2.80m–3.50m", "desc": "Αναρτώμενο υδραυλικό περονοφόρο (κλαρκ) τρακτέρ GEOTRACK ανυψωτικής ικανότητας 1.500 kg και ύψους 2.80m–3.50m."},
+    
+    "VT00 CLASSIC (DGA80 - Z10)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 47000.00, "info": "Πλατφόρμα DGA80 μ.Αποφλοιωτές — Κεφαλή Z10 — Joystick Cobra", "desc": "Δονητικό μηχάνημα συγκομιδής ελιάς & καρπών AGROMELCA VT00 CLASSIC (πίσω τοποθέτησης) με πλατφόρμα DGA80 με αποφλοιωτές, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VT00 CLASSIC (DGA100 - Z10)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 47500.00, "info": "Πλατφόρμα DGA100 μ.Αποφλοιωτές — Κεφαλή Z10 — Joystick Cobra", "desc": "Δονητικό μηχάνημα συγκομιδής ελιάς & καρπών AGROMELCA VT00 CLASSIC (πίσω τοποθέτησης) με πλατφόρμα DGA100 με αποφλοιωτές, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VT00 CLASSIC (PNA80 - Z10)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 43000.00, "info": "Πλατφόρμα PNA80 — Κεφαλή Z10 — Joystick Cobra", "desc": "Δονητικό μηχάνημα συγκομιδής ελιάς & καρπών AGROMELCA VT00 CLASSIC (πίσω τοποθέτησης) με πλατφόρμα PNA80, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VT00 CLASSIC ΕΚΔΟΣΗ ΓΙΑ ΕΛΙΕΣ": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 45500.00, "info": "Πλατφόρμα PNA80 — +Turbo δόνηση +Τηλεσκοπικό — Κεφαλή Z10 — Joystick Cobra", "desc": "Δονητικό μηχάνημα συγκομιδής AGROMELCA VT00 CLASSIC Ειδική Έκδοση για Ελιές (+Turbo δόνηση +Τηλεσκοπικό), πλατφόρμα PNA80, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VTL (ΠΛΑΪΝΟ - Z10)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 44000.00, "info": "Πλαϊνό — Κεφαλή Z10 — Joystick Cobra", "desc": "Πλαϊνό δονητικό μηχάνημα συγκομιδής AGROMELCA VTL (πίσω τοποθέτησης) με κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VTL (ΠΛΑΪΝΟ ΜΕ ΥΔΡ. ΣΤΡΙΨΙΜΟ ΤΡΟΧΩΝ)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 41000.00, "info": "Πλαϊνό με υδραυλικό στρίψιμο τροχών — Κεφαλή Z10 — Joystick Cobra", "desc": "Πλαϊνό δονητικό μηχάνημα συγκομιδής AGROMELCA VTL με υδραυλικό στρίψιμο τροχών, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VTS (DGA80 - 3ΩΝ Σ.)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 35000.00, "info": "Πλατφόρμα DGA80 μ.Αποφλοιωτές — Κεφαλή 3ων σημείων — Joystick Cobra", "desc": "Δονητικό μηχάνημα συγκομιδής AGROMELCA VTS (πίσω τοποθέτησης) με πλατφόρμα DGA80 με αποφλοιωτές, κεφαλή 3ων σημείων και χειριστήριο Joystick Cobra."},
+    "VTS (DGA80 - Z10X)": {"cat": "Agromelca", "series": "Πίσω Τοποθέτηση", "price": 36000.00, "info": "Πλατφόρμα DGA80 μ.Αποφλοιωτές — Κεφαλή Z10X — Joystick Cobra", "desc": "Δονητικό μηχάνημα συγκομιδής AGROMELCA VTS (πίσω τοποθέτησης) με πλατφόρμα DGA80 με αποφλοιωτές, κεφαλή δόνησης Z10X και χειριστήριο Joystick Cobra."},
+    "VM1 (PGA100 - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 44500.00, "info": "Πλατφόρμα PGA100 — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM1 (τοποθέτηση σε φορτωτή 4 σημείων) με πλατφόρμα PGA100, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VM1 (ΧΩΡΙΣ ΠΛΑΤΦΟΡΜΑ - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 33500.00, "info": "Χωρίς πλατφόρμα — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM1 (τοποθέτηση σε φορτωτή 4 σημείων) με κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VM1 (DGA100 - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 49500.00, "info": "Πλατφόρμα DGA100 μ.Αποφλοιωτές — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM1 (τοποθέτηση σε φορτωτή 4 σημείων) με πλατφόρμα DGA100 με αποφλοιωτές, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VM2 (PGA100 - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 48500.00, "info": "Πλατφόρμα PGA100 — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM2 (τοποθέτηση σε φορτωτή 4 σημείων) με πλατφόρμα PGA100, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VM2 (ΧΩΡΙΣ ΠΛΑΤΦΟΡΜΑ - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 37500.00, "info": "Χωρίς πλατφόρμα — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM2 (τοποθέτηση σε φορτωτή 4 σημείων) με κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "VM2 (DGA100 - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 53500.00, "info": "Πλατφόρμα DGA100 μ.Αποφλοιωτές — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM2 (τοποθέτηση σε φορτωτή 4 σημείων) με πλατφόρμα DGA100 με αποφλοιωτές, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
+    "ΣΚΕΤΗ ΟΜΠΡΕΛΑ ΓΙΑ ΕΛΙΕΣ": {"cat": "Agromelca", "series": "Παρελκόμενα Agromelca", "price": 14000.00, "info": "Ομπρέλα συλλογής ελιάς — Joystick Cobra", "desc": "Ομπρέλα συλλογής ελιάς AGROMELCA με υδραυλικό άνοιγμα/κλείσιμο και χειριστήριο Joystick Cobra."},
 }
 
 
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
 ATHENS_COMPANIES = ["Πετρόπουλος", "Φίλης", "Σούρτζης"]
-THESSALONIKI_PARTNERS = ["Πετρόπουλος","Τσιόγκα Αικατερίνη", "Μιμιλίδης Χρήστος", "Γεωργούλης Ιωάννης"]
+THESSALONIKI_PARTNERS = [ 
+    "Πετρόπουλος",
+    "Τσιόγκα Αικατερίνη",
+    "Μιμιλίδης Χρήστος",
+    "Γεωργούλης Ιωάννης",
+    "Τσότσης Π. Χρυσάνθη",
+    "Κουτζιάρης Γεώργιος & Υιοί Ο.Ε.",
+    "Ταραλίδης Παντελής",]
 
 PARTNER_ASSETS_CONFIG = {
     "Τσιόγκα Αικατερίνη": {
@@ -688,21 +711,83 @@ PARTNER_ASSETS_CONFIG = {
         "accent_rgb": (0.72, 0.36, 0.14),
         "outline_style": "dashed_box"
     },
-    "Γεωργούλης Ιωάννης": {
+       "Γεωργούλης Ιωάννης": {
         "slug": "georgoulis",
         "pdf_prefix": "Georgoulis",
         "header_title": "ΓΕΩΡΓΟΥΛΗΣ ΙΩΑΝΝΗΣ",
-        "header_subtitle": "ΕΜΠΟΡΙΑ ΓΕΩΡΓΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ",
-        "logo_pos": "top_right",
-        "logo_candidates": ["georgoulis_logo.png", "georgoulis_logo.jpg", "georgoulis logo.png", "georgoulis logo.jpg"],
+        "header_subtitle": "ΓΕΩΡΓΙΚΑ ΜΗΧΑΝΗΜΑΤΑ & ΑΝΤΑΛΛΑΚΤΙΚΑ",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "logo_candidates": ["georgoulis_logo.png", "georgoulis_logo.jpg", "georgoulis logo.png"],
         "sig_candidates": ["georgoulis_sig.png", "georgoulis_sig.jpg", "georgoulis_ypografh.png", "georgoulis_ypografh.jpg"],
-        "footer_gr": "Γεωργούλης Ιωάννης — Ελασσόνα 40200 | ΑΦΜ: 110834171",
-        "footer_en": "Ioannis Georgoulis — Elassona 40200 | VAT: 110834171",
-        "color_rgb": (0.28, 0.16, 0.46),
-        "accent_rgb": (0.45, 0.28, 0.68),
+        "footer_gr": "Γεωργούλης Ιωάννης — Εμπόριο Γεωργικών Μηχανημάτων | Θεσσαλονίκη",
+        "footer_en": "Ioannis Georgoulis — Agricultural Machinery Trade | Thessaloniki, Greece",
+        "color_rgb": (0.20, 0.25, 0.35),
+        "accent_rgb": (0.35, 0.42, 0.55),
         "outline_style": "double_line"
-    }
+    },
+    "Τσότσης Π. Χρυσάνθη": {
+        "slug": "tsotsis",
+        "pdf_prefix": "Tsotsis",
+        "template_mode": "table_tsotsis",
+        "header_title": "ΤΣΟΤΣΗΣ Π. ΧΡΥΣΑΝΘΗ",
+        "header_subtitle": "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ - ΘΕΡΜΑΝΣΗ",
+        "address_line": "Τ.Κ. 580 02 - Δ.Δ. Αρνίσσης - Δήμος Έδεσσας",
+        "afm_doy": "069924120 / ΕΔΕΣΣΑΣ",
+        "phones": "2381031203 / 6974096873",
+        "city": "ΑΡΝΙΣΣΑ",
+        "doc_type_gr": "ΠΡΟΣΦΟΡΑ",
+        "doc_type_en": "OFFER",
+        "logo_candidates": ["tsotsis_logo.png", "tsotsis_logo.jpg", "tsotsis logo.png"],
+        "sig_candidates": ["tsotsis_sig.png", "tsotsis_sig.jpg", "tsotsis_ypografh.png", "tsotsis_ypografh.jpg"],
+        "footer_gr": "Τσότσης Π. Χρυσάνθη — Δ.Δ. Αρνίσσης 580 02, Έδεσσα | ΑΦΜ: 069924120",
+        "footer_en": "Chrysanthi P. Tsotsi — Arnissa 580 02, Edessa | VAT: 069924120",
+        "color_rgb": (0.08, 0.32, 0.55),
+        "accent_rgb": (0.15, 0.48, 0.72),
+        "outline_style": "left_bar"
+    },
+    "Κουτζιάρης Γεώργιος & Υιοί Ο.Ε.": {
+        "slug": "koutziaris",
+        "pdf_prefix": "Koutziaris",
+        "template_mode": "table_koutziaris",
+        "header_title": "ΚΟΥΤΖΙΑΡΗΣ ΓΕΩΡΓΙΟΣ & ΥΙΟΙ Ο.Ε.",
+        "header_subtitle": "ΕΙΣΑΓΩΓΕΣ ΤΡΑΚΤΕΡ & ΓΕΩΡΓΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ - SERVICE - ΑΝΤΑΛΛΑΚΤΙΚΑ",
+        "address_line": "ΓΑΛΑΤΙΣΤΑ ΧΑΛΚΙΔΙΚΗΣ, Τ.Κ. 63073",
+        "afm_doy": "801521597 - Δ.Ο.Υ.: ΠΟΛΥΓΥΡΟΥ",
+        "phones": "ΤΗΛ.: 23710 31225, 23710 31249 - ΚΙΝ.: 6944 638708",
+        "city": "ΓΑΛΑΤΙΣΤΑ",
+        "doc_type_gr": "ΠΡΟΤΙΜΟΛΟΓΙΟ",
+        "doc_type_en": "PROFORMA INVOICE",
+        "logo_candidates": ["koutziaris_logo.png", "koutziaris_logo.jpg", "koutziaris logo.png"],
+        "kubota_logo_candidates": ["kubota_logo.png", "kubota_logo.jpg", "KUBOTA ICON.png"],
+        "sig_candidates": ["koutziaris_sig.png", "koutziaris_sig.jpg", "koutziaris_ypografh.png", "koutziaris_ypografh.jpg"],
+        "footer_gr": "Κουτζιάρης Γεώργιος & Υιοί Ο.Ε. — Γαλάτιστα Χαλκιδικής 63073 | ΑΦΜ: 801521597",
+        "footer_en": "Georgios Koutziaris & Sons G.P. — Galatista Halkidiki 63073 | VAT: 801521597",
+        "color_rgb": (0.12, 0.42, 0.20),
+        "accent_rgb": (0.90, 0.35, 0.05),
+        "outline_style": "left_bar"
+    },
+    "Ταραλίδης Παντελής": {
+        "slug": "taralidis",
+        "pdf_prefix": "Taralidis",
+        "template_mode": "table_taralidis",
+        "header_title": "ΤΑΡΑΛΙΔΗΣ ΠΑΝΤΕΛΗΣ",
+        "header_subtitle": "ΕΜΠΟΡΙΑ ΓΕΩΡΓΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ",
+        "address_line": "ΕΔΡΑ: ΛΕΩΦ. ΞΕΝΙΤΙΔΗ 3 - ΑΡΙΔΑΙΑ",
+        "afm_doy": "029456490 - Δ.Ο.Υ. ΑΡΙΔΑΙΑΣ",
+        "phones": "ΤΗΛ.: 2384022269",
+        "city": "ΑΡΙΔΑΙΑ",
+        "doc_type_gr": "ΠΡΟΤΙΜΟΛΟΓΙΟ",
+        "doc_type_en": "PROFORMA INVOICE",
+        "logo_candidates": ["taralidis_logo.png", "taralidis_logo.jpg", "taralidis logo.png"],
+        "sig_candidates": ["taralidis_sig.png", "taralidis_sig.jpg", "taralidis_ypografh.png", "taralidis_ypografh.jpg"],
+        "footer_gr": "Ταραλίδης Παντελής — Λεωφ. Ξενιτίδη 3, Αριδαία | ΑΦΜ: 029456490",
+        "footer_en": "Pantelis Taralidis — 3 Xenitidi Ave., Aridaia | VAT: 029456490",
+        "color_rgb": (0.18, 0.24, 0.38),
+        "accent_rgb": (0.35, 0.42, 0.58),
+        "outline_style": "double_line"
+    },
 }
+
 
 def get_company_offer_date(base_date, region_gr, company_gr):
     if region_gr == "Αθήνα":
@@ -1468,6 +1553,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
 
     # --- ΝΕΕΣ ΚΑΤΗΓΟΡΙΕΣ (ARCADIATERRA, MASCHIO, ΦΡΕΖΕΣ ASTRAS, GEOTRACK) ---
     new_cats = {
+        "Agromelca",
         "Ψεκαστικά ArcadiaTerra",
         "Νεφελοψεκαστικά ArcadiaTerra",
         "Καταστροφείς ArcadiaTerra",
@@ -1714,6 +1800,348 @@ def get_greek_fonts():
                 pass
     return "Helvetica", "Helvetica-Bold"
 
+def _generate_tabular_partner_pdf(
+    pdf_filename,
+    p_cfg,
+    client_data,
+    seller_data,
+    cart_items,
+    is_english,
+    offer_date,
+    partner_assets,
+    vat_rate=0.13
+):
+    c = canvas.Canvas(pdf_filename, pagesize=A4)
+    width, height = A4
+    font_reg, font_bld = get_company_fonts(p_cfg["header_title"])
+    mode = p_cfg["template_mode"]
+    p_logo = partner_assets.get("logo")
+    p_sig = partner_assets.get("sig")
+
+    def draw_box(x, y_top, w, h, fill_rgb=None, stroke_w=0.8):
+        c.saveState()
+        c.setLineWidth(stroke_w)
+        c.setStrokeColorRGB(0.15, 0.15, 0.15)
+        if fill_rgb:
+            c.setFillColorRGB(*fill_rgb)
+            c.rect(x, y_top - h, w, h, stroke=1, fill=1)
+        else:
+            c.rect(x, y_top - h, w, h, stroke=1, fill=0)
+        c.restoreState()
+
+    y = height - 38
+
+    if mode == "table_tsotsis":
+        if p_logo and os.path.exists(p_logo):
+            c.drawImage(p_logo, 45, y - 42, width=110, height=42, preserveAspectRatio=True, mask='auto')
+            x_hdr = 165
+        else:
+            x_hdr = 45
+        c.setFont(font_bld, 13)
+        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
+        c.setFont(font_bld, 9.5)
+        c.drawString(x_hdr, y - 26, p_cfg["header_subtitle"])
+        y -= 42
+
+        info_rows = [
+            ("Διεύθυνση" if not is_english else "Address", p_cfg["address_line"]),
+            ("Α.Φ.Μ. / Δ.Ο.Υ." if not is_english else "VAT / Tax Office", p_cfg["afm_doy"]),
+            ("Τηλέφωνα" if not is_english else "Phones", seller_data.get("phone") or p_cfg["phones"]),
+        ]
+        for lbl, val in info_rows:
+            draw_box(45, y, 130, 18, fill_rgb=(0.94, 0.96, 0.98))
+            draw_box(175, y, width - 220, 18)
+            c.setFont(font_bld, 8.5)
+            c.drawString(50, y - 12.5, lbl)
+            c.setFont(font_reg, 8.5)
+            c.drawString(180, y - 12.5, val)
+            y -= 18
+        y -= 8
+
+        draw_box(45, y, 240, 44, fill_rgb=(0.92, 0.95, 0.98))
+        draw_box(285, y, width - 330, 44)
+        c.setFont(font_bld, 14)
+        c.drawCentredString(165, y - 27, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        c.setFont(font_reg, 8.5)
+        c.drawString(292, y - 13, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.drawString(292, y - 25, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
+        c.drawString(292, y - 37, f"{'Αρ. προσφοράς' if not is_english else 'Offer No.'}: _________")
+        y -= 52
+
+        c_rows = [
+            ("Προς:" if not is_english else "To:", client_data.get("name", "")),
+            ("Διεύθυνση:" if not is_english else "Address:", client_data.get("address", "")),
+            ("Α.Φ.Μ. / Δ.Ο.Υ.:" if not is_english else "VAT / Tax Office:", f"{client_data.get('afm', '')} / {client_data.get('doy', '')}".strip(" /")),
+            ("Τηλέφωνο:" if not is_english else "Phone:", client_data.get("mobile", "")),
+        ]
+        for lbl, val in c_rows:
+            draw_box(45, y, 130, 18, fill_rgb=(0.96, 0.96, 0.96))
+            draw_box(175, y, width - 220, 18)
+            c.setFont(font_bld, 8.5)
+            c.drawString(50, y - 12.5, lbl)
+            c.setFont(font_reg, 8.5)
+            c.drawString(180, y - 12.5, val)
+            y -= 18
+        y -= 10
+
+    elif mode == "table_koutziaris":
+        if p_logo and os.path.exists(p_logo):
+            c.drawImage(p_logo, 45, y - 56, width=56, height=56, preserveAspectRatio=True, mask='auto')
+        kubota_logo = None
+        for cand in p_cfg.get("kubota_logo_candidates", []):
+            kubota_logo = find_asset_file(cand)
+            if kubota_logo:
+                break
+        if kubota_logo:
+            c.drawImage(kubota_logo, 106, y - 56, width=56, height=56, preserveAspectRatio=True, mask='auto')
+
+        x_hdr = 170 if (p_logo or kubota_logo) else 45
+        c.setFont(font_bld, 12.5)
+        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
+        c.setFont(font_bld, 8.0)
+        c.drawString(x_hdr, y - 24, p_cfg["header_subtitle"])
+        c.setFont(font_reg, 8.0)
+        c.drawString(x_hdr, y - 36, f"{p_cfg['address_line']} | Α.Φ.Μ.: {p_cfg['afm_doy']}")
+        c.drawString(x_hdr, y - 48, seller_data.get("phone") or p_cfg["phones"])
+        y -= 64
+
+        half_w = (width - 90) / 2.0
+        draw_box(45, y, half_w, 20)
+        draw_box(45 + half_w, y, half_w, 20)
+        c.setFont(font_bld, 9)
+        c.drawString(52, y - 13.5, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.drawString(52 + half_w, y - 13.5, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
+        y -= 24
+
+        draw_box(45, y, width - 90, 24, fill_rgb=(0.93, 0.96, 0.93))
+        c.setFont(font_bld, 12.5)
+        c.drawCentredString(width / 2.0, y - 16.5, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        y -= 28
+
+        draw_box(45, y, half_w + 45, 36)
+        draw_box(45 + half_w + 45, y, half_w - 45, 36)
+        c.setFont(font_bld, 8.8)
+        c.drawString(50, y - 13, f"{'Επωνυμία' if not is_english else 'Customer'}: {client_data.get('name', '')}")
+        c.setFont(font_reg, 8.5)
+        c.drawString(50, y - 27, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data.get('address', '')}")
+        c.drawString(50 + half_w + 45, y - 13, f"{'Α.Φ.Μ.' if not is_english else 'VAT'}: {client_data.get('afm', '')}")
+        c.drawString(50 + half_w + 45, y - 27, f"{'ΔΟΥ' if not is_english else 'Tax Office'}: {client_data.get('doy', '')}")
+        y -= 44
+
+    else:
+        if p_logo and os.path.exists(p_logo):
+            c.drawImage(p_logo, 45, y - 52, width=85, height=52, preserveAspectRatio=True, mask='auto')
+            x_hdr = 138
+        else:
+            x_hdr = 45
+        c.setFont(font_bld, 13)
+        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
+        c.setFont(font_bld, 9.0)
+        c.drawString(x_hdr, y - 25, p_cfg["header_subtitle"])
+        c.setFont(font_reg, 8.5)
+        c.drawString(x_hdr, y - 37, p_cfg["address_line"])
+        c.drawString(x_hdr, y - 49, f"{seller_data.get('phone') or p_cfg['phones']}  |  Α.Φ.Μ. {p_cfg['afm_doy']}")
+        y -= 58
+
+        draw_box(45, y, width - 90, 24, fill_rgb=(0.94, 0.95, 0.97))
+        c.setFont(font_bld, 12.5)
+        c.drawCentredString(width / 2.0, y - 16.5, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        y -= 24
+
+        half_w = (width - 90) / 2.0
+        draw_box(45, y, half_w, 20)
+        draw_box(45 + half_w, y, half_w, 20)
+        c.setFont(font_bld, 9)
+        c.drawString(52, y - 13.5, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.drawString(52 + half_w, y - 13.5, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
+        y -= 24
+
+        draw_box(45, y, half_w + 45, 36)
+        draw_box(45 + half_w + 45, y, half_w - 45, 36)
+        c.setFont(font_bld, 8.8)
+        c.drawString(50, y - 13, f"{'Επωνυμία' if not is_english else 'Customer'}: {client_data.get('name', '')}")
+        c.setFont(font_reg, 8.5)
+        c.drawString(50, y - 27, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data.get('address', '')}")
+        c.drawString(50 + half_w + 45, y - 13, f"{'Α.Φ.Μ.' if not is_english else 'VAT'}: {client_data.get('afm', '')}")
+        c.drawString(50 + half_w + 45, y - 27, f"{'ΔΟΥ' if not is_english else 'Tax Office'}: {client_data.get('doy', '')}")
+        y -= 44
+
+    if mode == "table_tsotsis":
+        col_widths = [26, 254, 34, 52, 70, 69]
+        headers = (
+            ["Α/Α", "ΠΕΡΙΓΡΑΦΗ ΕΙΔΟΥΣ", "Μ/Μ", "ΠΟΣΟΤΗΤΑ", "ΤΙΜΗ ΜΟΝΑΔΑΣ €", "ΚΑΘΑΡΗ ΑΞΙΑ €"]
+            if not is_english else
+            ["No.", "ITEM DESCRIPTION", "Unit", "QTY", "UNIT PRICE €", "NET VALUE €"]
+        )
+    else:
+        col_widths = [28, 312, 36, 54, 75]
+        headers = (
+            ["Α/Α", "ΠΕΡΙΓΡΑΦΗ ΕΙΔΟΥΣ", "Μ/Μ", "ΠΟΣΟΤΗΤΑ", "ΚΑΘΑΡΗ ΑΞΙΑ ΣΕ ΕΥΡΩ"]
+            if not is_english else
+            ["No.", "ITEM DESCRIPTION", "Unit", "QTY", "NET VALUE IN EURO"]
+        )
+
+    def draw_table_header(curr_y):
+        x_cur = 45
+        for w_c, h_txt in zip(col_widths, headers):
+            draw_box(x_cur, curr_y, w_c, 22, fill_rgb=(0.90, 0.92, 0.94))
+            c.setFont(font_bld, 7.6)
+            c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
+            x_cur += w_c
+        return curr_y - 22
+
+    y = draw_table_header(y)
+    total_net = 0.0
+
+    for idx, item in enumerate(cart_items, start=1):
+        qty = item["qty"]
+        unit_p = item["price"]
+        line_net = qty * unit_p
+        total_net += line_net
+
+        desc_full = f"<b>{item['model']}</b><br/>{item['desc'].replace(chr(10), '<br/>')}"
+        if item.get("opt_eq"):
+            opt_lbl = "Προαιρετικός Εξοπλισμός:" if not is_english else "Optional Equipment:"
+            desc_full += f"<br/><b>{opt_lbl}</b><br/>{item['opt_eq'].replace(chr(10), '<br/>')}"
+
+        style_p = ParagraphStyle(
+            name=f'TblDesc_{idx}',
+            fontName=font_reg,
+            fontSize=8.2,
+            leading=11.5,
+            alignment=TA_LEFT,
+        )
+        para = Paragraph(desc_full, style_p)
+        desc_col_w = col_widths[1] - 10
+        _, p_h = para.wrap(desc_col_w, height)
+        row_h = max(26, p_h + 12)
+
+        if y - row_h < 155:
+            c.showPage()
+            y = height - 45
+            y = draw_table_header(y)
+
+        x_cur = 45
+        for w_c in col_widths:
+            draw_box(x_cur, y, w_c, row_h)
+            x_cur += w_c
+
+        c.setFont(font_reg, 8.5)
+        c.drawCentredString(45 + col_widths[0] / 2.0, y - 15, str(idx))
+        para.drawOn(c, 45 + col_widths[0] + 5, y - p_h - 6)
+
+        x_mm = 45 + col_widths[0] + col_widths[1]
+        c.drawCentredString(x_mm + col_widths[2] / 2.0, y - 15, "ΤΕΜ" if not is_english else "PCS")
+        x_qty = x_mm + col_widths[2]
+        c.drawCentredString(x_qty + col_widths[3] / 2.0, y - 15, str(qty))
+
+        if mode == "table_tsotsis":
+            x_up = x_qty + col_widths[3]
+            c.drawRightString(x_up + col_widths[4] - 5, y - 15, f"{unit_p:,.2f} €")
+            x_net = x_up + col_widths[4]
+            c.drawRightString(x_net + col_widths[5] - 5, y - 15, f"{line_net:,.2f} €")
+        else:
+            x_net = x_qty + col_widths[3]
+            c.drawRightString(x_net + col_widths[4] - 5, y - 15, f"{line_net:,.2f} €")
+
+        y -= row_h
+
+    vat_pct_int = int(round(vat_rate * 100))
+    total_vat = total_net * vat_rate
+    total_gross = total_net + total_vat
+
+    if y < 165:
+        c.showPage()
+        y = height - 45
+
+    if mode == "table_tsotsis":
+        tot_rows = [
+            ("Συνολική καθαρή αξία" if not is_english else "Total Net Value", f"{total_net:,.2f} €", False),
+            (f"Φ.Π.Α. {vat_pct_int}%" if not is_english else f"VAT {vat_pct_int}%", f"{total_vat:,.2f} €", False),
+            ("Συνολικό ποσό προσφοράς" if not is_english else "Total Offer Amount", f"{total_gross:,.2f} €", True),
+        ]
+    else:
+        tot_rows = [
+            ("Συνολική καθαρή αξία:" if not is_english else "Total Net Value:", f"{total_net:,.2f} €", False),
+            (f"Φ.Π.Α. {vat_pct_int}%:" if not is_english else f"VAT {vat_pct_int}%:", f"{total_vat:,.2f} €", False),
+            ("Συνολική αξία σε ευρώ:" if not is_english else "Total Value in Euro:", f"{total_gross:,.2f} €", True),
+        ]
+
+    lbl_w = sum(col_widths[:-1])
+    val_w = col_widths[-1]
+    for t_lbl, t_val, is_bold in tot_rows:
+        draw_box(45, y, lbl_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+        draw_box(45 + lbl_w, y, val_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+        c.setFont(font_bld if is_bold else font_reg, 8.8)
+        c.drawRightString(45 + lbl_w - 8, y - 13, t_lbl)
+        c.drawRightString(45 + lbl_w + val_w - 5, y - 13, t_val)
+        y -= 19
+
+    y -= 10
+
+    if mode == "table_tsotsis":
+        left_w = 325
+        right_w = width - 90 - left_w
+        box_h = 105
+        draw_box(45, y, left_w, box_h)
+        draw_box(45 + left_w, y, right_w, box_h)
+
+        c.setFont(font_bld, 8.5)
+        c.drawString(52, y - 14, "ΟΡΟΙ ΠΡΟΣΦΟΡΑΣ" if not is_english else "OFFER TERMS")
+        c.setFont(font_reg, 8.0)
+        c.drawString(52, y - 28, "Ισχύς προσφοράς: ____________________")
+        c.drawString(52, y - 41, "Τρόπος πληρωμής: ____________________")
+        c.drawString(52, y - 54, "Παράδοση: ____________________")
+
+        note_style = ParagraphStyle(name='TsotsisNote', fontName=font_reg, fontSize=7.2, leading=9.5)
+        note_p = Paragraph(
+            "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, "
+            "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.",
+            note_style
+        )
+        note_p.wrap(left_w - 14, 50)
+        note_p.drawOn(c, 52, y - 96)
+
+        rx = 45 + left_w
+        c.setFont(font_bld, 8.0)
+        c.drawCentredString(rx + right_w / 2.0, y - 13, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
+        if p_sig and os.path.exists(p_sig):
+            c.drawImage(p_sig, rx + 12, y - 98, width=right_w - 24, height=78, preserveAspectRatio=True, mask='auto')
+        else:
+            c.setFont(font_bld, 7.5)
+            c.drawCentredString(rx + right_w / 2.0, y - 34, "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
+            c.setFont(font_reg, 7.0)
+            c.drawCentredString(rx + right_w / 2.0, y - 46, "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ")
+            c.drawCentredString(rx + right_w / 2.0, y - 57, "ΘΕΡΜΑΝΣΗ")
+            c.drawCentredString(rx + right_w / 2.0, y - 68, "ΑΦΜ 069924120 - ΔΟΥ ΕΔΕΣΣΑΣ")
+            c.drawCentredString(rx + right_w / 2.0, y - 79, "ΤΗΛ. 2381031203 - ΚΙΝ. 6974096873")
+    else:
+        has_tractor = any(it.get("cat") == "Τρακτέρ" for it in cart_items)
+        c.setFont(font_reg, 7.8)
+        c.drawString(45, y - 10, "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.")
+        y -= 13
+        if has_tractor:
+            c.drawString(45, y - 10, "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι σύγχρονος, νέας τεχνολογίας και με επίπεδο ρύπων κινητήρα φάσης V.")
+            y -= 18
+        else:
+            y -= 8
+
+        sig_x = width - 255
+        c.setFont(font_bld, 8.5)
+        c.drawCentredString(sig_x + 105, y - 12, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
+        if p_sig and os.path.exists(p_sig):
+            c.drawImage(p_sig, sig_x + 15, y - 82, width=180, height=64, preserveAspectRatio=True, mask='auto')
+        else:
+            c.setFont(font_bld, 7.5)
+            c.drawCentredString(sig_x + 105, y - 30, p_cfg["header_title"])
+            c.setFont(font_reg, 6.8)
+            c.drawCentredString(sig_x + 105, y - 41, p_cfg["header_subtitle"][:52])
+            c.drawCentredString(sig_x + 105, y - 52, p_cfg["address_line"])
+            c.drawCentredString(sig_x + 105, y - 63, f"Α.Φ.Μ.: {p_cfg['afm_doy']}")
+
+    c.save()
+    with open(pdf_filename, "rb") as f:
+        return f.read()
 
 # ==============================================================================
 # ΔΗΜΙΟΥΡΓΙΑ PDF
@@ -1746,6 +2174,10 @@ def generate_pdf_bytes(
         prefix = "Sourtzis"
 
     pdf_filename = f"Prosfora_{prefix}_{offer_date.strftime('%Y%m%d')}.pdf"
+    if is_thessaloniki and p_cfg and p_cfg.get("template_mode", "").startswith("table_"):
+        return _generate_tabular_partner_pdf(
+        pdf_filename, p_cfg, client_data, seller_data, cart_items, is_english, offer_date, partner_assets, vat_rate
+        )
     c = canvas.Canvas(pdf_filename, pagesize=A4)
     width, height = A4
     font_reg, font_bld = get_company_fonts(company)
@@ -2184,7 +2616,9 @@ def generate_pdf_bytes(
                 "Καταστροφείς Astras": "ASTRAS MULCHER",
                 "Φορτωτές Tenias": "FRONT LOADER",
                 "Ενσιροδιανομείς Strautmann": "FEED MIXER",
+                "Agromelca": "AGROMELCA HARVESTER",
             }
+            
             cat_label = cat_map_en.get(cat_label, cat_label.upper())
 
         item_title = f"{cat_label} {item['model']}" if cat_label else item['model']
@@ -2685,7 +3119,4 @@ with st.container(border=True):
                 type="primary",
                 use_container_width=True
             )
-
-
-
-        
+            
