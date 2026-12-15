@@ -1525,7 +1525,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
         return base
 
     # --- ΓΕΝΙΚΗ ΑΥΤΟΜΑΤΗ ΠΕΡΙΓΡΑΦΗ ΓΙΑ ΤΑ ΥΠΟΛΟΙΠΑ ΜΟΝΤΕΛΑ ---
-       has_cab_general = is_cab_model(model_key, item_data)
+    has_cab_general = is_cab_model(model_key, item_data)
 
     if is_en:
         if cat_name == "Τρακτέρ":
