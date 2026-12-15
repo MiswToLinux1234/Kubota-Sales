@@ -1818,14 +1818,10 @@ def _generate_tabular_partner_pdf(
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
 
-    tsotsis_green = (0.05, 0.41, 0.33)
-    tsotsis_light_green = (0.91, 0.95, 0.94)
-    tsotsis_border = (0.75, 0.78, 0.77)
-
-    def draw_box(x, y_top, w, h, fill_rgb=None, stroke_w=0.8, stroke_rgb=(0.15, 0.15, 0.15)):
+    def draw_box(x, y_top, w, h, fill_rgb=None, stroke_w=0.8):
         c.saveState()
         c.setLineWidth(stroke_w)
-        c.setStrokeColorRGB(*stroke_rgb)
+        c.setStrokeColorRGB(0.15, 0.15, 0.15)
         if fill_rgb:
             c.setFillColorRGB(*fill_rgb)
             c.rect(x, y_top - h, w, h, stroke=1, fill=1)
@@ -1836,61 +1832,42 @@ def _generate_tabular_partner_pdf(
     y = height - 38
 
     if mode == "table_tsotsis":
-        # Σκούρα πράσινη μπάρα επικεφαλίδας
-        banner_h = 46
-        draw_box(45, y, width - 90, banner_h, fill_rgb=tsotsis_green, stroke_w=0, stroke_rgb=tsotsis_green)
-        x_hdr = 56
         if p_logo and os.path.exists(p_logo):
-            c.drawImage(p_logo, 52, y - 41, width=90, height=36, preserveAspectRatio=True, mask='auto')
-            x_hdr = 150
-        c.saveState()
-        c.setFillColorRGB(1, 1, 1)
-        c.setFont(font_bld, 14)
-        c.drawString(x_hdr, y - 19, p_cfg["header_title"])
-        c.setFont(font_bld, 8.8)
-        c.drawString(x_hdr, y - 34, p_cfg["header_subtitle"])
-        c.restoreState()
-        y -= (banner_h + 14)
+            c.drawImage(p_logo, 45, y - 42, width=110, height=42, preserveAspectRatio=True, mask='auto')
+            x_hdr = 165
+        else:
+            x_hdr = 45
+        c.setFont(font_bld, 13)
+        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
+        c.setFont(font_bld, 9.5)
+        c.drawString(x_hdr, y - 26, p_cfg["header_subtitle"])
+        y -= 42
 
-        # Στοιχεία εκδότη με πράσινες ετικέτες (χωρίς πλαίσια, όπως στην εικόνα)
         info_rows = [
             ("Διεύθυνση" if not is_english else "Address", p_cfg["address_line"]),
             ("Α.Φ.Μ. / Δ.Ο.Υ." if not is_english else "VAT / Tax Office", p_cfg["afm_doy"]),
             ("Τηλέφωνα" if not is_english else "Phones", seller_data.get("phone") or p_cfg["phones"]),
         ]
         for lbl, val in info_rows:
-            c.saveState()
-            c.setFillColorRGB(*tsotsis_green)
-            c.setFont(font_bld, 8.8)
-            c.drawString(48, y - 10, lbl)
-            c.restoreState()
-            c.setFont(font_reg, 8.8)
-            c.drawString(165, y - 10, val)
-            y -= 15
-        y -= 14
+            draw_box(45, y, 130, 18, fill_rgb=(0.94, 0.96, 0.98))
+            draw_box(175, y, width - 220, 18)
+            c.setFont(font_bld, 8.5)
+            c.drawString(50, y - 12.5, lbl)
+            c.setFont(font_reg, 8.5)
+            c.drawString(180, y - 12.5, val)
+            y -= 18
+        y -= 8
 
-        # Τίτλος ΠΡΟΣΦΟΡΑ αριστερά & Ημερομηνία/Τόπος/Αρ. προσφοράς δεξιά
-        c.saveState()
-        c.setFillColorRGB(*tsotsis_green)
-        c.setFont(font_bld, 18)
-        c.drawString(48, y - 22, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
-        c.restoreState()
+        draw_box(45, y, 240, 44, fill_rgb=(0.92, 0.95, 0.98))
+        draw_box(285, y, width - 330, 44)
+        c.setFont(font_bld, 14)
+        c.drawCentredString(165, y - 27, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        c.setFont(font_reg, 8.5)
+        c.drawString(292, y - 13, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.drawString(292, y - 25, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
+        c.drawString(292, y - 37, f"{'Αρ. προσφοράς' if not is_english else 'Offer No.'}: _________")
+        y -= 52
 
-        c.setFont(font_bld, 8.8)
-        c.drawRightString(width - 48, y - 8, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-        c.drawRightString(width - 48, y - 20, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
-        c.drawRightString(width - 48, y - 32, f"{'Αρ. προσφοράς' if not is_english else 'Offer No.'}: _________")
-        y -= 38
-
-        # Πράσινη οριζόντια γραμμή κάτω από το ΠΡΟΣΦΟΡΑ
-        c.saveState()
-        c.setStrokeColorRGB(*tsotsis_green)
-        c.setLineWidth(1.4)
-        c.line(45, y, width - 45, y)
-        c.restoreState()
-        y -= 14
-
-        # Πίνακας στοιχείων πελάτη (απαλό πράσινο αριστερά, λευκό δεξιά)
         c_rows = [
             ("Προς:" if not is_english else "To:", client_data.get("name", "")),
             ("Διεύθυνση:" if not is_english else "Address:", client_data.get("address", "")),
@@ -1898,17 +1875,14 @@ def _generate_tabular_partner_pdf(
             ("Τηλέφωνο:" if not is_english else "Phone:", client_data.get("mobile", "")),
         ]
         for lbl, val in c_rows:
-            draw_box(45, y, 115, 19, fill_rgb=tsotsis_light_green, stroke_w=0.6, stroke_rgb=tsotsis_border)
-            draw_box(160, y, width - 205, 19, stroke_w=0.6, stroke_rgb=tsotsis_border)
-            c.saveState()
-            c.setFillColorRGB(*tsotsis_green)
-            c.setFont(font_bld, 8.8)
-            c.drawString(51, y - 13, lbl)
-            c.restoreState()
-            c.setFont(font_reg, 8.8)
-            c.drawString(166, y - 13, val)
-            y -= 19
-        y -= 14
+            draw_box(45, y, 130, 18, fill_rgb=(0.96, 0.96, 0.96))
+            draw_box(175, y, width - 220, 18)
+            c.setFont(font_bld, 8.5)
+            c.drawString(50, y - 12.5, lbl)
+            c.setFont(font_reg, 8.5)
+            c.drawString(180, y - 12.5, val)
+            y -= 18
+        y -= 10
 
     elif mode == "table_koutziaris":
         if p_logo and os.path.exists(p_logo):
@@ -1992,7 +1966,6 @@ def _generate_tabular_partner_pdf(
         c.drawString(50 + half_w + 45, y - 27, f"{'ΔΟΥ' if not is_english else 'Tax Office'}: {client_data.get('doy', '')}")
         y -= 44
 
-    # ================= 2. ΠΙΝΑΚΑΣ ΕΙΔΩΝ =================
     if mode == "table_tsotsis":
         col_widths = [26, 254, 34, 52, 70, 69]
         headers = (
@@ -2011,17 +1984,9 @@ def _generate_tabular_partner_pdf(
     def draw_table_header(curr_y):
         x_cur = 45
         for w_c, h_txt in zip(col_widths, headers):
-            if mode == "table_tsotsis":
-                draw_box(x_cur, curr_y, w_c, 22, fill_rgb=tsotsis_green, stroke_w=0.5, stroke_rgb=tsotsis_green)
-                c.saveState()
-                c.setFillColorRGB(1, 1, 1)
-                c.setFont(font_bld, 7.6)
-                c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
-                c.restoreState()
-            else:
-                draw_box(x_cur, curr_y, w_c, 22, fill_rgb=(0.90, 0.92, 0.94))
-                c.setFont(font_bld, 7.6)
-                c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
+            draw_box(x_cur, curr_y, w_c, 22, fill_rgb=(0.90, 0.92, 0.94))
+            c.setFont(font_bld, 7.6)
+            c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
             x_cur += w_c
         return curr_y - 22
 
@@ -2049,7 +2014,7 @@ def _generate_tabular_partner_pdf(
         para = Paragraph(desc_full, style_p)
         desc_col_w = col_widths[1] - 10
         _, p_h = para.wrap(desc_col_w, height)
-        row_h = max(32, p_h + 14)
+        row_h = max(26, p_h + 12)
 
         if y - row_h < 155:
             c.showPage()
@@ -2058,33 +2023,29 @@ def _generate_tabular_partner_pdf(
 
         x_cur = 45
         for w_c in col_widths:
-            if mode == "table_tsotsis":
-                draw_box(x_cur, y, w_c, row_h, stroke_w=0.6, stroke_rgb=tsotsis_border)
-            else:
-                draw_box(x_cur, y, w_c, row_h)
+            draw_box(x_cur, y, w_c, row_h)
             x_cur += w_c
 
         c.setFont(font_reg, 8.5)
-        c.drawCentredString(45 + col_widths[0] / 2.0, y - 16, str(idx))
+        c.drawCentredString(45 + col_widths[0] / 2.0, y - 15, str(idx))
         para.drawOn(c, 45 + col_widths[0] + 5, y - p_h - 6)
 
         x_mm = 45 + col_widths[0] + col_widths[1]
-        c.drawCentredString(x_mm + col_widths[2] / 2.0, y - 16, "ΤΕΜ" if not is_english else "PCS")
+        c.drawCentredString(x_mm + col_widths[2] / 2.0, y - 15, "ΤΕΜ" if not is_english else "PCS")
         x_qty = x_mm + col_widths[2]
-        c.drawCentredString(x_qty + col_widths[3] / 2.0, y - 16, str(qty))
+        c.drawCentredString(x_qty + col_widths[3] / 2.0, y - 15, str(qty))
 
         if mode == "table_tsotsis":
             x_up = x_qty + col_widths[3]
-            c.drawRightString(x_up + col_widths[4] - 5, y - 16, f"{unit_p:,.2f} €")
+            c.drawRightString(x_up + col_widths[4] - 5, y - 15, f"{unit_p:,.2f} €")
             x_net = x_up + col_widths[4]
-            c.drawRightString(x_net + col_widths[5] - 5, y - 16, f"{line_net:,.2f} €")
+            c.drawRightString(x_net + col_widths[5] - 5, y - 15, f"{line_net:,.2f} €")
         else:
             x_net = x_qty + col_widths[3]
-            c.drawRightString(x_net + col_widths[4] - 5, y - 16, f"{line_net:,.2f} €")
+            c.drawRightString(x_net + col_widths[4] - 5, y - 15, f"{line_net:,.2f} €")
 
         y -= row_h
 
-    # ================= 3. ΣΥΝΟΛΑ =================
     vat_pct_int = int(round(vat_rate * 100))
     total_vat = total_net * vat_rate
     total_gross = total_net + total_vat
@@ -2093,111 +2054,67 @@ def _generate_tabular_partner_pdf(
         c.showPage()
         y = height - 45
 
-    y -= 10
-
     if mode == "table_tsotsis":
-        # Κουτί συνόλων δεξιά, με σκούρο πράσινο στο Συνολικό ποσό προσφοράς
-        tot_box_x = width - 45 - 265
-        lbl_w = 165
-        val_w = 100
         tot_rows = [
             ("Συνολική καθαρή αξία" if not is_english else "Total Net Value", f"{total_net:,.2f} €", False),
             (f"Φ.Π.Α. {vat_pct_int}%" if not is_english else f"VAT {vat_pct_int}%", f"{total_vat:,.2f} €", False),
             ("Συνολικό ποσό προσφοράς" if not is_english else "Total Offer Amount", f"{total_gross:,.2f} €", True),
         ]
-        for t_lbl, t_val, is_final in tot_rows:
-            if is_final:
-                draw_box(tot_box_x, y, lbl_w, 20, fill_rgb=tsotsis_green, stroke_w=0.6, stroke_rgb=tsotsis_green)
-                draw_box(tot_box_x + lbl_w, y, val_w, 20, fill_rgb=tsotsis_light_green, stroke_w=0.6, stroke_rgb=tsotsis_border)
-                c.saveState()
-                c.setFillColorRGB(1, 1, 1)
-                c.setFont(font_bld, 8.8)
-                c.drawRightString(tot_box_x + lbl_w - 8, y - 13.5, t_lbl)
-                c.restoreState()
-                c.saveState()
-                c.setFillColorRGB(*tsotsis_green)
-                c.setFont(font_bld, 9.2)
-                c.drawRightString(tot_box_x + lbl_w + val_w - 6, y - 13.5, t_val)
-                c.restoreState()
-            else:
-                draw_box(tot_box_x, y, lbl_w, 19, fill_rgb=tsotsis_light_green, stroke_w=0.6, stroke_rgb=tsotsis_border)
-                draw_box(tot_box_x + lbl_w, y, val_w, 19, stroke_w=0.6, stroke_rgb=tsotsis_border)
-                c.setFont(font_reg, 8.5)
-                c.drawRightString(tot_box_x + lbl_w - 8, y - 13, t_lbl)
-                c.drawRightString(tot_box_x + lbl_w + val_w - 6, y - 13, t_val)
-            y -= (20 if is_final else 19)
     else:
         tot_rows = [
             ("Συνολική καθαρή αξία:" if not is_english else "Total Net Value:", f"{total_net:,.2f} €", False),
             (f"Φ.Π.Α. {vat_pct_int}%:" if not is_english else f"VAT {vat_pct_int}%:", f"{total_vat:,.2f} €", False),
             ("Συνολική αξία σε ευρώ:" if not is_english else "Total Value in Euro:", f"{total_gross:,.2f} €", True),
         ]
-        lbl_w = sum(col_widths[:-1])
-        val_w = col_widths[-1]
-        for t_lbl, t_val, is_bold in tot_rows:
-            draw_box(45, y, lbl_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
-            draw_box(45 + lbl_w, y, val_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
-            c.setFont(font_bld if is_bold else font_reg, 8.8)
-            c.drawRightString(45 + lbl_w - 8, y - 13, t_lbl)
-            c.drawRightString(45 + lbl_w + val_w - 5, y - 13, t_val)
-            y -= 19
 
-    y -= 18
+    lbl_w = sum(col_widths[:-1])
+    val_w = col_widths[-1]
+    for t_lbl, t_val, is_bold in tot_rows:
+        draw_box(45, y, lbl_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+        draw_box(45 + lbl_w, y, val_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+        c.setFont(font_bld if is_bold else font_reg, 8.8)
+        c.drawRightString(45 + lbl_w - 8, y - 13, t_lbl)
+        c.drawRightString(45 + lbl_w + val_w - 5, y - 13, t_val)
+        y -= 19
 
-    # ================= 4. ΟΡΟΙ, ΔΗΛΩΣΕΙΣ & ΣΦΡΑΓΙΔΑ-ΥΠΟΓΡΑΦΗ =================
+    y -= 10
+
     if mode == "table_tsotsis":
-        left_w = 310
-        rx = width - 45 - 180
-        right_w = 180
+        left_w = 325
+        right_w = width - 90 - left_w
+        box_h = 105
+        draw_box(45, y, left_w, box_h)
+        draw_box(45 + left_w, y, right_w, box_h)
 
-        c.setFont(font_bld, 8.8)
-        c.drawString(48, y - 10, "ΟΡΟΙ ΠΡΟΣΦΟΡΑΣ" if not is_english else "OFFER TERMS")
-
-        c.saveState()
-        c.setFillColorRGB(*tsotsis_green)
         c.setFont(font_bld, 8.5)
-        c.drawString(48, y - 24, "Ισχύς προσφοράς:")
-        c.drawString(48, y - 37, "Τρόπος πληρωμής:")
-        c.drawString(48, y - 50, "Παράδοση:")
-        c.restoreState()
+        c.drawString(52, y - 14, "ΟΡΟΙ ΠΡΟΣΦΟΡΑΣ" if not is_english else "OFFER TERMS")
+        c.setFont(font_reg, 8.0)
+        c.drawString(52, y - 28, "Ισχύς προσφοράς: ____________________")
+        c.drawString(52, y - 41, "Τρόπος πληρωμής: ____________________")
+        c.drawString(52, y - 54, "Παράδοση: ____________________")
 
-        c.setFont(font_reg, 8.5)
-        c.drawString(124, y - 24, "____________________")
-        c.drawString(126, y - 37, "____________________")
-        c.drawString(96, y - 50, "____________________")
-
-        note_style = ParagraphStyle(name='TsotsisNote', fontName=font_reg, fontSize=7.3, leading=9.8)
+        note_style = ParagraphStyle(name='TsotsisNote', fontName=font_reg, fontSize=7.2, leading=9.5)
         note_p = Paragraph(
             "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, "
             "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.",
             note_style
         )
-        note_p.wrap(left_w, 50)
-        note_p.drawOn(c, 48, y - 84)
+        note_p.wrap(left_w - 14, 50)
+        note_p.drawOn(c, 52, y - 96)
 
-        # Δεξιά: ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ με πράσινη διαχωριστική γραμμή
-        c.setFont(font_bld, 8.2)
-        c.drawCentredString(rx + right_w / 2.0, y - 10, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
-
-        c.saveState()
-        c.setStrokeColorRGB(*tsotsis_green)
-        c.setLineWidth(1.0)
-        c.line(rx + 8, y - 32, rx + right_w - 8, y - 32)
-        c.restoreState()
-
+        rx = 45 + left_w
+        c.setFont(font_bld, 8.0)
+        c.drawCentredString(rx + right_w / 2.0, y - 13, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
         if p_sig and os.path.exists(p_sig):
-            c.drawImage(p_sig, rx + 12, y - 98, width=right_w - 24, height=62, preserveAspectRatio=True, mask='auto')
+            c.drawImage(p_sig, rx + 12, y - 98, width=right_w - 24, height=78, preserveAspectRatio=True, mask='auto')
         else:
-            c.saveState()
-            c.setFillColorRGB(*tsotsis_green)
-            c.setFont(font_bld, 8.0)
-            c.drawCentredString(rx + right_w / 2.0, y - 43, "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
-            c.restoreState()
-            c.setFont(font_reg, 7.2)
-            c.drawCentredString(rx + right_w / 2.0, y - 54, "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ")
-            c.drawCentredString(rx + right_w / 2.0, y - 64, "ΘΕΡΜΑΝΣΗ")
-            c.drawCentredString(rx + right_w / 2.0, y - 74, "ΑΦΜ 069924120 - ΔΟΥ ΕΔΕΣΣΑΣ")
-            c.drawCentredString(rx + right_w / 2.0, y - 84, "ΤΗΛ. 2381031203 - ΚΙΝ. 6974096873")
+            c.setFont(font_bld, 7.5)
+            c.drawCentredString(rx + right_w / 2.0, y - 34, "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
+            c.setFont(font_reg, 7.0)
+            c.drawCentredString(rx + right_w / 2.0, y - 46, "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ")
+            c.drawCentredString(rx + right_w / 2.0, y - 57, "ΘΕΡΜΑΝΣΗ")
+            c.drawCentredString(rx + right_w / 2.0, y - 68, "ΑΦΜ 069924120 - ΔΟΥ ΕΔΕΣΣΑΣ")
+            c.drawCentredString(rx + right_w / 2.0, y - 79, "ΤΗΛ. 2381031203 - ΚΙΝ. 6974096873")
     else:
         has_tractor = any(it.get("cat") == "Τρακτέρ" for it in cart_items)
         c.setFont(font_reg, 7.8)
