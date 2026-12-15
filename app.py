@@ -727,25 +727,31 @@ PARTNER_ASSETS_CONFIG = {
         "accent_rgb": (0.35, 0.42, 0.55),
         "outline_style": "double_line"
     },
-    "Τσότσης Π. Χρυσάνθη": {
+        "Τσότση Π. Χρυσάνθη": {
         "slug": "tsotsis",
-        "pdf_prefix": "Tsotsis",
+        "pdf_prefix": "Tsotsi",
         "template_mode": "table_tsotsis",
-        "header_title": "ΤΣΟΤΣΗΣ Π. ΧΡΥΣΑΝΘΗ",
+        "logo_candidates": [
+            "Tsotsi_logo.png", "Tsotsi_logo.jpg", "Tsotsi_logo.jpeg",
+            "Tsotsis_logo.png", "Tsotsis_logo.jpg", "Tsotsis_logo.jpeg",
+            "Τσοτση_logo.png", "Τσωτση_logo.png",
+        ],
+        "sig_candidates": [
+            "Tsotsi_sig.png", "Tsotsi_sig.jpg", "Tsotsi_sig.jpeg",
+            "Tsotsis_sig.png", "Tsotsis_sig.jpg", "Tsotsis_sig.jpeg",
+            "Τσοτση_σφραγιδα.png", "Τσοτση_σφραγιδα.jpg",
+            "Τσωτση_σφραγιδα.png", "Τσωτση_σφραγιδα.jpg",
+        ],
+        "header_title": "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ",
         "header_subtitle": "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ - ΘΕΡΜΑΝΣΗ",
-        "address_line": "Τ.Κ. 580 02 - Δ.Δ. Αρνίσσης - Δήμος Έδεσσας",
-        "afm_doy": "069924120 / ΕΔΕΣΣΑΣ",
-        "phones": "2381031203 / 6974096873",
-        "city": "ΑΡΝΙΣΣΑ",
+        "address_line": "ΕΔΕΣΣΑ",
+        "afm_doy": "069924120 - Δ.Ο.Υ. ΕΔΕΣΣΑΣ",
+        "phones": "ΤΗΛ. 2381031203 - ΚΙΝ. 6974096873",
+        "city": "ΕΔΕΣΣΑ",
         "doc_type_gr": "ΠΡΟΣΦΟΡΑ",
         "doc_type_en": "OFFER",
-        "logo_candidates": ["tsotsis_logo.png", "tsotsis_logo.jpg", "tsotsis logo.png"],
-        "sig_candidates": ["tsotsis_sig.png", "tsotsis_sig.jpg", "tsotsis_ypografh.png", "tsotsis_ypografh.jpg"],
-        "footer_gr": "Τσότσης Π. Χρυσάνθη — Δ.Δ. Αρνίσσης 580 02, Έδεσσα | ΑΦΜ: 069924120",
-        "footer_en": "Chrysanthi P. Tsotsi — Arnissa 580 02, Edessa | VAT: 069924120",
-        "color_rgb": (0.08, 0.32, 0.55),
-        "accent_rgb": (0.15, 0.48, 0.72),
-        "outline_style": "left_bar"
+        "footer_gr": "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ  |  ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ - ΘΕΡΜΑΝΣΗ  |  ΑΦΜ: 069924120 - ΔΟΥ ΕΔΕΣΣΑΣ  |  ΤΗΛ. 2381031203",
+        "footer_en": "TSOTSI P. CHRYSANTHI  |  IRRIGATION - PLUMBING - HEATING  |  VAT: 069924120  |  TEL. 2381031203",
     },
     "Κουτζιάρης Γεώργιος & Υιοί Ο.Ε.": {
         "slug": "koutziaris",
@@ -1847,11 +1853,19 @@ def _generate_tabular_partner_pdf(
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
 
-    # Χρώματα ειδικά για την πράσινη προσφορά Τσώτση (όπως στην εικόνα)
-    TSOTSIS_GREEN = colors.HexColor("#0b6143")       # Σκούρο κυπαρισσί/πράσινο
-    TSOTSIS_LIGHT = colors.HexColor("#e2eee9")       # Απαλό πράσινο γέμισμα κελιών
-    TSOTSIS_LIGHT_ALT = colors.HexColor("#edf5f2")   # Ακόμα πιο απαλό πράσινο
-    TSOTSIS_BORDER = colors.HexColor("#b5c9c1")      # Διακριτικό γκρι-πράσινο περίγραμμα
+    # Χρώματα ανά συνεργάτη
+    TSOTSIS_GREEN = colors.HexColor("#0b6143")
+    TSOTSIS_LIGHT = colors.HexColor("#e2eee9")
+    TSOTSIS_LIGHT_ALT = colors.HexColor("#edf5f2")
+    TSOTSIS_BORDER = colors.HexColor("#b5c9c1")
+
+    KOUTZ_DARK = colors.HexColor("#1f2937")
+    KOUTZ_ORANGE = colors.HexColor("#d9531e")
+    KOUTZ_BG = colors.HexColor("#fff7ed")
+
+    TARA_NAVY = colors.HexColor("#1e293b")
+    TARA_SLATE = colors.HexColor("#475569")
+    TARA_BG = colors.HexColor("#f1f5f9")
 
     def draw_box(x, y_top, w, h, fill_rgb=None, stroke_w=0.8, fill_color=None, stroke_color=None):
         c.saveState()
@@ -1870,10 +1884,13 @@ def _generate_tabular_partner_pdf(
             c.rect(x, y_top - h, w, h, stroke=1, fill=0)
         c.restoreState()
 
+    afm_doy_client = f"{client_data.get('afm', '')} / {client_data.get('doy', '')}".strip(" /")
     y = height - 38
 
+    # ==========================================================================
+    # 1. ΤΣΩΤΣΗΣ (Πράσινο Banner Κορυφής + 6στήλος Πίνακας)
+    # ==========================================================================
     if mode == "table_tsotsis":
-        # 1. Πράσινο Banner Κορυφής
         banner_h = 46
         c.saveState()
         c.setFillColor(TSOTSIS_GREEN)
@@ -1895,7 +1912,6 @@ def _generate_tabular_partner_pdf(
         c.restoreState()
         y -= (banner_h + 14)
 
-        # 2. Στοιχεία Επιχείρησης (πράσινες ετικέτες, καθαρό κείμενο)
         info_rows = [
             ("Διεύθυνση" if not is_english else "Address", p_cfg["address_line"]),
             ("Α.Φ.Μ. / Δ.Ο.Υ." if not is_english else "VAT / Tax Office", p_cfg["afm_doy"]),
@@ -1913,19 +1929,16 @@ def _generate_tabular_partner_pdf(
             y -= 15
         y -= 18
 
-        # 3. Τίτλος "ΠΡΟΣΦΟΡΑ" (αριστερά) + Ημερομηνία/Τόπος/Αρ. προσφοράς (δεξιά) + πράσινη γραμμή
         c.saveState()
         c.setFillColor(TSOTSIS_GREEN)
         c.setFont(font_bld, 16)
         c.drawString(52, y - 22, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
 
         c.setFillColor(colors.HexColor("#1a1a1a"))
-        c.setFont(font_bld, 8.5)
         lbl_date = "Ημερομηνία: " if not is_english else "Date: "
         lbl_place = "Τόπος: " if not is_english else "Place: "
         lbl_num = "Αρ. προσφοράς: " if not is_english else "Offer No.: "
 
-        # Δεξιά στοίχιση στοιχείων προσφοράς
         r_edge = width - 50
         c.setFont(font_reg, 8.5)
         c.drawRightString(r_edge, y - 6, offer_date.strftime('%d/%m/%Y'))
@@ -1945,18 +1958,16 @@ def _generate_tabular_partner_pdf(
         c.setFont(font_bld, 8.5)
         c.drawRightString(r_edge - w_n, y - 30, lbl_num)
 
-        # Σκούρα πράσινη οριζόντια γραμμή κάτω από το ΠΡΟΣΦΟΡΑ
         c.setStrokeColor(TSOTSIS_GREEN)
         c.setLineWidth(1.4)
         c.line(45, y - 37, width - 45, y - 37)
         c.restoreState()
         y -= 52
 
-        # 4. Πίνακας Στοιχείων Πελάτη (απαλό πράσινο αριστερά, λευκό δεξιά)
         c_rows = [
             ("Προς:" if not is_english else "To:", client_data.get("name", "")),
             ("Διεύθυνση:" if not is_english else "Address:", client_data.get("address", "")),
-            ("Α.Φ.Μ. / Δ.Ο.Υ.:" if not is_english else "VAT / Tax Office:", f"{client_data.get('afm', '')} / {client_data.get('doy', '')}".strip(" /")),
+            ("Α.Φ.Μ. / Δ.Ο.Υ.:" if not is_english else "VAT / Tax Office:", afm_doy_client),
             ("Τηλέφωνο:" if not is_english else "Phone:", client_data.get("mobile", "")),
         ]
         for lbl, val in c_rows:
@@ -1973,94 +1984,144 @@ def _generate_tabular_partner_pdf(
             y -= 19
         y -= 16
 
+    # ==========================================================================
+    # 2. ΚΟΥΤΖΙΑΡΗΣ (Κεντρικό Συμμετρικό Header + Πορτοκαλί Kubota + Δίπλα-δίπλα Κάρτες)
+    # ==========================================================================
     elif mode == "table_koutziaris":
         if p_logo and os.path.exists(p_logo):
-            c.drawImage(p_logo, 45, y - 56, width=56, height=56, preserveAspectRatio=True, mask='auto')
+            c.drawImage(p_logo, 45, y - 54, width=65, height=54, preserveAspectRatio=True, mask='auto')
         kubota_logo = None
         for cand in p_cfg.get("kubota_logo_candidates", []):
             kubota_logo = find_asset_file(cand)
             if kubota_logo:
                 break
         if kubota_logo:
-            c.drawImage(kubota_logo, 106, y - 56, width=56, height=56, preserveAspectRatio=True, mask='auto')
+            c.drawImage(kubota_logo, width - 105, y - 54, width=60, height=54, preserveAspectRatio=True, mask='auto')
 
-        x_hdr = 170 if (p_logo or kubota_logo) else 45
-        c.setFont(font_bld, 12.5)
-        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
-        c.setFont(font_bld, 8.0)
-        c.drawString(x_hdr, y - 24, p_cfg["header_subtitle"])
+        c.saveState()
+        c.setFillColor(KOUTZ_DARK)
+        c.setFont(font_bld, 13)
+        c.drawCentredString(width / 2.0, y - 14, p_cfg["header_title"])
+        c.setFillColor(KOUTZ_ORANGE)
+        c.setFont(font_bld, 8.2)
+        c.drawCentredString(width / 2.0, y - 27, p_cfg["header_subtitle"])
+        c.setFillColor(colors.HexColor("#333333"))
         c.setFont(font_reg, 8.0)
-        c.drawString(x_hdr, y - 36, f"{p_cfg['address_line']} | Α.Φ.Μ.: {p_cfg['afm_doy']}")
-        c.drawString(x_hdr, y - 48, seller_data.get("phone") or p_cfg["phones"])
-        y -= 64
+        c.drawCentredString(width / 2.0, y - 39, f"{p_cfg['address_line']}  |  Α.Φ.Μ.: {p_cfg['afm_doy']}")
+        c.drawCentredString(width / 2.0, y - 50, seller_data.get("phone") or p_cfg["phones"])
 
-        half_w = (width - 90) / 2.0
-        draw_box(45, y, half_w, 20)
-        draw_box(45 + half_w, y, half_w, 20)
-        c.setFont(font_bld, 9)
-        c.drawString(52, y - 13.5, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-        c.drawString(52 + half_w, y - 13.5, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
-        y -= 24
+        c.setStrokeColor(KOUTZ_ORANGE)
+        c.setLineWidth(2.0)
+        c.line(45, y - 60, width - 45, y - 60)
+        c.restoreState()
+        y -= 72
 
-        draw_box(45, y, width - 90, 24, fill_rgb=(0.93, 0.96, 0.93))
-        c.setFont(font_bld, 12.5)
-        c.drawCentredString(width / 2.0, y - 16.5, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
-        y -= 28
+        # Δίπλα-δίπλα κάρτες: Αριστερά Πελάτης (62%), Δεξιά Στοιχεία Εγγράφου (36%)
+        left_w = 310
+        right_w = (width - 90) - left_w - 10
+        card_h = 64
 
-        draw_box(45, y, half_w + 45, 36)
-        draw_box(45 + half_w + 45, y, half_w - 45, 36)
+        c.saveState()
+        c.setFillColor(KOUTZ_BG)
+        c.setStrokeColor(KOUTZ_ORANGE)
+        c.setLineWidth(0.9)
+        c.roundRect(45, y - card_h, left_w, card_h, 5, stroke=1, fill=1)
+
+        c.setFillColor(colors.white)
+        c.setStrokeColor(KOUTZ_DARK)
+        c.roundRect(45 + left_w + 10, y - card_h, right_w, card_h, 5, stroke=1, fill=1)
+
+        # Αριστερή κάρτα (Πελάτης)
+        c.setFillColor(KOUTZ_ORANGE)
+        c.setFont(font_bld, 8.5)
+        c.drawString(53, y - 13, "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ" if not is_english else "CUSTOMER DETAILS")
+        c.setFillColor(colors.black)
         c.setFont(font_bld, 8.8)
-        c.drawString(50, y - 13, f"{'Επωνυμία' if not is_english else 'Customer'}: {client_data.get('name', '')}")
-        c.setFont(font_reg, 8.5)
-        c.drawString(50, y - 27, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data.get('address', '')}")
-        c.drawString(50 + half_w + 45, y - 13, f"{'Α.Φ.Μ.' if not is_english else 'VAT'}: {client_data.get('afm', '')}")
-        c.drawString(50 + half_w + 45, y - 27, f"{'ΔΟΥ' if not is_english else 'Tax Office'}: {client_data.get('doy', '')}")
-        y -= 44
+        c.drawString(53, y - 26, client_data.get("name", ""))
+        c.setFont(font_reg, 8.2)
+        c.drawString(53, y - 38, f"{'Δ/νση' if not is_english else 'Addr.'}: {client_data.get('address', '')}")
+        c.drawString(53, y - 50, f"{'ΑΦΜ / ΔΟΥ' if not is_english else 'VAT / Tax'}: {afm_doy_client}   |   {'Τηλ.' if not is_english else 'Tel.'}: {client_data.get('mobile', '')}")
 
+        # Δεξιά κάρτα (Προτιμολόγιο)
+        rx = 45 + left_w + 18
+        c.setFillColor(KOUTZ_DARK)
+        c.setFont(font_bld, 11)
+        c.drawString(rx, y - 16, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        c.setFont(font_reg, 8.3)
+        c.drawString(rx, y - 32, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.drawString(rx, y - 45, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
+        c.restoreState()
+        y -= (card_h + 16)
+
+    # ==========================================================================
+    # 3. ΤΑΡΑΛΙΔΗΣ (Ατσάλινο Navy-Slate Header + Στρογγυλεμένο Πλαίσιο + Zebra Rows)
+    # ==========================================================================
     else:
         if p_logo and os.path.exists(p_logo):
             c.drawImage(p_logo, 45, y - 52, width=85, height=52, preserveAspectRatio=True, mask='auto')
             x_hdr = 138
         else:
             x_hdr = 45
-        c.setFont(font_bld, 13)
-        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
-        c.setFont(font_bld, 9.0)
-        c.drawString(x_hdr, y - 25, p_cfg["header_subtitle"])
-        c.setFont(font_reg, 8.5)
-        c.drawString(x_hdr, y - 37, p_cfg["address_line"])
-        c.drawString(x_hdr, y - 49, f"{seller_data.get('phone') or p_cfg['phones']}  |  Α.Φ.Μ. {p_cfg['afm_doy']}")
-        y -= 58
 
-        draw_box(45, y, width - 90, 24, fill_rgb=(0.94, 0.95, 0.97))
-        c.setFont(font_bld, 12.5)
-        c.drawCentredString(width / 2.0, y - 16.5, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
-        y -= 24
-
-        half_w = (width - 90) / 2.0
-        draw_box(45, y, half_w, 20)
-        draw_box(45 + half_w, y, half_w, 20)
-        c.setFont(font_bld, 9)
-        c.drawString(52, y - 13.5, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-        c.drawString(52 + half_w, y - 13.5, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
-        y -= 24
-
-        draw_box(45, y, half_w + 45, 36)
-        draw_box(45 + half_w + 45, y, half_w - 45, 36)
+        c.saveState()
+        c.setFillColor(TARA_NAVY)
+        c.setFont(font_bld, 13.5)
+        c.drawString(x_hdr, y - 14, p_cfg["header_title"])
+        c.setFillColor(TARA_SLATE)
         c.setFont(font_bld, 8.8)
-        c.drawString(50, y - 13, f"{'Επωνυμία' if not is_english else 'Customer'}: {client_data.get('name', '')}")
-        c.setFont(font_reg, 8.5)
-        c.drawString(50, y - 27, f"{'Διεύθυνση' if not is_english else 'Address'}: {client_data.get('address', '')}")
-        c.drawString(50 + half_w + 45, y - 13, f"{'Α.Φ.Μ.' if not is_english else 'VAT'}: {client_data.get('afm', '')}")
-        c.drawString(50 + half_w + 45, y - 27, f"{'ΔΟΥ' if not is_english else 'Tax Office'}: {client_data.get('doy', '')}")
-        y -= 44
+        c.drawString(x_hdr, y - 27, p_cfg["header_subtitle"])
+        c.setFillColor(colors.HexColor("#222222"))
+        c.setFont(font_reg, 8.2)
+        c.drawString(x_hdr, y - 39, p_cfg["address_line"])
+        c.drawString(x_hdr, y - 50, f"{seller_data.get('phone') or p_cfg['phones']}  |  Α.Φ.Μ. {p_cfg['afm_doy']}")
 
+        # Δεξιά: Σκουρόχρωμο κουτί τίτλου εγγράφου & ημερομηνίας
+        badge_w = 155
+        badge_h = 52
+        bx = width - 45 - badge_w
+        c.setFillColor(TARA_NAVY)
+        c.rect(bx, y - badge_h, badge_w, badge_h, stroke=0, fill=1)
+        c.setFillColor(colors.white)
+        c.setFont(font_bld, 11.5)
+        c.drawCentredString(bx + badge_w / 2.0, y - 18, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        c.setFont(font_reg, 8.3)
+        c.drawCentredString(bx + badge_w / 2.0, y - 32, f"{'Ημ/νία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.drawCentredString(bx + badge_w / 2.0, y - 44, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
+        c.restoreState()
+        y -= 64
+
+        # Πλαίσιο πελάτη με αριστερή navy μπάρα
+        c_box_h = 46
+        c.saveState()
+        c.setFillColor(TARA_BG)
+        c.rect(45, y - c_box_h, width - 90, c_box_h, stroke=0, fill=1)
+        c.setFillColor(TARA_NAVY)
+        c.rect(45, y - c_box_h, 4, c_box_h, stroke=0, fill=1)
+        c.setFillColor(colors.black)
+        c.setFont(font_bld, 9.0)
+        c.drawString(56, y - 14, f"{'ΕΠΩΝΥΜΙΑ / ΠΕΛΑΤΗΣ' if not is_english else 'CUSTOMER'}: {client_data.get('name', '')}")
+        c.setFont(font_reg, 8.4)
+        c.drawString(56, y - 27, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data.get('address', '')}")
+        c.drawString(56, y - 40, f"{'Α.Φ.Μ. / Δ.Ο.Υ.' if not is_english else 'VAT / TAX OFFICE'}: {afm_doy_client}     |     {'ΤΗΛ.' if not is_english else 'TEL.'}: {client_data.get('mobile', '')}")
+        c.restoreState()
+        y -= (c_box_h + 14)
+
+    # ==========================================================================
+    # ΣΤΗΛΕΣ ΠΙΝΑΚΑ ΑΝΑ ΠΡΟΤΥΠΟ
+    # ==========================================================================
     if mode == "table_tsotsis":
         col_widths = [28, 224, 38, 62, 76, 77]
         headers = (
             ["Α/Α", "ΠΕΡΙΓΡΑΦΗ ΕΙΔΟΥΣ", "Μ/Μ", "ΠΟΣΟΤΗΤΑ", "ΤΙΜΗ ΜΟΝΑΔΑΣ €", "ΚΑΘΑΡΗ ΑΞΙΑ €"]
             if not is_english else
             ["No.", "ITEM DESCRIPTION", "Unit", "QTY", "UNIT PRICE €", "NET VALUE €"]
+        )
+    elif mode == "table_koutziaris":
+        col_widths = [30, 232, 36, 52, 75, 80]
+        headers = (
+            ["Α/Α", "ΕΙΔΟΣ / ΤΕΧΝΙΚΗ ΠΕΡΙΓΡΑΦΗ", "Μ/Μ", "ΠΟΣ.", "ΤΙΜΗ ΜΟΝ. €", "ΑΞΙΑ ΕΥΡΩ"]
+            if not is_english else
+            ["No.", "ITEM / DESCRIPTION", "Unit", "QTY", "UNIT PRICE €", "VALUE €"]
         )
     else:
         col_widths = [28, 312, 36, 54, 75]
@@ -2080,10 +2141,20 @@ def _generate_tabular_partner_pdf(
                 c.setFont(font_bld, 7.6)
                 c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
                 c.restoreState()
-            else:
-                draw_box(x_cur, curr_y, w_c, 22, fill_rgb=(0.90, 0.92, 0.94))
+            elif mode == "table_koutziaris":
+                draw_box(x_cur, curr_y, w_c, 22, fill_color=KOUTZ_DARK, stroke_color=KOUTZ_DARK, stroke_w=0.6)
+                c.saveState()
+                c.setFillColor(colors.white)
                 c.setFont(font_bld, 7.6)
                 c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
+                c.restoreState()
+            else:
+                draw_box(x_cur, curr_y, w_c, 22, fill_color=TARA_NAVY, stroke_color=TARA_NAVY, stroke_w=0.6)
+                c.saveState()
+                c.setFillColor(colors.white)
+                c.setFont(font_bld, 7.6)
+                c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
+                c.restoreState()
             x_cur += w_c
         return curr_y - 22
 
@@ -2122,8 +2193,12 @@ def _generate_tabular_partner_pdf(
         for w_c in col_widths:
             if mode == "table_tsotsis":
                 draw_box(x_cur, y, w_c, row_h, fill_color=colors.white, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+            elif mode == "table_koutziaris":
+                row_bg = KOUTZ_BG if idx % 2 == 0 else colors.white
+                draw_box(x_cur, y, w_c, row_h, fill_color=row_bg, stroke_color=colors.HexColor("#cbd5e1"), stroke_w=0.5)
             else:
-                draw_box(x_cur, y, w_c, row_h)
+                row_bg = TARA_BG if idx % 2 == 0 else colors.white
+                draw_box(x_cur, y, w_c, row_h, fill_color=row_bg, stroke_color=colors.HexColor("#94a3b8"), stroke_w=0.6)
             x_cur += w_c
 
         c.setFont(font_reg, 8.5)
@@ -2135,7 +2210,7 @@ def _generate_tabular_partner_pdf(
         x_qty = x_mm + col_widths[2]
         c.drawCentredString(x_qty + col_widths[3] / 2.0, y - 16, str(qty))
 
-        if mode == "table_tsotsis":
+        if mode in ("table_tsotsis", "table_koutziaris"):
             x_up = x_qty + col_widths[3]
             c.drawRightString(x_up + col_widths[4] - 6, y - 16, f"{unit_p:,.2f} €")
             x_net = x_up + col_widths[4]
@@ -2161,7 +2236,6 @@ def _generate_tabular_partner_pdf(
             (f"Φ.Π.Α. {vat_pct_int}%" if not is_english else f"VAT {vat_pct_int}%", f"{total_vat:,.2f} €", False),
             ("Συνολικό ποσό προσφοράς" if not is_english else "Total Offer Amount", f"{total_gross:,.2f} €", True),
         ]
-        # Πίνακας συνόλων δεξιά, ακριβώς όπως στην εικόνα
         tot_lbl_w = 165
         tot_val_w = 95
         tot_x = width - 45 - (tot_lbl_w + tot_val_w)
@@ -2188,6 +2262,29 @@ def _generate_tabular_partner_pdf(
                 c.drawRightString(tot_x + tot_lbl_w + tot_val_w - 8, y - 13, t_val)
                 c.restoreState()
             y -= 20 if is_final else 19
+
+    elif mode == "table_koutziaris":
+        y -= 10
+        tot_rows = [
+            ("ΚΑΘΑΡΗ ΑΞΙΑ:" if not is_english else "NET VALUE:", f"{total_net:,.2f} €", False),
+            (f"Φ.Π.Α. {vat_pct_int}%:" if not is_english else f"VAT {vat_pct_int}%:", f"{total_vat:,.2f} €", False),
+            ("ΓΕΝΙΚΟ ΣΥΝΟΛΟ:" if not is_english else "GRAND TOTAL:", f"{total_gross:,.2f} €", True),
+        ]
+        tot_lbl_w = 155
+        tot_val_w = 95
+        tot_x = width - 45 - (tot_lbl_w + tot_val_w)
+        for t_lbl, t_val, is_final in tot_rows:
+            bg = KOUTZ_ORANGE if is_final else KOUTZ_BG
+            draw_box(tot_x, y, tot_lbl_w, 20, fill_color=bg, stroke_color=KOUTZ_ORANGE, stroke_w=0.7)
+            draw_box(tot_x + tot_lbl_w, y, tot_val_w, 20, fill_color=bg if is_final else colors.white, stroke_color=KOUTZ_ORANGE, stroke_w=0.7)
+            c.saveState()
+            c.setFillColor(colors.white if is_final else colors.black)
+            c.setFont(font_bld if is_final else font_reg, 8.8)
+            c.drawRightString(tot_x + tot_lbl_w - 8, y - 13.5, t_lbl)
+            c.drawRightString(tot_x + tot_lbl_w + tot_val_w - 8, y - 13.5, t_val)
+            c.restoreState()
+            y -= 20
+
     else:
         tot_rows = [
             ("Συνολική καθαρή αξία:" if not is_english else "Total Net Value:", f"{total_net:,.2f} €", False),
@@ -2197,17 +2294,19 @@ def _generate_tabular_partner_pdf(
         lbl_w = sum(col_widths[:-1])
         val_w = col_widths[-1]
         for t_lbl, t_val, is_bold in tot_rows:
-            draw_box(45, y, lbl_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
-            draw_box(45 + lbl_w, y, val_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+            draw_box(45, y, lbl_w, 19, fill_color=TARA_NAVY if is_bold else TARA_BG, stroke_color=TARA_NAVY, stroke_w=0.6)
+            draw_box(45 + lbl_w, y, val_w, 19, fill_color=TARA_NAVY if is_bold else colors.white, stroke_color=TARA_NAVY, stroke_w=0.6)
+            c.saveState()
+            c.setFillColor(colors.white if is_bold else colors.black)
             c.setFont(font_bld if is_bold else font_reg, 8.8)
             c.drawRightString(45 + lbl_w - 8, y - 13, t_lbl)
             c.drawRightString(45 + lbl_w + val_w - 5, y - 13, t_val)
+            c.restoreState()
             y -= 19
 
     y -= 22
 
     if mode == "table_tsotsis":
-        # Αριστερά: Όροι Προσφοράς (χωρίς εξωτερικό μαύρο κουτί, με πράσινους τίτλους όπως στην εικόνα)
         left_w = 305
         c.saveState()
         c.setFillColor(colors.HexColor("#1a1a1a"))
@@ -2242,7 +2341,6 @@ def _generate_tabular_partner_pdf(
         note_p.wrap(left_w, 50)
         note_p.drawOn(c, 48, y - 82)
 
-        # Δεξιά: Σφραγίδα - Υπογραφή με πράσινη διαχωριστική γραμμή
         sig_w = 195
         rx = width - 45 - sig_w
         c.saveState()
@@ -2261,7 +2359,7 @@ def _generate_tabular_partner_pdf(
             c.saveState()
             c.setFillColor(TSOTSIS_GREEN)
             c.setFont(font_bld, 7.8)
-            c.drawCentredString(rx + sig_w / 2.0, y - 47, "ΤΣΩΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
+            c.drawCentredString(rx + sig_w / 2.0, y - 47, "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
             c.setFillColor(colors.HexColor("#1a1a1a"))
             c.setFont(font_reg, 7.0)
             c.drawCentredString(rx + sig_w / 2.0, y - 57, "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ")
@@ -2280,7 +2378,7 @@ def _generate_tabular_partner_pdf(
         else:
             y -= 8
 
-        sig_x = width - 255
+        sig_x = 45 if mode == "table_koutziaris" else (width - 255)
         c.setFont(font_bld, 8.5)
         c.drawCentredString(sig_x + 105, y - 12, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
         if p_sig and os.path.exists(p_sig):
@@ -2297,8 +2395,9 @@ def _generate_tabular_partner_pdf(
     with open(pdf_filename, "rb") as f:
         return f.read()
 
+
 # ==============================================================================
-# ΔΗΜΙΟΥΡΓΙΑ PDF
+# ΔΗΜΙΟΥΡΓΙΑ PDF (ΔΙΑΦΟΡΕΤΙΚΗ ΑΡΧΙΤΕΚΤΟΝΙΚΗ ΑΝΑ ΕΤΑΙΡΕΙΑ)
 # ==============================================================================
 def generate_pdf_bytes(
     client_data,
@@ -2330,8 +2429,9 @@ def generate_pdf_bytes(
     pdf_filename = f"Prosfora_{prefix}_{offer_date.strftime('%Y%m%d')}.pdf"
     if is_thessaloniki and p_cfg and p_cfg.get("template_mode", "").startswith("table_"):
         return _generate_tabular_partner_pdf(
-        pdf_filename, p_cfg, client_data, seller_data, cart_items, is_english, offer_date, partner_assets, vat_rate
+            pdf_filename, p_cfg, client_data, seller_data, cart_items, is_english, offer_date, partner_assets, vat_rate
         )
+
     c = canvas.Canvas(pdf_filename, pagesize=A4)
     width, height = A4
     font_reg, font_bld = get_company_fonts(company)
@@ -2348,112 +2448,39 @@ def generate_pdf_bytes(
                 return p
         return None
 
-    def draw_company_divider(x1, y_pos, x2):
-        c.saveState()
-        if is_thessaloniki and p_cfg:
-            r, g, b = p_cfg["color_rgb"]
-            ar, ag, ab = p_cfg["accent_rgb"]
-            style_mode = p_cfg["outline_style"]
-            if style_mode == "left_bar":
-                c.setStrokeColorRGB(r, g, b)
-                c.setLineWidth(1.0)
-                c.line(x1, y_pos, x2, y_pos)
-            elif style_mode == "dashed_box":
-                c.setStrokeColorRGB(r, g, b)
-                c.setLineWidth(0.9)
-                c.setDash(4, 3)
-                c.line(x1, y_pos, x2, y_pos)
-            else:
-                c.setStrokeColorRGB(r, g, b)
-                c.setLineWidth(1.1)
-                c.line(x1, y_pos, x2, y_pos)
-                c.setStrokeColorRGB(ar, ag, ab)
-                c.setLineWidth(0.45)
-                c.line(x1, y_pos - 2.3, x2, y_pos - 2.3)
-        elif company == "Πετρόπουλος":
-            # Εταιρικό σκούρο navy-μπλε & ασημί-γκρι (Petros Petropoulos Group)
-            c.setStrokeColorRGB(0.11, 0.22, 0.36)
-            c.setLineWidth(0.8)
-            c.line(x1, y_pos, x2, y_pos)
-            c.setStrokeColorRGB(0.72, 0.76, 0.82)
-            c.setLineWidth(0.4)
-            c.line(x1, y_pos - 2.2, x2, y_pos - 2.2)
-        elif company == "Φίλης":
-            c.setStrokeColorRGB(0.08, 0.38, 0.22)
-            c.setLineWidth(1.1)
-            c.line(x1, y_pos, x2, y_pos)
-        elif company == "Σούρτζης":
-            c.setStrokeColorRGB(0.80, 0.15, 0.05)
-            c.setLineWidth(0.85)
-            c.setDash(3, 2)
-            c.line(x1, y_pos, x2, y_pos)
-        else:
-            c.setStrokeColorRGB(0.35, 0.35, 0.35)
-            c.setLineWidth(0.8)
-            c.line(x1, y_pos, x2, y_pos)
-        c.restoreState()
+    # Προσδιορισμός εικαστικού στυλ ανά εταιρεία
+    # "petropoulos": Επίσημη επιστολή με navy μπλε μπάρες & κουτί συνόλων
+    # "filis": Κυπαρισσί δίκαρτο (split header) + Πίνακας ειδών με πράσινη κεφαλίδα
+    # "sourtzis": Κόκκινο full-width banner + Ανοιχτός πίνακας με οριζόντιες γραμμές
+    # "tsiogka": Μπορντό τιμολόγιο με αριστερή στήλη στοιχείων + 5στηλος πίνακας
+    # "mimilidis": Γήινο καφέ με διακεκομμένα κουτιά + δίπλα-δίπλα στοιχεία
+    # "georgoulis": Ατσάλινο μπλε με 2x2 grid πελάτη + διπλό περίγραμμα
+    if is_thessaloniki and p_cfg:
+        layout_id = p_cfg.get("slug", "tsiogka")
+    elif company == "Φίλης":
+        layout_id = "filis"
+    elif company == "Σούρτζης":
+        layout_id = "sourtzis"
+    else:
+        layout_id = "petropoulos"
+
+    PALETTES = {
+        "petropoulos": (colors.HexColor("#1b365d"), colors.HexColor("#eef2f6")),
+        "filis":       (colors.HexColor("#14532d"), colors.HexColor("#ecfdf5")),
+        "sourtzis":    (colors.HexColor("#b91c1c"), colors.HexColor("#fef2f2")),
+        "tsiogka":     (colors.HexColor("#7f1d1d"), colors.HexColor("#fff1f2")),
+        "mimilidis":   (colors.HexColor("#6b3410"), colors.HexColor("#fdf6ec")),
+        "georgoulis":  (colors.HexColor("#1e40af"), colors.HexColor("#eff6ff")),
+    }
+    MAIN_COL, SOFT_BG = PALETTES.get(layout_id, PALETTES["petropoulos"])
 
     def draw_header_footer():
         nonlocal page_num
         if page_num == 1:
-            if is_thessaloniki and p_cfg:
-                r, g, b = p_cfg["color_rgb"]
-                ar, ag, ab = p_cfg["accent_rgb"]
-                style_mode = p_cfg["outline_style"]
-
-                if p_logo and os.path.exists(p_logo):
-                    c.drawImage(p_logo, 50, height - 80, width=165, height=44, preserveAspectRatio=True, mask='auto')
-                else:
-                    c.saveState()
-                    c.setFillColorRGB(r, g, b)
-                    c.setFont(font_bld, 13)
-                    c.drawString(50, height - 52, p_cfg["header_title"])
-                    c.setFont(font_reg, 8.2)
-                    c.setFillColorRGB(0.25, 0.25, 0.25)
-                    c.drawString(50, height - 66, p_cfg["header_subtitle"])
-                    c.restoreState()
-
-                c.setFont(font_reg, 8.5)
-                hy = height - 42
-                if company_afm:
-                    c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-                    hy -= 11
-                if seller_data['email']:
-                    c.drawRightString(width - 50, hy, f"Email: {seller_data['email']}")
-                    hy -= 11
-                if seller_data['phone']:
-                    c.drawRightString(width - 50, hy, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
-                    hy -= 11
-                c.setFont(font_bld, 9)
-                c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-
-                c.saveState()
-                if style_mode == "left_bar":
-                    c.setStrokeColorRGB(r, g, b)
-                    c.setLineWidth(2.2)
-                    c.line(50, height - 88, width - 50, height - 88)
-                elif style_mode == "dashed_box":
-                    c.setStrokeColorRGB(r, g, b)
-                    c.setLineWidth(1.2)
-                    c.setDash(6, 3)
-                    c.line(50, height - 88, width - 50, height - 88)
-                else:
-                    c.setStrokeColorRGB(r, g, b)
-                    c.setLineWidth(1.5)
-                    c.line(50, height - 86, width - 50, height - 86)
-                    c.setStrokeColorRGB(ar, ag, ab)
-                    c.setLineWidth(0.7)
-                    c.line(50, height - 89.5, width - 50, height - 89.5)
-                c.restoreState()
-
-            elif company == "Πετρόπουλος":
+            if layout_id == "petropoulos":
                 logo_path = _find_first_asset([
-                    "PETROPOULOS_GROUP_Logo_Colour-1.png",
-                    "PETROPOULOS_GROUP_Logo_Colour-1.jpg",
-                    "PETROPOULOS_GROUP_Logo_Colour-1.jpeg",
-                    "petropoulos_logo.jpeg",
-                    "petropoulos_logo.png",
-                    "logo.png"
+                    "PETROPOULOS_GROUP_Logo_Colour-1.png", "PETROPOULOS_GROUP_Logo_Colour-1.jpg",
+                    "PETROPOULOS_GROUP_Logo_Colour-1.jpeg", "petropoulos_logo.jpeg", "petropoulos_logo.png", "logo.png"
                 ])
                 if logo_path:
                     c.drawImage(logo_path, 50, height - 75, width=165, height=42, preserveAspectRatio=True, mask='auto')
@@ -2461,14 +2488,10 @@ def generate_pdf_bytes(
                     c.setFont(font_bld, 12)
                     c.drawString(50, height - 55, "ΠΕΤΡΟΣ ΠΕΤΡΟΠΟΥΛΟΣ ΑΕΒΕ")
 
-                elxis_logo = _find_first_asset([
-                    "ΕΛΞΙΣ-03.png",
-                    "ΕΛΞΙΣ-03.jpg",
-                    "elxis.png"
-                ])
+                elxis_logo = _find_first_asset(["ΕΛΞΙΣ-03.png", "ΕΛΞΙΣ-03.jpg", "elxis.png"])
                 if elxis_logo:
                     c.drawImage(elxis_logo, width - 165, height - 62, width=115, height=30, preserveAspectRatio=True, mask='auto')
-                    hy = height - 70
+                    hy = height - 72
                 else:
                     hy = height - 42
 
@@ -2479,117 +2502,164 @@ def generate_pdf_bytes(
                 c.setFont(font_bld, 9)
                 c.drawRightString(width - 50, hy - 34, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
-            elif company == "Φίλης":
-                filis_logo = _find_first_asset([
-                    "Filis_logo.jpeg",
-                    "Filis_logo.jpg",
-                    "Filis_logo.png",
-                    "filis_logo.jpeg",
-                    "filis_logo.jpg",
-                    "filis_logo.png",
-                    "logo_filis.png",
-                    "logo_filis.jpg"
-                ])
-                if filis_logo:
-                    c.drawImage(filis_logo, 50, height - 82, width=56, height=56, preserveAspectRatio=True, mask='auto')
-                else:
-                    c.saveState()
-                    c.setFillColorRGB(0.08, 0.38, 0.22)
-                    c.setFont(font_bld, 14)
-                    c.drawString(50, height - 50, "ΦΙΛΗΣ ΒΑΣΙΛΕΙΟΣ")
-                    c.setFont(font_reg, 8.5)
-                    c.setFillColorRGB(0.25, 0.25, 0.25)
-                    c.drawString(50, height - 64, "ΕΜΠΟΡΙΑ ΑΓΡΟΤΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ & ΑΝΤΑΛΛΑΚΤΙΚΩΝ")
-                    c.restoreState()
-
-                c.setFont(font_reg, 8.5)
-                hy = height - 42
-                if company_afm:
-                    c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-                    hy -= 11
-                if seller_data['email']:
-                    c.drawRightString(width - 50, hy, f"Email: {seller_data['email']}")
-                    hy -= 11
-                if seller_data['phone']:
-                    c.drawRightString(width - 50, hy, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
-                    hy -= 11
-                c.setFont(font_bld, 9)
-                c.drawRightString(width - 50, hy, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-
+            elif layout_id == "filis":
+                # Πράσινη πάνω μπάρα
                 c.saveState()
-                c.setStrokeColorRGB(0.08, 0.38, 0.22)
-                c.setLineWidth(1.5)
-                c.line(50, height - 88, width - 50, height - 88)
+                c.setFillColor(MAIN_COL)
+                c.rect(50, height - 34, width - 100, 6, stroke=0, fill=1)
                 c.restoreState()
 
-            else:  # Σούρτζης — BANNER ΠΑΝΩ ΚΑΙ ΣΤΗ ΜΕΣΗ
+                filis_logo = _find_first_asset([
+                    "Filis_logo.jpeg", "Filis_logo.jpg", "Filis_logo.png",
+                    "filis_logo.jpeg", "filis_logo.jpg", "filis_logo.png", "logo_filis.png", "logo_filis.jpg"
+                ])
+                if filis_logo:
+                    c.drawImage(filis_logo, 50, height - 92, width=54, height=54, preserveAspectRatio=True, mask='auto')
+                    tx = 112
+                else:
+                    tx = 50
+                c.saveState()
+                c.setFillColor(MAIN_COL)
+                c.setFont(font_bld, 13.5)
+                c.drawString(tx, height - 54, "ΦΙΛΗΣ ΒΑΣΙΛΕΙΟΣ")
+                c.setFillColor(colors.HexColor("#333333"))
+                c.setFont(font_reg, 8.2)
+                c.drawString(tx, height - 67, "ΕΜΠΟΡΙΑ ΑΓΡΟΤΙΚΩΝ ΜΗΧΑΝΗΜΑΤΩΝ & ΑΝΤΑΛΛΑΚΤΙΚΩΝ")
+                c.drawString(tx, height - 79, f"ΑΦΜ: {company_afm}  |  Τηλ.: {seller_data['phone']}  |  {seller_data['email']}")
+                c.restoreState()
+
+            elif layout_id == "sourtzis":
                 sourtzis_banner = _find_first_asset([
-                    "sourtzis banner.jpg",
-                    "sourtzis_banner.jpg",
-                    "sourtzis banner.png",
-                    "sourtzis_banner.png",
-                    "logo_sourtzis.png",
-                    "logo_sourtzis.jpg",
+                    "sourtzis banner.jpg", "sourtzis_banner.jpg", "sourtzis banner.png",
+                    "sourtzis_banner.png", "logo_sourtzis.png", "logo_sourtzis.jpg"
                 ])
                 if sourtzis_banner:
                     banner_w = width - 90
-                    banner_h = 84
-                    banner_x = (width - banner_w) / 2.0
-                    banner_y = height - 102
-                    c.drawImage(sourtzis_banner, banner_x, banner_y, width=banner_w, height=banner_h, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(sourtzis_banner, 45, height - 100, width=banner_w, height=82, preserveAspectRatio=True, mask='auto')
                 else:
                     c.saveState()
-                    c.setFillColorRGB(0.80, 0.15, 0.05)
+                    c.setFillColor(MAIN_COL)
                     c.setFont(font_bld, 14)
                     c.drawCentredString(width / 2.0, height - 48, "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ Μον. Ι.Κ.Ε.")
                     c.setFont(font_reg, 8.5)
-                    c.setFillColorRGB(0.20, 0.20, 0.20)
+                    c.setFillColor(colors.black)
                     c.drawCentredString(width / 2.0, height - 62, "ΑΝΤΙΠΡΟΣΩΠΟΙ Kubota — ΕΙΣΑΓΩΓΕΣ - ΕΜΠΟΡΙΟ - ΣΥΝΕΡΓΕΙΟ")
-                    c.drawCentredString(width / 2.0, height - 74, "7ο ΧΛΜ ΛΑΜΙΑΣ-ΑΘΗΝΩΝ (ΠΑΡΑΔΡΟΜΟΣ) Τ.Κ. 35014 ΑΝΘΗΛΗ  |  ΤΗΛ.: 22310 93045")
+                    c.drawCentredString(width / 2.0, height - 74, "7ο ΧΛΜ ΛΑΜΙΑΣ-ΑΘΗΝΩΝ ΑΝΘΗΛΗ  |  ΤΗΛ.: 22310 93045")
                     c.restoreState()
 
+            elif layout_id == "tsiogka":
+                # Αριστερά κάθετη μπορντό μπάρα σε όλο το ύψος του header
                 c.saveState()
-                c.setStrokeColorRGB(0.80, 0.15, 0.05)
-                c.setLineWidth(1.3)
-                c.line(50, height - 108, width - 50, height - 108)
+                c.setFillColor(MAIN_COL)
+                c.rect(50, height - 88, 8, 52, stroke=0, fill=1)
+                c.restoreState()
+                if p_logo and os.path.exists(p_logo):
+                    c.drawImage(p_logo, 66, height - 84, width=155, height=44, preserveAspectRatio=True, mask='auto')
+                else:
+                    c.saveState()
+                    c.setFillColor(MAIN_COL)
+                    c.setFont(font_bld, 13.5)
+                    c.drawString(66, height - 54, p_cfg["header_title"])
+                    c.setFillColor(colors.HexColor("#333333"))
+                    c.setFont(font_reg, 8.3)
+                    c.drawString(66, height - 68, p_cfg["header_subtitle"])
+                    c.restoreState()
+
+                c.setFont(font_reg, 8.4)
+                c.drawRightString(width - 50, height - 46, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
+                if seller_data['phone']:
+                    c.drawRightString(width - 50, height - 58, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
+                c.setFont(font_bld, 9.2)
+                c.drawRightString(width - 50, height - 72, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+
+            elif layout_id == "mimilidis":
+                # Κεντρικό λογότυπο & στοιχεία στο κέντρο
+                if p_logo and os.path.exists(p_logo):
+                    c.drawImage(p_logo, (width - 160) / 2.0, height - 72, width=160, height=42, preserveAspectRatio=True, mask='auto')
+                else:
+                    c.saveState()
+                    c.setFillColor(MAIN_COL)
+                    c.setFont(font_bld, 14)
+                    c.drawCentredString(width / 2.0, height - 48, p_cfg["header_title"])
+                    c.setFillColor(colors.HexColor("#444444"))
+                    c.setFont(font_reg, 8.5)
+                    c.drawCentredString(width / 2.0, height - 62, p_cfg["header_subtitle"])
+                    c.restoreState()
+                c.saveState()
+                c.setStrokeColor(MAIN_COL)
+                c.setDash(4, 3)
+                c.line(50, height - 78, width - 50, height - 78)
+                c.restoreState()
+
+            else:  # georgoulis
+                if p_logo and os.path.exists(p_logo):
+                    c.drawImage(p_logo, 50, height - 80, width=155, height=44, preserveAspectRatio=True, mask='auto')
+                else:
+                    c.saveState()
+                    c.setFillColor(MAIN_COL)
+                    c.setFont(font_bld, 13.5)
+                    c.drawString(50, height - 52, p_cfg["header_title"])
+                    c.setFillColor(colors.HexColor("#333333"))
+                    c.setFont(font_reg, 8.2)
+                    c.drawString(50, height - 65, p_cfg["header_subtitle"])
+                    c.restoreState()
+
+                # Διπλή γραμμή κάτω από το header
+                c.saveState()
+                c.setStrokeColor(MAIN_COL)
+                c.setLineWidth(1.6)
+                c.line(50, height - 85, width - 50, height - 85)
+                c.setLineWidth(0.6)
+                c.line(50, height - 88, width - 50, height - 88)
                 c.restoreState()
 
                 c.setFont(font_bld, 9)
-                c.drawRightString(width - 50, height - 122, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+                c.drawRightString(width - 50, height - 52, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+                c.setFont(font_reg, 8.4)
+                c.drawRightString(width - 50, height - 65, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg.get('city', 'ΘΕΣΣΑΛΟΝΙΚΗ')}")
 
+        # --- FOOTER ---
         if company == "Σούρτζης":
             c.saveState()
-            c.setStrokeColorRGB(0.80, 0.15, 0.05)
-            c.setLineWidth(0.8)
+            c.setStrokeColor(MAIN_COL)
+            c.setLineWidth(0.9)
             c.line(50, 74, width - 50, 74)
-            c.setFillColorRGB(0.25, 0.25, 0.25)
+            c.setFillColor(colors.HexColor("#222222"))
             c.setFont(font_bld, 7.3)
             c.drawString(50, 62, "ΤΡΑΚΤΕΜΠΟΡΙΚΗ ΣΟΥΡΤΖΗΣ Μον. Ι.Κ.Ε. — ΑΝΤΙΠΡΟΣΩΠΟΙ KUBOTA")
             c.setFont(font_reg, 6.8)
             c.drawString(50, 51, "7ο ΧΛΜ ΛΑΜΙΑΣ-ΑΘΗΝΩΝ (ΠΑΡΑΔΡΟΜΟΣ) Τ.Κ. 35014 ΑΝΘΗΛΗ  |  ΤΗΛ.: 22310 93045 / ΚΙΝ.: 6974422973")
             c.drawString(50, 41, "EMAIL: stsourtzis@hotmail.com  |  Α.Φ.Μ.: 999352130  |  Δ.Ο.Υ.: ΛΑΜΙΑΣ  |  ΑΡ. ΓΕΜΗ: 022625854000")
-            c.setFont(font_reg, 7.2)
             c.drawRightString(width - 50, 41, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
             c.restoreState()
         else:
-            c.setLineWidth(0.5)
+            c.saveState()
+            c.setStrokeColor(MAIN_COL)
+            c.setLineWidth(0.6)
             c.line(50, 45, width - 50, 45)
-            c.setFont(font_reg, 7)
-
+            c.setFont(font_reg, 7.2)
             if is_thessaloniki and p_cfg:
-                footer_txt = p_cfg["footer_en"] if is_english else p_cfg["footer_gr"]
-                c.drawString(50, 32, footer_txt)
+                c.drawString(50, 32, p_cfg["footer_en"] if is_english else p_cfg["footer_gr"])
             elif company == "Πετρόπουλος":
                 c.drawString(50, 32, f"Πέτρος Πετρόπουλος ΑΕΒΕ   |   Ιερά Οδός 96-104, 10447 Αθήνα   |   Τηλ: 2103499200   |   ΑΦΜ: {company_afm}")
             elif company == "Φίλης":
-                afm_txt = f" | ΑΦΜ: {company_afm}" if company_afm else ""
-                c.drawString(50, 32, (f"Φίλης Βασίλειος — Εμπορία Αγροτικού Εξοπλισμού{afm_txt}" if not is_english else f"Vasileios Filis — Agricultural Equipment{afm_txt}"))
-
+                c.drawString(50, 32, f"Φίλης Βασίλειος — Εμπορία Αγροτικού Εξοπλισμού | ΑΦΜ: {company_afm}")
             c.drawRightString(width - 50, 32, f"Σελίδα {page_num}" if not is_english else f"Page {page_num}")
+            c.restoreState()
 
     draw_header_footer()
 
-    # --- ΣΥΝΘΕΣΗ ΓΡΑΜΜΩΝ ΠΕΛΑΤΗ (Περιλαμβάνει Επάγγελμα & Κινητό) ---
+    # ==========================================================================
+    # ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ (Περιλαμβάνει πλέον και Δ.Ο.Υ. σε ΟΛΑ τα σχέδια)
+    # ==========================================================================
+    afm_doy_str = ""
+    if client_data.get("afm") and client_data.get("doy"):
+        afm_doy_str = f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}   |   {'Δ.Ο.Υ.' if not is_english else 'TAX OFFICE'}: {client_data['doy']}"
+    elif client_data.get("afm"):
+        afm_doy_str = f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}"
+    elif client_data.get("doy"):
+        afm_doy_str = f"{'Δ.Ο.Υ.' if not is_english else 'TAX OFFICE'}: {client_data['doy']}"
+
     prof_mob_parts = []
     if client_data.get("profession"):
         prof_mob_parts.append(f"{'ΕΠΑΓΓΕΛΜΑ' if not is_english else 'PROFESSION'}: {client_data['profession']}")
@@ -2597,93 +2667,151 @@ def generate_pdf_bytes(
         prof_mob_parts.append(f"{'ΚΙΝΗΤΟ' if not is_english else 'MOBILE'}: {client_data['mobile']}")
     prof_mob_line = "   |   ".join(prof_mob_parts)
 
-    client_lines = [
-        (font_bld, 9.5, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}"),
-    ]
+    client_lines = [(font_bld, 9.5, f"{'ΠΡΟΣ' if not is_english else 'TO'}: {client_data['name']}")]
     if prof_mob_line:
-        client_lines.append((font_reg, 8.8, prof_mob_line))
+        client_lines.append((font_reg, 8.6, prof_mob_line))
     if client_data.get("address"):
-        client_lines.append((font_reg, 9.0, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}"))
-    if client_data.get("afm"):
-        client_lines.append((font_reg, 9.0, f"{'ΑΦΜ' if not is_english else 'VAT'}: {client_data['afm']}"))
+        client_lines.append((font_reg, 8.8, f"{'ΔΙΕΥΘΥΝΣΗ' if not is_english else 'ADDRESS'}: {client_data['address']}"))
+    if afm_doy_str:
+        client_lines.append((font_reg, 8.8, afm_doy_str))
 
-    box_h = max(56, 16 + len(client_lines) * 14)
-
-    if is_thessaloniki and p_cfg:
-        r, g, b = p_cfg["color_rgb"]
-        ar, ag, ab = p_cfg["accent_rgb"]
-        style_mode = p_cfg["outline_style"]
-        box_bottom = height - 98 - box_h
-
-        if style_mode == "left_bar":
-            c.saveState()
-            c.setFillColorRGB(r, g, b)
-            c.rect(50, box_bottom, 5, box_h, stroke=0, fill=1)
-            c.setStrokeColorRGB(ar, ag, ab)
-            c.setLineWidth(0.9)
-            c.rect(55, box_bottom, width - 105, box_h, stroke=1, fill=0)
-            c.restoreState()
-        elif style_mode == "dashed_box":
-            c.saveState()
-            c.setFillColorRGB(0.99, 0.96, 0.93)
-            c.rect(50, box_bottom, width - 100, box_h, stroke=0, fill=1)
-            c.setStrokeColorRGB(r, g, b)
-            c.setLineWidth(0.9)
-            c.setDash(5, 3)
-            c.rect(50, box_bottom, width - 100, box_h, stroke=1, fill=0)
-            c.restoreState()
-        else:
-            c.saveState()
-            c.setFillColorRGB(0.96, 0.94, 0.99)
-            c.rect(50, box_bottom, width - 100, box_h, stroke=0, fill=1)
-            c.setStrokeColorRGB(r, g, b)
-            c.setLineWidth(1.1)
-            c.line(50, height - 98, width - 50, height - 98)
-            c.line(50, box_bottom, width - 50, box_bottom)
-            c.restoreState()
-
-        ty = height - 114
-        for f_n, f_s, txt_l in client_lines:
-            c.setFont(f_n, f_s)
-            c.drawString(62, ty, txt_l)
-            ty -= 14
-        y = box_bottom - 18
-
-    elif company == "Φίλης":
-        # Κυπαρισσί απαλό πλαίσιο με στρογγυλεμένες γωνίες (ξεχωρίζει από όλους τους υπόλοιπους)
-        box_bottom = height - 98 - box_h
+    # --- 6 ΔΙΑΦΟΡΕΤΙΚΑ BLOCK ΠΕΛΑΤΗ & ΤΙΤΛΟΥ ---
+    if layout_id == "filis":
+        # Δίκαρτο: Αριστερά Τίτλος & Ημερομηνία, Δεξιά Κάρτα Πελάτη
+        top_y = height - 102
+        card_h = 74
         c.saveState()
-        c.setFillColorRGB(0.94, 0.98, 0.95)
-        c.setStrokeColorRGB(0.08, 0.38, 0.22)
+        c.setFillColor(MAIN_COL)
+        c.roundRect(50, top_y - card_h, 165, card_h, 6, stroke=0, fill=1)
+        c.setFillColor(colors.white)
+        c.setFont(font_bld, 13)
+        c.drawCentredString(132.5, top_y - 26, "ΟΙΚΟΝΟΜΙΚΗ" if not is_english else "FINANCIAL")
+        c.drawCentredString(132.5, top_y - 42, "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER")
+        c.setFont(font_reg, 8.5)
+        c.drawCentredString(132.5, top_y - 60, f"{'Ημ/νία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+
+        c.setFillColor(SOFT_BG)
+        c.setStrokeColor(MAIN_COL)
         c.setLineWidth(1.0)
-        c.roundRect(50, box_bottom, width - 100, box_h, 6, stroke=1, fill=1)
+        c.roundRect(225, top_y - card_h, width - 275, card_h, 6, stroke=1, fill=1)
         c.restoreState()
 
-        ty = height - 114
+        ty = top_y - 15
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(235, ty, txt_l)
+            ty -= 14
+        y = top_y - card_h - 18
+
+    elif layout_id == "sourtzis":
+        # Κόκκινη μπάρα τίτλου full-width + 2 στήλες στοιχείων
+        top_y = height - 108
+        c.saveState()
+        c.setFillColor(MAIN_COL)
+        c.rect(50, top_y - 22, width - 100, 22, stroke=0, fill=1)
+        c.setFillColor(colors.white)
+        c.setFont(font_bld, 11)
+        c.drawString(58, top_y - 15, "ΠΡΟΣΦΟΡΑ ΕΞΟΠΛΙΣΜΟΥ" if not is_english else "EQUIPMENT OFFER")
+        c.drawRightString(width - 58, top_y - 15, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+        c.restoreState()
+
+        ty = top_y - 36
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(54, ty, txt_l)
+            ty -= 14
+        c.saveState()
+        c.setStrokeColor(MAIN_COL)
+        c.setLineWidth(1.0)
+        c.line(50, ty + 4, width - 50, ty + 4)
+        c.restoreState()
+        y = ty - 12
+
+    elif layout_id == "tsiogka":
+        top_y = height - 98
+        box_h = max(62, 14 + len(client_lines) * 14)
+        c.saveState()
+        c.setFillColor(SOFT_BG)
+        c.rect(50, top_y - box_h, width - 100, box_h, stroke=0, fill=1)
+        c.setFillColor(MAIN_COL)
+        c.rect(50, top_y - box_h, 5, box_h, stroke=0, fill=1)
+        c.restoreState()
+
+        ty = top_y - 15
+        for f_n, f_s, txt_l in client_lines:
+            c.setFont(f_n, f_s)
+            c.drawString(64, ty, txt_l)
+            ty -= 14
+
+        y = top_y - box_h - 22
+        c.saveState()
+        c.setFillColor(MAIN_COL)
+        c.setFont(font_bld, 12.5)
+        c.drawString(50, y, "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER")
+        c.setStrokeColor(MAIN_COL)
+        c.setLineWidth(1.2)
+        c.line(50, y - 4, 155, y - 4)
+        c.restoreState()
+        y -= 20
+
+    elif layout_id == "mimilidis":
+        top_y = height - 88
+        box_h = max(64, 14 + len(client_lines) * 14)
+        c.saveState()
+        c.setFillColor(SOFT_BG)
+        c.rect(50, top_y - box_h, width - 100, box_h, stroke=0, fill=1)
+        c.setStrokeColor(MAIN_COL)
+        c.setDash(4, 3)
+        c.rect(50, top_y - box_h, width - 100, box_h, stroke=1, fill=0)
+        c.restoreState()
+
+        ty = top_y - 15
         for f_n, f_s, txt_l in client_lines:
             c.setFont(f_n, f_s)
             c.drawString(60, ty, txt_l)
             ty -= 14
-        y = box_bottom - 18
+        c.setFont(font_bld, 8.8)
+        c.drawRightString(width - 60, top_y - 15, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
-    elif company == "Σούρτζης":
-        box_top = height - 130
-        box_bottom = box_top - box_h
+        y = top_y - box_h - 22
         c.saveState()
-        c.setStrokeColorRGB(0.80, 0.15, 0.05)
-        c.setLineWidth(0.9)
-        c.line(50, box_top, width - 50, box_top)
-        c.line(50, box_bottom, width - 50, box_bottom)
+        c.setFillColor(MAIN_COL)
+        c.setFont(font_bld, 12)
+        c.drawCentredString(width / 2.0, y, "— ΠΡΟΣΦΟΡΑ —" if not is_english else "— OFFER —")
         c.restoreState()
+        y -= 20
 
-        ty = box_top - 14
-        for f_n, f_s, txt_l in client_lines:
-            c.setFont(f_n, f_s)
-            c.drawString(55, ty, txt_l)
-            ty -= 14
-        y = box_bottom - 18
+    elif layout_id == "georgoulis":
+        # 2x2 Grid πελάτη
+        afm_doy_client = f"{client_data.get('afm', '')} / {client_data.get('doy', '')}".strip(" /")
+        # 2x2 Grid πελάτη
+        top_y = height - 98
+        half_w = (width - 100) / 2.0
+        c.saveState()
+        c.setStrokeColor(MAIN_COL)
+        c.setLineWidth(0.9)
+        c.rect(50, top_y - 44, half_w, 22, stroke=1, fill=0)
+        c.rect(50 + half_w, top_y - 44, half_w, 22, stroke=1, fill=0)
+        c.rect(50, top_y - 66, half_w, 22, stroke=1, fill=0)
+        c.rect(50 + half_w, top_y - 66, half_w, 22, stroke=1, fill=0)
 
-    else:  # Πετρόπουλος — Διακριτική αριστερή κάθετη μπάρα (navy) χωρίς κουτί
+        c.setFillColor(SOFT_BG)
+        c.rect(50, top_y - 22, width - 100, 22, stroke=1, fill=1)
+        c.setFillColor(MAIN_COL)
+        c.setFont(font_bld, 10.5)
+        c.drawCentredString(width / 2.0, top_y - 15, "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ" if not is_english else "QUOTATION")
+
+        c.setFillColor(colors.black)
+        c.setFont(font_bld, 8.4)
+        c.drawString(56, top_y - 36, f"{'Πελάτης' if not is_english else 'Client'}: {client_data.get('name', '')}")
+        c.setFont(font_reg, 8.3)
+        c.drawString(56 + half_w, top_y - 36, f"{'ΑΦΜ / ΔΟΥ' if not is_english else 'VAT / Tax'}: {afm_doy_client}")
+        c.drawString(56, top_y - 58, f"{'Δ/νση' if not is_english else 'Addr.'}: {client_data.get('address', '')}")
+        c.drawString(56 + half_w, top_y - 58, f"{'Τηλ. / Επάγγ.' if not is_english else 'Tel. / Prof.'}: {client_data.get('mobile', '')} {client_data.get('profession', '')}".strip())
+        c.restoreState()
+        y = top_y - 84
+
+    else:  # petropoulos (Κλασικό εταιρικό επιστολικό στυλ)
         ty = height - 96
         box_top_p = ty + 11
         for f_n, f_s, txt_l in client_lines:
@@ -2692,20 +2820,19 @@ def generate_pdf_bytes(
             ty -= 14
         box_bot_p = ty + 8
         c.saveState()
-        c.setFillColorRGB(0.11, 0.22, 0.36)
+        c.setFillColor(MAIN_COL)
         c.rect(50, box_bot_p, 3.2, box_top_p - box_bot_p, stroke=0, fill=1)
         c.restoreState()
-        y = ty - 10
+        y = ty - 12
 
-    c.setFont(font_bld, 12)
-    title_str = "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER"
-    c.drawCentredString(width / 2.0, y, title_str)
-    title_w = c.stringWidth(title_str, font_bld, 12)
-    c.setLineWidth(1.0)
-    c.line((width / 2.0) - (title_w / 2.0), y - 2, (width / 2.0) + (title_w / 2.0), y - 2)
-    y -= 24
+        c.setFont(font_bld, 12)
+        title_str = "ΠΡΟΣΦΟΡΑ" if not is_english else "OFFER"
+        c.drawCentredString(width / 2.0, y, title_str)
+        title_w = c.stringWidth(title_str, font_bld, 12)
+        c.setLineWidth(1.0)
+        c.line((width / 2.0) - (title_w / 2.0), y - 2, (width / 2.0) + (title_w / 2.0), y - 2)
+        y -= 22
 
-    if company == "Πετρόπουλος":
         intro_msg = (
             "Αξιότιμε κύριε/α, κατόπιν επιθυμίας σας για την αγορά γεωργικού εξοπλισμού σας προσφέρουμε τα εξής:"
             if not is_english else
@@ -2716,6 +2843,7 @@ def generate_pdf_bytes(
         y -= 18
 
     bottom_limit = 90 if company == "Σούρτζης" else 62
+    vat_pct_int = int(round(vat_rate * 100))
 
     def check_space(needed_h):
         nonlocal y, page_num
@@ -2727,8 +2855,7 @@ def generate_pdf_bytes(
 
     def draw_wrapped_paragraph(text_str, x_pos, width_avail, font_name, font_sz, leading_sz):
         nonlocal y, page_num
-        paragraphs = text_str.split('\n')
-        for p_idx, p_text in enumerate(paragraphs):
+        for p_idx, p_text in enumerate(text_str.split('\n')):
             clean_p = p_text.strip()
             if not clean_p:
                 y -= leading_sz * 0.6
@@ -2739,93 +2866,211 @@ def generate_pdf_bytes(
                 fontSize=font_sz,
                 leading=leading_sz,
                 alignment=TA_LEFT,
-                textColor=(0, 0, 0)
+                textColor=colors.black
             )
             para = Paragraph(clean_p, style)
-            w, h = para.wrap(width_avail, height)
+            _, h = para.wrap(width_avail, height)
             check_space(h + 8)
             para.drawOn(c, x_pos, y - h)
             y -= (h + 8)
 
-    vat_pct_int = int(round(vat_rate * 100))
+    # ==========================================================================
+    # ΑΠΟΔΟΣΗ ΕΙΔΩΝ: ΠΙΝΑΚΑΣ ΓΙΑ ΦΙΛΗ, ΣΟΥΡΤΖΗ, ΤΣΙΟΓΚΑ, ΜΙΜΙΛΙΔΗ, ΓΕΩΡΓΟΥΛΗ
+    # ΚΑΙ ΕΠΙΣΤΟΛΙΚΗ ΜΟΡΦΗ ΓΙΑ ΠΕΤΡΟΠΟΥΛΟ (ώστε να μη μοιάζουν καθόλου!)
+    # ==========================================================================
+    if layout_id != "petropoulos":
+        col_w = [26, 254, 42, 85, 88]  # Σύνολο 495pt (από x=50 έως x=545)
+        t_headers = (
+            ["Α/Α", "ΠΕΡΙΓΡΑΦΗ ΕΙΔΟΥΣ", "ΠΟΣ.", "ΤΙΜΗ ΜΟΝ. €", "ΚΑΘΑΡΗ ΑΞΙΑ €"]
+            if not is_english else
+            ["No.", "ITEM DESCRIPTION", "QTY", "UNIT PRICE €", "NET VALUE €"]
+        )
 
-    for item in cart_items:
-        qty = item["qty"]
-        unit_price = item["price"]
-        line_net = qty * unit_price
-        line_vat = line_net * vat_rate
-        line_gross = line_net + line_vat
+        def draw_sub_table_header(curr_y):
+            x_c = 50
+            c.saveState()
+            for wc, ht in zip(col_w, t_headers):
+                if layout_id == "sourtzis":
+                    # Ανοιχτός πίνακας μόνο με πάνω-κάτω κόκκινη γραμμή
+                    c.setFillColor(SOFT_BG)
+                    c.rect(x_c, curr_y - 20, wc, 20, stroke=0, fill=1)
+                    c.setStrokeColor(MAIN_COL)
+                    c.setLineWidth(1.0)
+                    c.line(x_c, curr_y, x_c + wc, curr_y)
+                    c.line(x_c, curr_y - 20, x_c + wc, curr_y - 20)
+                    c.setFillColor(MAIN_COL)
+                elif layout_id == "mimilidis":
+                    c.setFillColor(SOFT_BG)
+                    c.setStrokeColor(MAIN_COL)
+                    c.setDash(3, 2)
+                    c.rect(x_c, curr_y - 20, wc, 20, stroke=1, fill=1)
+                    c.setFillColor(MAIN_COL)
+                else:
+                    c.setFillColor(MAIN_COL)
+                    c.setStrokeColor(MAIN_COL)
+                    c.rect(x_c, curr_y - 20, wc, 20, stroke=1, fill=1)
+                    c.setFillColor(colors.white)
+                c.setFont(font_bld, 7.8)
+                c.drawCentredString(x_c + wc / 2.0, curr_y - 13, ht)
+                x_c += wc
+            c.restoreState()
+            return curr_y - 20
 
-        check_space(36)
-        c.setFont(font_bld, 10)
-        cat_label = item.get("cat", "")
-        if is_english:
-            cat_map_en = {
-                "Τρακτέρ": "TRACTOR",
-                "Χωματουργικό": "EXCAVATOR",
-                "Μανέζ Λοζάνο": "SPRAYER",
-                "Νιούμπο": "MULCHER",
-                "Κοπροδιανομείς ID DAVID": "MANURE SPREADER",
-                "Τρυγητικές Μηχανές": "GRAPE HARVESTER",
-                "Καταστροφείς Astras": "ASTRAS MULCHER",
-                "Φορτωτές Tenias": "FRONT LOADER",
-                "Ενσιροδιανομείς Strautmann": "FEED MIXER",
-                "Agromelca": "AGROMELCA HARVESTER",
-            }
-            
-            cat_label = cat_map_en.get(cat_label, cat_label.upper())
+        y = draw_sub_table_header(y)
+        grand_net = 0.0
 
-        item_title = f"{cat_label} {item['model']}" if cat_label else item['model']
-        c.drawString(50, y, item_title)
-        c.drawRightString(width - 50, y, f"{qty} {'τεμ.' if not is_english else 'pcs'}")
-        y -= 16
+        for idx, item in enumerate(cart_items, start=1):
+            qty = item["qty"]
+            unit_p = item["price"]
+            line_net = qty * unit_p
+            grand_net += line_net
 
-        draw_wrapped_paragraph(item["desc"], 50, width - 100, font_reg, 9, 13.5)
+            desc_html = f"<b>{item['model']}</b><br/>{item['desc'].replace(chr(10), '<br/>')}"
+            if item.get("opt_eq"):
+                opt_lbl = "Προαιρετικός Εξοπλισμός:" if not is_english else "Optional Equipment:"
+                desc_html += f"<br/><b>{opt_lbl}</b><br/>{item['opt_eq'].replace(chr(10), '<br/>')}"
 
-        if item.get("opt_eq"):
-            y -= 4
-            opt_title = "Προαιρετικός Εξοπλισμός:" if not is_english else "Optional Equipment:"
-            check_space(18)
-            c.setFont(font_bld, 9)
-            c.drawString(50, y, opt_title)
-            y -= 14
+            p_style = ParagraphStyle(name=f"TblP_{layout_id}_{idx}", fontName=font_reg, fontSize=8.3, leading=11.5)
+            para = Paragraph(desc_html, p_style)
+            _, p_h = para.wrap(col_w[1] - 10, height)
+            row_h = max(34, p_h + 14)
 
-            for eq_line in item["opt_eq"].split('\n'):
-                if eq_line.strip():
-                    draw_wrapped_paragraph(f"• {eq_line.strip()}", 62, width - 112, font_reg, 8.8, 12.5)
+            if y - row_h < bottom_limit + 95:
+                c.showPage()
+                page_num += 1
+                draw_header_footer()
+                y = height - 60
+                y = draw_sub_table_header(y)
 
-        # --- ΚΑΘΑΡΟ ΚΕΝΟ ΠΡΙΝ ΤΗΝ ΤΙΜΗ & ΦΠΑ ---
-        y -= 8
-        check_space(38)
-        c.setFont(font_reg, 9)
-        if not is_english:
-            c.drawString(50, y, f"Τιμή Μονάδας: {unit_price:,.2f} €   |   Καθαρή Αξία: {line_net:,.2f} €")
-            if vat_rate and vat_rate > 0:
-                c.drawRightString(width - 50, y, f"+ Φ.Π.Α. {vat_pct_int}%: {line_vat:,.2f} €")
-                y -= 15
-                c.setFont(font_bld, 9.8)
-                c.drawRightString(width - 50, y, f"Αξία Είδους (με Φ.Π.Α. {vat_pct_int}%): {line_gross:,.2f} €")
+            c.saveState()
+            x_c = 50
+            for wc in col_w:
+                if layout_id == "sourtzis":
+                    if idx % 2 == 0:
+                        c.setFillColor(SOFT_BG)
+                        c.rect(x_c, y - row_h, wc, row_h, stroke=0, fill=1)
+                    c.setStrokeColor(colors.HexColor("#fca5a5"))
+                    c.setLineWidth(0.5)
+                    c.line(x_c, y - row_h, x_c + wc, y - row_h)
+                elif layout_id == "mimilidis":
+                    c.setStrokeColor(MAIN_COL)
+                    c.setDash(3, 2)
+                    c.rect(x_c, y - row_h, wc, row_h, stroke=1, fill=0)
+                else:
+                    if idx % 2 == 0 and layout_id in ("filis", "georgoulis"):
+                        c.setFillColor(SOFT_BG)
+                        c.setStrokeColor(colors.HexColor("#cbd5e1"))
+                        c.rect(x_c, y - row_h, wc, row_h, stroke=1, fill=1)
+                    else:
+                        c.setStrokeColor(colors.HexColor("#cbd5e1"))
+                        c.rect(x_c, y - row_h, wc, row_h, stroke=1, fill=0)
+                x_c += wc
+            c.restoreState()
+
+            c.setFont(font_reg, 8.5)
+            c.drawCentredString(50 + col_w[0] / 2.0, y - 15, str(idx))
+            para.drawOn(c, 50 + col_w[0] + 5, y - p_h - 7)
+            c.drawCentredString(50 + col_w[0] + col_w[1] + col_w[2] / 2.0, y - 15, str(qty))
+            c.drawRightString(50 + col_w[0] + col_w[1] + col_w[2] + col_w[3] - 6, y - 15, f"{unit_p:,.2f} €")
+            c.drawRightString(545 - 6, y - 15, f"{line_net:,.2f} €")
+            y -= row_h
+
+        grand_vat = grand_net * vat_rate
+        grand_gross = grand_net + grand_vat
+        y -= 10
+        check_space(80)
+
+        # Κουτί Συνόλων δεξιά
+        tot_w = 230
+        tx = 545 - tot_w
+        c.saveState()
+        c.setFillColor(SOFT_BG)
+        c.setStrokeColor(MAIN_COL)
+        c.setLineWidth(0.9)
+        c.rect(tx, y - 56, tot_w, 56, stroke=1, fill=1)
+        c.setFillColor(colors.black)
+        c.setFont(font_reg, 8.6)
+        c.drawString(tx + 8, y - 14, "Καθαρή Αξία:" if not is_english else "Net Value:")
+        c.drawRightString(545 - 8, y - 14, f"{grand_net:,.2f} €")
+        c.drawString(tx + 8, y - 28, f"Φ.Π.Α. {vat_pct_int}%:" if not is_english else f"VAT {vat_pct_int}%:")
+        c.drawRightString(545 - 8, y - 28, f"{grand_vat:,.2f} €")
+
+        c.setFillColor(MAIN_COL)
+        c.rect(tx, y - 56, tot_w, 20, stroke=0, fill=1)
+        c.setFillColor(colors.white)
+        c.setFont(font_bld, 9.2)
+        c.drawString(tx + 8, y - 49, "ΤΕΛΙΚΟ ΣΥΝΟΛΟ:" if not is_english else "GRAND TOTAL:")
+        c.drawRightString(545 - 8, y - 49, f"{grand_gross:,.2f} €")
+        c.restoreState()
+        y -= 72
+
+    else:
+        # --- ΠΕΤΡΟΠΟΥΛΟΣ: ΕΠΙΣΤΟΛΙΚΗ ΑΝΑΛΥΤΙΚΗ ΠΑΡΑΘΕΣΗ ΕΙΔΩΝ ---
+        grand_net = 0.0
+        for item in cart_items:
+            qty = item["qty"]
+            unit_price = item["price"]
+            line_net = qty * unit_price
+            grand_net += line_net
+            line_vat = line_net * vat_rate
+            line_gross = line_net + line_vat
+
+            check_space(36)
+            c.setFont(font_bld, 10)
+            cat_label = item.get("cat", "")
+            item_title = f"{cat_label} {item['model']}" if cat_label else item['model']
+            c.drawString(50, y, item_title)
+            c.drawRightString(width - 50, y, f"{qty} {'τεμ.' if not is_english else 'pcs'}")
+            y -= 16
+
+            draw_wrapped_paragraph(item["desc"], 50, width - 100, font_reg, 9, 13.5)
+
+            if item.get("opt_eq"):
+                y -= 4
+                opt_title = "Προαιρετικός Εξοπλισμός:" if not is_english else "Optional Equipment:"
+                check_space(18)
+                c.setFont(font_bld, 9)
+                c.drawString(50, y, opt_title)
+                y -= 14
+                for eq_line in item["opt_eq"].split('\n'):
+                    if eq_line.strip():
+                        draw_wrapped_paragraph(f"• {eq_line.strip()}", 62, width - 112, font_reg, 8.8, 12.5)
+
+            y -= 8
+            check_space(38)
+            c.setFont(font_reg, 9)
+            if not is_english:
+                c.drawString(50, y, f"Τιμή Μονάδας: {unit_price:,.2f} €   |   Καθαρή Αξία: {line_net:,.2f} €")
+                if vat_rate and vat_rate > 0:
+                    c.drawRightString(width - 50, y, f"+ Φ.Π.Α. {vat_pct_int}%: {line_vat:,.2f} €")
+                    y -= 15
+                    c.setFont(font_bld, 9.8)
+                    c.drawRightString(width - 50, y, f"Αξία Είδους (με Φ.Π.Α. {vat_pct_int}%): {line_gross:,.2f} €")
+                else:
+                    y -= 15
+                    c.setFont(font_bld, 9.8)
+                    c.drawRightString(width - 50, y, f"Αξία Είδους: {line_net:,.2f} €")
             else:
-                y -= 15
-                c.setFont(font_bld, 9.8)
-                c.drawRightString(width - 50, y, f"Αξία Είδους: {line_net:,.2f} €")
-        else:
-            c.drawString(50, y, f"Unit Price: {unit_price:,.2f} €   |   Net Value: {line_net:,.2f} €")
-            if vat_rate and vat_rate > 0:
-                c.drawRightString(width - 50, y, f"+ VAT {vat_pct_int}%: {line_vat:,.2f} €")
-                y -= 15
-                c.setFont(font_bld, 9.8)
-                c.drawRightString(width - 50, y, f"Item Total (incl. {vat_pct_int}% VAT): {line_gross:,.2f} €")
-            else:
-                y -= 15
-                c.setFont(font_bld, 9.8)
-                c.drawRightString(width - 50, y, f"Item Total: {line_net:,.2f} €")
-        y -= 12
+                c.drawString(50, y, f"Unit Price: {unit_price:,.2f} €   |   Net Value: {line_net:,.2f} €")
+                if vat_rate and vat_rate > 0:
+                    c.drawRightString(width - 50, y, f"+ VAT {vat_pct_int}%: {line_vat:,.2f} €")
+                    y -= 15
+                    c.setFont(font_bld, 9.8)
+                    c.drawRightString(width - 50, y, f"Item Total (incl. {vat_pct_int}% VAT): {line_gross:,.2f} €")
+                else:
+                    y -= 15
+                    c.setFont(font_bld, 9.8)
+                    c.drawRightString(width - 50, y, f"Item Total: {line_net:,.2f} €")
+            y -= 12
 
-        draw_company_divider(50, y, width - 50)
-        y -= 16
+            c.saveState()
+            c.setStrokeColor(MAIN_COL)
+            c.setLineWidth(0.8)
+            c.line(50, y, width - 50, y)
+            c.restoreState()
+            y -= 16
 
-    y -= 6
+    y -= 4
     check_space(70)
 
     compliance_line = (
@@ -2837,7 +3082,7 @@ def generate_pdf_bytes(
     )
     draw_wrapped_paragraph(compliance_line, 50, width - 100, font_reg, 8.5, 12.0)
 
-    y -= 16
+    y -= 14
     check_space(85)
 
     if is_thessaloniki:
@@ -2852,12 +3097,8 @@ def generate_pdf_bytes(
             c.drawRightString(width - 50, y, seller_data['title'])
     elif company == "Σούρτζης":
         sourtzis_sig = _find_first_asset([
-            "sourtzis ypografh.jpg",
-            "sourtzis_ypografh.jpg",
-            "sourtzis ypografh.png",
-            "sourtzis_ypografh.png",
-            "sig_sourtzis.png",
-            "sig_sourtzis.jpg",
+            "sourtzis ypografh.jpg", "sourtzis_ypografh.jpg", "sourtzis ypografh.png",
+            "sourtzis_ypografh.png", "sig_sourtzis.png", "sig_sourtzis.jpg",
         ])
         if sourtzis_sig:
             c.drawImage(sourtzis_sig, 50, y - 62, width=185, height=62, preserveAspectRatio=True, mask='auto')
@@ -2882,9 +3123,8 @@ def generate_pdf_bytes(
 
     c.save()
     with open(pdf_filename, "rb") as f:
-        pdf_bytes = f.read()
-    return pdf_bytes
-
+        return f.read()
+    
 # ==============================================================================
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
 # ==============================================================================
@@ -3016,20 +3256,21 @@ with st.container(border=True):
 # --- ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ ---
 with st.container(border=True):
     st.subheader("👤 Στοιχεία Πελάτη")
-    c1, c2 = st.columns(2)
+    c1, c2, c3 = st.columns([2, 1.2, 1.3])
     with c1:
         client_name = st.text_input("Ονοματεπώνυμο / Επωνυμία Πελάτη", placeholder="π.χ. ΓΕΩΡΓΙΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ")
     with c2:
         client_afm = st.text_input("ΑΦΜ Πελάτη", placeholder="π.χ. 123456789")
-
-    c3, c4 = st.columns(2)
     with c3:
-        client_profession = st.text_input("Επάγγελμα Πελάτη", placeholder="π.χ. Αγρότης / Κτηνοτρόφος")
+        client_doy = st.text_input("Δ.Ο.Υ. Πελάτη", placeholder="π.χ. ΛΑΜΙΑΣ / ΕΔΕΣΣΑΣ")
+
+    c4, c5 = st.columns(2)
     with c4:
+        client_profession = st.text_input("Επάγγελμα Πελάτη", placeholder="π.χ. Αγρότης / Κτηνοτρόφος")
+    with c5:
         client_mobile = st.text_input("Κινητό Πελάτη", placeholder="π.χ. 69XXXXXXXX")
 
     client_address = st.text_input("Διεύθυνση Πελάτη", placeholder="π.χ. Λεωφόρος Αθηνών 120, ΤΚ 10442")
-
 # --- ΕΠΙΛΟΓΗ ΕΙΔΟΥΣ & ΠΡΟΣΘΗΚΗ ΣΤΗ ΛΙΣΤΑ ---
 with st.container(border=True):
     st.subheader("➕ Επιλογή Μηχανήματος / Είδους")
@@ -3157,10 +3398,12 @@ with st.container(border=True):
         client_payload = {
             "name": client_name.strip() or ("ΠΕΛΑΤΗΣ" if not is_english else "CUSTOMER"),
             "afm": client_afm.strip(),
+            "doy": client_doy.strip(),
             "profession": client_profession.strip(),
             "mobile": client_mobile.strip(),
             "address": client_address.strip(),
         }
+        
         seller_payload = {
             "name": seller_name.strip(),
             "title": seller_title.strip(),
