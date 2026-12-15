@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 import streamlit as st
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
+from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -1846,11 +1847,23 @@ def _generate_tabular_partner_pdf(
     p_logo = partner_assets.get("logo")
     p_sig = partner_assets.get("sig")
 
-    def draw_box(x, y_top, w, h, fill_rgb=None, stroke_w=0.8):
+    # Χρώματα ειδικά για την πράσινη προσφορά Τσώτση (όπως στην εικόνα)
+    TSOTSIS_GREEN = colors.HexColor("#0b6143")       # Σκούρο κυπαρισσί/πράσινο
+    TSOTSIS_LIGHT = colors.HexColor("#e2eee9")       # Απαλό πράσινο γέμισμα κελιών
+    TSOTSIS_LIGHT_ALT = colors.HexColor("#edf5f2")   # Ακόμα πιο απαλό πράσινο
+    TSOTSIS_BORDER = colors.HexColor("#b5c9c1")      # Διακριτικό γκρι-πράσινο περίγραμμα
+
+    def draw_box(x, y_top, w, h, fill_rgb=None, stroke_w=0.8, fill_color=None, stroke_color=None):
         c.saveState()
         c.setLineWidth(stroke_w)
-        c.setStrokeColorRGB(0.15, 0.15, 0.15)
-        if fill_rgb:
+        if stroke_color:
+            c.setStrokeColor(stroke_color)
+        else:
+            c.setStrokeColorRGB(0.15, 0.15, 0.15)
+        if fill_color:
+            c.setFillColor(fill_color)
+            c.rect(x, y_top - h, w, h, stroke=1, fill=1)
+        elif fill_rgb:
             c.setFillColorRGB(*fill_rgb)
             c.rect(x, y_top - h, w, h, stroke=1, fill=1)
         else:
@@ -1860,42 +1873,86 @@ def _generate_tabular_partner_pdf(
     y = height - 38
 
     if mode == "table_tsotsis":
+        # 1. Πράσινο Banner Κορυφής
+        banner_h = 46
+        c.saveState()
+        c.setFillColor(TSOTSIS_GREEN)
+        c.rect(45, y - banner_h, width - 90, banner_h, stroke=0, fill=1)
+        c.restoreState()
+
         if p_logo and os.path.exists(p_logo):
-            c.drawImage(p_logo, 45, y - 42, width=110, height=42, preserveAspectRatio=True, mask='auto')
+            c.drawImage(p_logo, 52, y - 42, width=105, height=38, preserveAspectRatio=True, mask='auto')
             x_hdr = 165
         else:
-            x_hdr = 45
-        c.setFont(font_bld, 13)
-        c.drawString(x_hdr, y - 12, p_cfg["header_title"])
-        c.setFont(font_bld, 9.5)
-        c.drawString(x_hdr, y - 26, p_cfg["header_subtitle"])
-        y -= 42
+            x_hdr = 54
 
+        c.saveState()
+        c.setFillColor(colors.white)
+        c.setFont(font_bld, 13.5)
+        c.drawString(x_hdr, y - 20, p_cfg["header_title"])
+        c.setFont(font_bld, 8.5)
+        c.drawString(x_hdr, y - 34, p_cfg["header_subtitle"])
+        c.restoreState()
+        y -= (banner_h + 14)
+
+        # 2. Στοιχεία Επιχείρησης (πράσινες ετικέτες, καθαρό κείμενο)
         info_rows = [
             ("Διεύθυνση" if not is_english else "Address", p_cfg["address_line"]),
             ("Α.Φ.Μ. / Δ.Ο.Υ." if not is_english else "VAT / Tax Office", p_cfg["afm_doy"]),
             ("Τηλέφωνα" if not is_english else "Phones", seller_data.get("phone") or p_cfg["phones"]),
         ]
         for lbl, val in info_rows:
-            draw_box(45, y, 130, 18, fill_rgb=(0.94, 0.96, 0.98))
-            draw_box(175, y, width - 220, 18)
+            c.saveState()
+            c.setFillColor(TSOTSIS_GREEN)
             c.setFont(font_bld, 8.5)
-            c.drawString(50, y - 12.5, lbl)
+            c.drawString(52, y - 10, lbl)
+            c.setFillColor(colors.HexColor("#1a1a1a"))
             c.setFont(font_reg, 8.5)
-            c.drawString(180, y - 12.5, val)
-            y -= 18
-        y -= 8
+            c.drawString(165, y - 10, val)
+            c.restoreState()
+            y -= 15
+        y -= 18
 
-        draw_box(45, y, 240, 44, fill_rgb=(0.92, 0.95, 0.98))
-        draw_box(285, y, width - 330, 44)
-        c.setFont(font_bld, 14)
-        c.drawCentredString(165, y - 27, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+        # 3. Τίτλος "ΠΡΟΣΦΟΡΑ" (αριστερά) + Ημερομηνία/Τόπος/Αρ. προσφοράς (δεξιά) + πράσινη γραμμή
+        c.saveState()
+        c.setFillColor(TSOTSIS_GREEN)
+        c.setFont(font_bld, 16)
+        c.drawString(52, y - 22, p_cfg["doc_type_en"] if is_english else p_cfg["doc_type_gr"])
+
+        c.setFillColor(colors.HexColor("#1a1a1a"))
+        c.setFont(font_bld, 8.5)
+        lbl_date = "Ημερομηνία: " if not is_english else "Date: "
+        lbl_place = "Τόπος: " if not is_english else "Place: "
+        lbl_num = "Αρ. προσφοράς: " if not is_english else "Offer No.: "
+
+        # Δεξιά στοίχιση στοιχείων προσφοράς
+        r_edge = width - 50
         c.setFont(font_reg, 8.5)
-        c.drawString(292, y - 13, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-        c.drawString(292, y - 25, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg['city']}")
-        c.drawString(292, y - 37, f"{'Αρ. προσφοράς' if not is_english else 'Offer No.'}: _________")
+        c.drawRightString(r_edge, y - 6, offer_date.strftime('%d/%m/%Y'))
+        w_d = c.stringWidth(offer_date.strftime('%d/%m/%Y'), font_reg, 8.5)
+        c.setFont(font_bld, 8.5)
+        c.drawRightString(r_edge - w_d, y - 6, lbl_date)
+
+        c.setFont(font_reg, 8.5)
+        c.drawRightString(r_edge, y - 18, p_cfg['city'])
+        w_p = c.stringWidth(p_cfg['city'], font_reg, 8.5)
+        c.setFont(font_bld, 8.5)
+        c.drawRightString(r_edge - w_p, y - 18, lbl_place)
+
+        c.setFont(font_reg, 8.5)
+        c.drawRightString(r_edge, y - 30, "_______")
+        w_n = c.stringWidth("_______", font_reg, 8.5)
+        c.setFont(font_bld, 8.5)
+        c.drawRightString(r_edge - w_n, y - 30, lbl_num)
+
+        # Σκούρα πράσινη οριζόντια γραμμή κάτω από το ΠΡΟΣΦΟΡΑ
+        c.setStrokeColor(TSOTSIS_GREEN)
+        c.setLineWidth(1.4)
+        c.line(45, y - 37, width - 45, y - 37)
+        c.restoreState()
         y -= 52
 
+        # 4. Πίνακας Στοιχείων Πελάτη (απαλό πράσινο αριστερά, λευκό δεξιά)
         c_rows = [
             ("Προς:" if not is_english else "To:", client_data.get("name", "")),
             ("Διεύθυνση:" if not is_english else "Address:", client_data.get("address", "")),
@@ -1903,14 +1960,18 @@ def _generate_tabular_partner_pdf(
             ("Τηλέφωνο:" if not is_english else "Phone:", client_data.get("mobile", "")),
         ]
         for lbl, val in c_rows:
-            draw_box(45, y, 130, 18, fill_rgb=(0.96, 0.96, 0.96))
-            draw_box(175, y, width - 220, 18)
+            draw_box(45, y, 105, 19, fill_color=TSOTSIS_LIGHT, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+            draw_box(150, y, width - 195, 19, fill_color=colors.white, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+            c.saveState()
+            c.setFillColor(TSOTSIS_GREEN)
             c.setFont(font_bld, 8.5)
-            c.drawString(50, y - 12.5, lbl)
+            c.drawString(52, y - 13, lbl)
+            c.setFillColor(colors.HexColor("#1a1a1a"))
             c.setFont(font_reg, 8.5)
-            c.drawString(180, y - 12.5, val)
-            y -= 18
-        y -= 10
+            c.drawString(157, y - 13, val)
+            c.restoreState()
+            y -= 19
+        y -= 16
 
     elif mode == "table_koutziaris":
         if p_logo and os.path.exists(p_logo):
@@ -1995,7 +2056,7 @@ def _generate_tabular_partner_pdf(
         y -= 44
 
     if mode == "table_tsotsis":
-        col_widths = [26, 254, 34, 52, 70, 69]
+        col_widths = [28, 224, 38, 62, 76, 77]
         headers = (
             ["Α/Α", "ΠΕΡΙΓΡΑΦΗ ΕΙΔΟΥΣ", "Μ/Μ", "ΠΟΣΟΤΗΤΑ", "ΤΙΜΗ ΜΟΝΑΔΑΣ €", "ΚΑΘΑΡΗ ΑΞΙΑ €"]
             if not is_english else
@@ -2012,9 +2073,17 @@ def _generate_tabular_partner_pdf(
     def draw_table_header(curr_y):
         x_cur = 45
         for w_c, h_txt in zip(col_widths, headers):
-            draw_box(x_cur, curr_y, w_c, 22, fill_rgb=(0.90, 0.92, 0.94))
-            c.setFont(font_bld, 7.6)
-            c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
+            if mode == "table_tsotsis":
+                draw_box(x_cur, curr_y, w_c, 22, fill_color=TSOTSIS_GREEN, stroke_color=TSOTSIS_GREEN, stroke_w=0.6)
+                c.saveState()
+                c.setFillColor(colors.white)
+                c.setFont(font_bld, 7.6)
+                c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
+                c.restoreState()
+            else:
+                draw_box(x_cur, curr_y, w_c, 22, fill_rgb=(0.90, 0.92, 0.94))
+                c.setFont(font_bld, 7.6)
+                c.drawCentredString(x_cur + w_c / 2.0, curr_y - 14, h_txt)
             x_cur += w_c
         return curr_y - 22
 
@@ -2042,7 +2111,7 @@ def _generate_tabular_partner_pdf(
         para = Paragraph(desc_full, style_p)
         desc_col_w = col_widths[1] - 10
         _, p_h = para.wrap(desc_col_w, height)
-        row_h = max(26, p_h + 12)
+        row_h = max(36, p_h + 14)
 
         if y - row_h < 155:
             c.showPage()
@@ -2051,23 +2120,26 @@ def _generate_tabular_partner_pdf(
 
         x_cur = 45
         for w_c in col_widths:
-            draw_box(x_cur, y, w_c, row_h)
+            if mode == "table_tsotsis":
+                draw_box(x_cur, y, w_c, row_h, fill_color=colors.white, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+            else:
+                draw_box(x_cur, y, w_c, row_h)
             x_cur += w_c
 
         c.setFont(font_reg, 8.5)
-        c.drawCentredString(45 + col_widths[0] / 2.0, y - 15, str(idx))
-        para.drawOn(c, 45 + col_widths[0] + 5, y - p_h - 6)
+        c.drawCentredString(45 + col_widths[0] / 2.0, y - 16, str(idx))
+        para.drawOn(c, 45 + col_widths[0] + 5, y - p_h - 7)
 
         x_mm = 45 + col_widths[0] + col_widths[1]
-        c.drawCentredString(x_mm + col_widths[2] / 2.0, y - 15, "ΤΕΜ" if not is_english else "PCS")
+        c.drawCentredString(x_mm + col_widths[2] / 2.0, y - 16, "ΤΕΜ" if not is_english else "PCS")
         x_qty = x_mm + col_widths[2]
-        c.drawCentredString(x_qty + col_widths[3] / 2.0, y - 15, str(qty))
+        c.drawCentredString(x_qty + col_widths[3] / 2.0, y - 16, str(qty))
 
         if mode == "table_tsotsis":
             x_up = x_qty + col_widths[3]
-            c.drawRightString(x_up + col_widths[4] - 5, y - 15, f"{unit_p:,.2f} €")
+            c.drawRightString(x_up + col_widths[4] - 6, y - 16, f"{unit_p:,.2f} €")
             x_net = x_up + col_widths[4]
-            c.drawRightString(x_net + col_widths[5] - 5, y - 15, f"{line_net:,.2f} €")
+            c.drawRightString(x_net + col_widths[5] - 6, y - 16, f"{line_net:,.2f} €")
         else:
             x_net = x_qty + col_widths[3]
             c.drawRightString(x_net + col_widths[4] - 5, y - 15, f"{line_net:,.2f} €")
@@ -2083,66 +2155,120 @@ def _generate_tabular_partner_pdf(
         y = height - 45
 
     if mode == "table_tsotsis":
+        y -= 10
         tot_rows = [
             ("Συνολική καθαρή αξία" if not is_english else "Total Net Value", f"{total_net:,.2f} €", False),
             (f"Φ.Π.Α. {vat_pct_int}%" if not is_english else f"VAT {vat_pct_int}%", f"{total_vat:,.2f} €", False),
             ("Συνολικό ποσό προσφοράς" if not is_english else "Total Offer Amount", f"{total_gross:,.2f} €", True),
         ]
+        # Πίνακας συνόλων δεξιά, ακριβώς όπως στην εικόνα
+        tot_lbl_w = 165
+        tot_val_w = 95
+        tot_x = width - 45 - (tot_lbl_w + tot_val_w)
+
+        for idx_t, (t_lbl, t_val, is_final) in enumerate(tot_rows):
+            if is_final:
+                draw_box(tot_x, y, tot_lbl_w, 20, fill_color=TSOTSIS_GREEN, stroke_color=TSOTSIS_GREEN, stroke_w=0.6)
+                draw_box(tot_x + tot_lbl_w, y, tot_val_w, 20, fill_color=TSOTSIS_LIGHT, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+                c.saveState()
+                c.setFillColor(colors.white)
+                c.setFont(font_bld, 8.8)
+                c.drawRightString(tot_x + tot_lbl_w - 8, y - 13.5, t_lbl)
+                c.setFillColor(TSOTSIS_GREEN)
+                c.drawRightString(tot_x + tot_lbl_w + tot_val_w - 8, y - 13.5, t_val)
+                c.restoreState()
+            else:
+                bg_c = TSOTSIS_LIGHT if idx_t == 0 else TSOTSIS_LIGHT_ALT
+                draw_box(tot_x, y, tot_lbl_w, 19, fill_color=bg_c, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+                draw_box(tot_x + tot_lbl_w, y, tot_val_w, 19, fill_color=colors.white, stroke_color=TSOTSIS_BORDER, stroke_w=0.6)
+                c.saveState()
+                c.setFillColor(colors.HexColor("#1a1a1a"))
+                c.setFont(font_reg, 8.5)
+                c.drawRightString(tot_x + tot_lbl_w - 8, y - 13, t_lbl)
+                c.drawRightString(tot_x + tot_lbl_w + tot_val_w - 8, y - 13, t_val)
+                c.restoreState()
+            y -= 20 if is_final else 19
     else:
         tot_rows = [
             ("Συνολική καθαρή αξία:" if not is_english else "Total Net Value:", f"{total_net:,.2f} €", False),
             (f"Φ.Π.Α. {vat_pct_int}%:" if not is_english else f"VAT {vat_pct_int}%:", f"{total_vat:,.2f} €", False),
             ("Συνολική αξία σε ευρώ:" if not is_english else "Total Value in Euro:", f"{total_gross:,.2f} €", True),
         ]
+        lbl_w = sum(col_widths[:-1])
+        val_w = col_widths[-1]
+        for t_lbl, t_val, is_bold in tot_rows:
+            draw_box(45, y, lbl_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+            draw_box(45 + lbl_w, y, val_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
+            c.setFont(font_bld if is_bold else font_reg, 8.8)
+            c.drawRightString(45 + lbl_w - 8, y - 13, t_lbl)
+            c.drawRightString(45 + lbl_w + val_w - 5, y - 13, t_val)
+            y -= 19
 
-    lbl_w = sum(col_widths[:-1])
-    val_w = col_widths[-1]
-    for t_lbl, t_val, is_bold in tot_rows:
-        draw_box(45, y, lbl_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
-        draw_box(45 + lbl_w, y, val_w, 19, fill_rgb=(0.95, 0.95, 0.95) if is_bold else None)
-        c.setFont(font_bld if is_bold else font_reg, 8.8)
-        c.drawRightString(45 + lbl_w - 8, y - 13, t_lbl)
-        c.drawRightString(45 + lbl_w + val_w - 5, y - 13, t_val)
-        y -= 19
-
-    y -= 10
+    y -= 22
 
     if mode == "table_tsotsis":
-        left_w = 325
-        right_w = width - 90 - left_w
-        box_h = 105
-        draw_box(45, y, left_w, box_h)
-        draw_box(45 + left_w, y, right_w, box_h)
+        # Αριστερά: Όροι Προσφοράς (χωρίς εξωτερικό μαύρο κουτί, με πράσινους τίτλους όπως στην εικόνα)
+        left_w = 305
+        c.saveState()
+        c.setFillColor(colors.HexColor("#1a1a1a"))
+        c.setFont(font_bld, 8.8)
+        c.drawString(48, y - 10, "ΟΡΟΙ ΠΡΟΣΦΟΡΑΣ" if not is_english else "OFFER TERMS")
 
-        c.setFont(font_bld, 8.5)
-        c.drawString(52, y - 14, "ΟΡΟΙ ΠΡΟΣΦΟΡΑΣ" if not is_english else "OFFER TERMS")
+        c.setFillColor(TSOTSIS_GREEN)
+        c.setFont(font_bld, 8.0)
+        c.drawString(48, y - 24, "Ισχύς προσφοράς:")
+        c.drawString(48, y - 37, "Τρόπος πληρωμής:")
+        c.drawString(48, y - 50, "Παράδοση:")
+
+        c.setFillColor(colors.HexColor("#1a1a1a"))
         c.setFont(font_reg, 8.0)
-        c.drawString(52, y - 28, "Ισχύς προσφοράς: ____________________")
-        c.drawString(52, y - 41, "Τρόπος πληρωμής: ____________________")
-        c.drawString(52, y - 54, "Παράδοση: ____________________")
+        c.drawString(125, y - 24, "_______________________")
+        c.drawString(128, y - 37, "_______________________")
+        c.drawString(96, y - 50, "_______________________")
+        c.restoreState()
 
-        note_style = ParagraphStyle(name='TsotsisNote', fontName=font_reg, fontSize=7.2, leading=9.5)
+        note_style = ParagraphStyle(
+            name='TsotsisNote',
+            fontName=font_reg,
+            fontSize=7.2,
+            leading=9.5,
+            textColor=colors.HexColor("#333333")
+        )
         note_p = Paragraph(
             "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, "
             "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.",
             note_style
         )
-        note_p.wrap(left_w - 14, 50)
-        note_p.drawOn(c, 52, y - 96)
+        note_p.wrap(left_w, 50)
+        note_p.drawOn(c, 48, y - 82)
 
-        rx = 45 + left_w
-        c.setFont(font_bld, 8.0)
-        c.drawCentredString(rx + right_w / 2.0, y - 13, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
+        # Δεξιά: Σφραγίδα - Υπογραφή με πράσινη διαχωριστική γραμμή
+        sig_w = 195
+        rx = width - 45 - sig_w
+        c.saveState()
+        c.setFillColor(colors.HexColor("#1a1a1a"))
+        c.setFont(font_reg, 8.2)
+        c.drawCentredString(rx + sig_w / 2.0, y - 10, "ΣΦΡΑΓΙΔΑ - ΥΠΟΓΡΑΦΗ")
+
+        c.setStrokeColor(TSOTSIS_GREEN)
+        c.setLineWidth(1.0)
+        c.line(rx, y - 36, rx + sig_w, y - 36)
+        c.restoreState()
+
         if p_sig and os.path.exists(p_sig):
-            c.drawImage(p_sig, rx + 12, y - 98, width=right_w - 24, height=78, preserveAspectRatio=True, mask='auto')
+            c.drawImage(p_sig, rx + 12, y - 98, width=sig_w - 24, height=60, preserveAspectRatio=True, mask='auto')
         else:
-            c.setFont(font_bld, 7.5)
-            c.drawCentredString(rx + right_w / 2.0, y - 34, "ΤΣΟΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
+            c.saveState()
+            c.setFillColor(TSOTSIS_GREEN)
+            c.setFont(font_bld, 7.8)
+            c.drawCentredString(rx + sig_w / 2.0, y - 47, "ΤΣΩΤΣΗ Π. ΧΡΥΣΑΝΘΗ")
+            c.setFillColor(colors.HexColor("#1a1a1a"))
             c.setFont(font_reg, 7.0)
-            c.drawCentredString(rx + right_w / 2.0, y - 46, "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ")
-            c.drawCentredString(rx + right_w / 2.0, y - 57, "ΘΕΡΜΑΝΣΗ")
-            c.drawCentredString(rx + right_w / 2.0, y - 68, "ΑΦΜ 069924120 - ΔΟΥ ΕΔΕΣΣΑΣ")
-            c.drawCentredString(rx + right_w / 2.0, y - 79, "ΤΗΛ. 2381031203 - ΚΙΝ. 6974096873")
+            c.drawCentredString(rx + sig_w / 2.0, y - 57, "ΑΡΔΕΥΤΙΚΑ - ΥΔΡΑΥΛΙΚΑ")
+            c.drawCentredString(rx + sig_w / 2.0, y - 66, "ΘΕΡΜΑΝΣΗ")
+            c.drawCentredString(rx + sig_w / 2.0, y - 75, "ΑΦΜ 069924120 - ΔΟΥ ΕΔΕΣΣΑΣ")
+            c.drawCentredString(rx + sig_w / 2.0, y - 84, "ΤΗΛ. 2381031203 - ΚΙΝ. 6974096873")
+            c.restoreState()
     else:
         has_tractor = any(it.get("cat") == "Τρακτέρ" for it in cart_items)
         c.setFont(font_reg, 7.8)
