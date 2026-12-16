@@ -110,7 +110,7 @@ PETROPOULOS_THESS_SELLERS_BY_EMAIL = {
         ],
     },
     "anastasiost@petropoulos.com": {
-        "name": "ΤΑΣΟΣ",
+        "name": "ΑΝΑΣΤΑΣΙΟΣ ΤΟΡΠΟΥΖΙΔΗΣ",
         "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
         "phone": "23160 120 80",
         "afm": PETROPOULOS_COMMON_AFM,
@@ -120,7 +120,7 @@ PETROPOULOS_THESS_SELLERS_BY_EMAIL = {
         ],
     },
     "dimitrisv@petropoulos.com": {
-        "name": "ΔΗΜΗΤΡΗΣ",
+        "name": "ΔΗΜΗΤΡΗΣ ΒΙΤΤΗΣ",
         "title": "ΕΠΙΘΕΩΡΗΤΗΣ ΠΩΛΗΣΕΩΝ - ΤΜΗΜΑ ΕΛΞΙΣ ΠΕΤΡΟΠΟΥΛΟΣ",
         "phone": "23160 120 80",
         "afm": PETROPOULOS_COMMON_AFM,
