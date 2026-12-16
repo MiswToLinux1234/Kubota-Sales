@@ -2338,8 +2338,20 @@ def _generate_tabular_partner_pdf(
             "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.",
             note_style
         )
-        note_p.wrap(left_w, 50)
-        note_p.drawOn(c, 48, y - 82)
+        _, h_note1 = note_p.wrap(left_w, 50)
+        note_p.drawOn(c, 48, y - 56 - h_note1)
+
+        has_tractor_ts = any(
+            "τρακτ" in str(it.get("cat", "")).lower() or "ελκυστ" in str(it.get("cat", "")).lower()
+            for it in cart_items
+        )
+        if has_tractor_ts:
+            note_p2 = Paragraph(
+                "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι σύγχρονος, νέας τεχνολογίας και με επίπεδο ρύπων κινητήρα φάσης V.",
+                note_style
+            )
+            _, h_note2 = note_p2.wrap(left_w, 50)
+            note_p2.drawOn(c, 48, y - 60 - h_note1 - h_note2)
 
         sig_w = 195
         rx = width - 45 - sig_w
@@ -2369,12 +2381,25 @@ def _generate_tabular_partner_pdf(
             c.restoreState()
     else:
         has_tractor = any(it.get("cat") == "Τρακτέρ" for it in cart_items)
-        c.setFont(font_reg, 7.8)
-        c.drawString(45, y - 10, "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.")
-        y -= 13
+        note_st = ParagraphStyle(name='PartnerFootNote', fontName=font_reg, fontSize=7.8, leading=10.5)
+
+        p1 = Paragraph(
+            "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, "
+            "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.",
+            note_st
+        )
+        _, h1 = p1.wrap(width - 90, 60)
+        p1.drawOn(c, 45, y - h1)
+        y -= (h1 + 5)
+
         if has_tractor:
-            c.drawString(45, y - 10, "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι σύγχρονος, νέας τεχνολογίας και με επίπεδο ρύπων κινητήρα φάσης V.")
-            y -= 18
+            p2 = Paragraph(
+                "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι σύγχρονος, νέας τεχνολογίας και με επίπεδο ρύπων κινητήρα φάσης V.",
+                note_st
+            )
+            _, h2 = p2.wrap(width - 90, 60)
+            p2.drawOn(c, 45, y - h2)
+            y -= (h2 + 12)
         else:
             y -= 8
 
