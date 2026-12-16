@@ -3098,6 +3098,38 @@ def generate_pdf_bytes(
 
     y -= 4
     check_space(70)
+    
+    if layout_id == "petropoulos":
+        petr_note_st = ParagraphStyle(
+            name='PetropoulosFootNote',
+            fontName=font_reg,
+            fontSize=8.2,
+            leading=11.0,
+            textColor=colors.HexColor("#222222")
+        )
+        p_petr1 = Paragraph(
+            "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση, "
+            "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.",
+            petr_note_st
+        )
+        _, h_p1 = p_petr1.wrap(width - 100, 60)
+        check_space(h_p1 + 14)
+        p_petr1.drawOn(c, 50, y - h_p1)
+        y -= (h_p1 + 6)
+
+        has_tractor_petr = any(
+            "τρακτ" in str(it.get("cat", "")).lower() or "ελκυστ" in str(it.get("cat", "")).lower()
+            for it in cart_items
+        )
+        if has_tractor_petr:
+            p_petr2 = Paragraph(
+                "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι σύγχρονος, νέας τεχνολογίας και με επίπεδο ρύπων κινητήρα φάσης V.",
+                petr_note_st
+            )
+            _, h_p2 = p_petr2.wrap(width - 100, 60)
+            check_space(h_p2 + 14)
+            p_petr2.drawOn(c, 50, y - h_p2)
+            y -= (h_p2 + 10)
 
     compliance_line = (
         "Ο ελκυστήρας διαθέτει ελληνική και ευρωπαϊκή έγκριση τύπου και τα παρελκόμενα σήμανση CE. "
