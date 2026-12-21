@@ -2,6 +2,10 @@ import os
 import re
 from datetime import datetime, timedelta
 import streamlit as st
+import io
+from docx import Document
+from docx.shared import Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
@@ -226,7 +230,7 @@ database = {
 
     # --- 2. ΥΠΟΛΟΙΠΑ ΚΛΑΣΙΚΑ ΜΟΝΤΕΛΑ KUBOTA ---
     "B1181D-EC": {"cat": "Τρακτέρ", "series": "Σειρά B1 - Stage V", "hp": 17, "price": 14500, "info": "17 HP - Σειρά B1", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου B1181D-EC."},
-    "B1241D-EC": {"cat": "Τρακτέρ", "series": "Σειρά B1 - Stage V", "hp": 22, "price": 15500, "info": "22 HP - Mid ROPS", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου B1241D-EC με αψίδα προστασίας εγκεκριμένου τύπου."},
+    "B1241D-EC": {"cat": "Τρακτέρ", "series": "Σειρά B1 - Stage V", "hp": 22, "price": 15500, "info": "22 HP - Mid ROPS", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου B1241D-EC με θάλαμο ασφαλείας εγκεκριμένου τύπου."},
     "B2261DB-M5-S5": {"cat": "Τρακτέρ", "series": "Σειρά B2 - Stage V", "hp": 25, "price": 17500, "info": "25 HP - Σειρά B2", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου B2261DB-M5-S5."},
     "B2261 HDB-C-S5": {"cat": "Τρακτέρ", "series": "Σειρά B2 - Stage V", "hp": 25, "price": 27000, "info": "25 HP - Υδροστατικό, Καμπίνα", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA B2261 HDB-C-S5 με υδροστατικό κιβώτιο ταχυτήτων και εργοστασιακή καμπίνα."},
     "LX351-F-R": {"cat": "Τρακτέρ", "series": "Σειρά LX - Stage V", "hp": 35, "price": 33500, "info": "35 HP - Υδροστατικό κιβώτιο ταχυτήτων, ROPS", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA LX351-F-R με υδροστατικό κιβώτιο ταχυτήτων και ROPS."},
@@ -241,7 +245,7 @@ database = {
     "L2552DHC": {"cat": "Τρακτέρ", "series": "Νέα Σειρά L2 - Stage V", "hp": 54, "price": 50000, "info": "54 HP - Υδροστατικό κιβώτιο ταχυτήτων, Καμπίνα", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA L2552DHC με καμπίνα."},
     "L2622DHC": {"cat": "Τρακτέρ", "series": "Νέα Σειρά L2 - Stage V", "hp": 62, "price": 58000, "info": "62 HP - Υδροστατικό κιβώτιο ταχυτήτων, Καμπίνα", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA L2622DHC με καμπίνα."},
     "M5072N": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 74, "price": 57500, "info": "74 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5072N."},
-    "M5-092N36-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 94, "price": 67500, "info": "94 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου M5092N36-EC με αψίδα προστασίας εγκεκριμένου τύπου."},
+    "M5-092N36-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 94, "price": 67500, "info": "94 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου M5092N36-EC με θάλαμο ασφαλείας εγκεκριμένου τύπου."},
     "M5-112NQ-EC": {"cat": "Τρακτέρ", "series": "Σειρά M5002-NARROW - Stage V", "hp": 115, "price": 78000, "info": "115 HP - Ηλεκτρό-υδραυλική ρεβέρσα 36/36 (Cab)", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M5-112NQ-EC."},
     "M4063 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 66, "price": 47500, "info": "66 HP - Ηλεκτρο-υδραυλική ρεβέρσα 18/18", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4063 DTH."},
     "M4073 DTH": {"cat": "Τρακτέρ", "series": "Σειρά M4003 - Stage V", "hp": 74, "price": 51500, "info": "74 HP - Ηλεκτρο-υδραυλική ρεβέρσα 36/36", "desc": "Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα KUBOTA M4073 DTH."},
@@ -669,8 +673,38 @@ database = {
     "VM2 (ΧΩΡΙΣ ΠΛΑΤΦΟΡΜΑ - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 37500.00, "info": "Χωρίς πλατφόρμα — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM2 (τοποθέτηση σε φορτωτή 4 σημείων) με κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
     "VM2 (DGA100 - Z10)": {"cat": "Agromelca", "series": "Μπροστά σε φορτωτή (4 σημεία)", "price": 53500.00, "info": "Πλατφόρμα DGA100 μ.Αποφλοιωτές — Κεφαλή Z10 — Joystick Cobra", "desc": "Εμπρόσθιο δονητικό μηχάνημα συγκομιδής AGROMELCA VM2 (τοποθέτηση σε φορτωτή 4 σημείων) με πλατφόρμα DGA100 με αποφλοιωτές, κεφαλή δόνησης Z10 και χειριστήριο Joystick Cobra."},
     "ΣΚΕΤΗ ΟΜΠΡΕΛΑ ΓΙΑ ΕΛΙΕΣ": {"cat": "Agromelca", "series": "Παρελκόμενα Agromelca", "price": 14000.00, "info": "Ομπρέλα συλλογής ελιάς — Joystick Cobra", "desc": "Ομπρέλα συλλογής ελιάς AGROMELCA με υδραυλικό άνοιγμα/κλείσιμο και χειριστήριο Joystick Cobra."},
+    
+    #----ID DAVID ----#
+     "cat": "ID-DAVID",
+        "model": "ID-REX (5 δίσκοι)",
+        "desc": (
+            "Καινούργιο υδραυλικό περιστροφικό κλαδευτικό μηχάνημα δέντρων με 5 δίσκους ID-DAVID τύπου ID-REX, "
+            "περιλαμβάνει αυτόνομη υδραυλική μονάδα με ψυγείο λαδιού και βάση προσαρμογής.\n"
+            "Το μηχάνημα διαθέτει πιστοποίηση CE και είναι σύμφωνο με όλες τις ευρωπαϊκές και ελληνικές διατάξεις."
+        ),
+         "cat": "ID-DAVID",
+        "model": "ID-REX (6 δίσκοι)",
+        "desc": (
+            "Καινούργιο υδραυλικό περιστροφικό κλαδευτικό μηχάνημα δέντρων με 6 δίσκους ID-DAVID τύπου ID-REX, "
+            "περιλαμβάνει αυτόνομη υδραυλική μονάδα με ψυγείο λαδιού και βάση προσαρμογής.\n"
+            "Το μηχάνημα διαθέτει πιστοποίηση CE και είναι σύμφωνο με όλες τις ευρωπαϊκές και ελληνικές διατάξεις."
+        ),
+            "cat": "ID-DAVID",
+        "model": "ID-V1 (5 δίσκοι)",
+        "desc": (
+            "Καινούργιο υδραυλικό περιστροφικό κλαδευτικό μηχάνημα δέντρων με 5 δίσκους ID-DAVID τύπου ID-V1, "
+            "περιλαμβάνει αυτόνομη υδραυλική μονάδα με ψυγείο λαδιού και βάση προσαρμογής.\n"
+            "Το μηχάνημα διαθέτει πιστοποίηση CE και είναι σύμφωνο με όλες τις ευρωπαϊκές και ελληνικές διατάξεις."
+        ),
+          "cat": "ID-DAVID",
+        "model": "ID-V1 (6 δίσκοι)",
+        "desc": (
+            "Καινούργιο υδραυλικό περιστροφικό κλαδευτικό μηχάνημα δέντρων με 6 δίσκους ID-DAVID τύπου ID-V1, "
+            "περιλαμβάνει αυτόνομη υδραυλική μονάδα με ψυγείο λαδιού και βάση προσαρμογής.\n"
+            "Το μηχάνημα διαθέτει πιστοποίηση CE και είναι σύμφωνο με όλες τις ευρωπαϊκές και ελληνικές διατάξεις."
+        ),
 }
-
+    
 
 
 # ΣΥΝΕΡΓΑΤΕΣ / ΕΤΑΙΡΕΙΕΣ ΑΝΑ ΠΕΡΙΟΧΗ
@@ -1259,7 +1293,7 @@ def _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is
             f"Διαθέτει διπλό διαφορικό, τετρακύλινδρο κινητήρα diesel κατηγορίας ρύπων φάση V, υδρόψυκτο, με ισχύ κινητήρα {hp_gr}, "
             f"κιβώτιο 6 ταχυτήτων με 3 ομάδες και Hi-Lo συνολικών ταχυτήτων 36/36 (εμπρός/πίσω). "
             f"Ηλεκτρο-υδραυλική ρεβέρσα, ηλεκτρο-υδραυλική εμπλοκή μπροστινού διαφορικού και ηλεκτρο-υδραυλική ενεργοποίηση δυναμοδότη (PTO). "
-            f"2 μνήμες στροφών και σύστημα σταθεροποίησης στροφών. Με αψίδα προστασίας εγκεκριμένου τύπου.",
+            f"2 μνήμες στροφών και σύστημα σταθεροποίησης στροφών. Με θάλαμο ασφαλείας εγκεκριμένου τύπου.",
             is_en=False
         )
 
@@ -1271,7 +1305,7 @@ def _build_narrow_text_by_style(style_key, model_key, hp_val, hp_gr, has_cab, is
                 f"Με καμπίνα ασφαλείας εγκεκριμένου τύπου με Air Condition."
             )
         return (
-            f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key} με αψίδα προστασίας, ισχύος {hp_gr}. "
+            f"Ένα καινούριο και αμεταχείριστο γεωργικό ελκυστήρα KUBOTA {model_key} με θάλαμο ασφαλείας, ισχύος {hp_gr}. "
             f"Με ηλεκτροϋδραυλική αλλαγή κατεύθυνσης (ρεβέρσα) και εμπλοκή PTO. Σασμάν 36/36 ταχυτήτων."
         )
 
@@ -1671,7 +1705,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
     else:
         if cat_name == "Τρακτέρ":
             hp_str = f"με κινητήρα diesel stage V, ισχύος {hp_val} HP" if hp_val else ""
-            cab_or_rops_gr = "με θάλαμο ασφαλείας (καμπίνα) με A/C" if has_cab_general else "και αψίδα προστασίας εγκεκριμένου τύπου"
+            cab_or_rops_gr = "με θάλαμο ασφαλείας (καμπίνα) με A/C" if has_cab_general else "και θάλαμο ασφαλείας εγκεκριμένου τύπου"
             text = f"Ένα καινούριο και αμεταχείριστό γεωργικό ελκυστήρα εργοστασίου κατασκευής KUBOTA Ιαπωνίας τύπου {model_key} {hp_str} {cab_or_rops_gr}. "
             text += f"Διαθέτει βασικό εξοπλισμό σειράς {series_name}."
             if t_category:
@@ -2509,24 +2543,24 @@ def generate_pdf_bytes(
                     "PETROPOULOS_GROUP_Logo_Colour-1.jpeg", "petropoulos_logo.jpeg", "petropoulos_logo.png", "logo.png"
                 ])
                 if logo_path:
-                    c.drawImage(logo_path, 50, height - 75, width=165, height=42, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(logo_path, 50, height - 85, width=215, height=55, preserveAspectRatio=True, mask='auto')
                 else:
-                    c.setFont(font_bld, 12)
+                    c.setFont(font_bld, 14)
                     c.drawString(50, height - 55, "ΠΕΤΡΟΣ ΠΕΤΡΟΠΟΥΛΟΣ ΑΕΒΕ")
 
                 elxis_logo = _find_first_asset(["ΕΛΞΙΣ-03.png", "ΕΛΞΙΣ-03.jpg", "elxis.png"])
                 if elxis_logo:
-                    c.drawImage(elxis_logo, width - 165, height - 62, width=115, height=30, preserveAspectRatio=True, mask='auto')
-                    hy = height - 72
+                    c.drawImage(elxis_logo, width - 210, height - 72, width=160, height=42, preserveAspectRatio=True, mask='auto')
+                    hy = height - 86
                 else:
-                    hy = height - 42
+                    hy = height - 45
 
-                c.setFont(font_reg, 8.5)
+                c.setFont(font_reg, 10.0)
                 c.drawRightString(width - 50, hy, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
-                c.drawRightString(width - 50, hy - 11, f"Email: {seller_data['email']}")
-                c.drawRightString(width - 50, hy - 22, f"{'Κιν.' if not is_english else 'Mob.'}: {seller_data['phone']}")
-                c.setFont(font_bld, 9)
-                c.drawRightString(width - 50, hy - 34, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+                c.drawRightString(width - 50, hy - 14, f"Email: {seller_data['email']}")
+                c.drawRightString(width - 50, hy - 28, f"{'Κιν.' if not is_english else 'Mob.'}: {seller_data['phone']}")
+                c.setFont(font_bld, 10.5)
+                c.drawRightString(width - 50, hy - 43, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
             elif layout_id == "filis":
                 # Πράσινη πάνω μπάρα
@@ -2577,72 +2611,72 @@ def generate_pdf_bytes(
                 # Αριστερά κάθετη μπορντό μπάρα σε όλο το ύψος του header
                 c.saveState()
                 c.setFillColor(MAIN_COL)
-                c.rect(50, height - 88, 8, 52, stroke=0, fill=1)
+                c.rect(50, height - 92, 8, 58, stroke=0, fill=1)
                 c.restoreState()
                 if p_logo and os.path.exists(p_logo):
-                    c.drawImage(p_logo, 66, height - 84, width=155, height=44, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(p_logo, 66, height - 90, width=205, height=58, preserveAspectRatio=True, mask='auto')
                 else:
                     c.saveState()
                     c.setFillColor(MAIN_COL)
-                    c.setFont(font_bld, 13.5)
+                    c.setFont(font_bld, 15.0)
                     c.drawString(66, height - 54, p_cfg["header_title"])
                     c.setFillColor(colors.HexColor("#333333"))
-                    c.setFont(font_reg, 8.3)
-                    c.drawString(66, height - 68, p_cfg["header_subtitle"])
+                    c.setFont(font_reg, 9.5)
+                    c.drawString(66, height - 70, p_cfg["header_subtitle"])
                     c.restoreState()
 
-                c.setFont(font_reg, 8.4)
+                c.setFont(font_reg, 9.8)
                 c.drawRightString(width - 50, height - 46, f"{'ΑΦΜ' if not is_english else 'VAT'}: {company_afm}")
                 if seller_data['phone']:
-                    c.drawRightString(width - 50, height - 58, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
-                c.setFont(font_bld, 9.2)
-                c.drawRightString(width - 50, height - 72, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
+                    c.drawRightString(width - 50, height - 60, f"{'Τηλ.' if not is_english else 'Tel.'}: {seller_data['phone']}")
+                c.setFont(font_bld, 10.5)
+                c.drawRightString(width - 50, height - 76, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
 
             elif layout_id == "mimilidis":
                 # Κεντρικό λογότυπο & στοιχεία στο κέντρο
                 if p_logo and os.path.exists(p_logo):
-                    c.drawImage(p_logo, (width - 160) / 2.0, height - 72, width=160, height=42, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(p_logo, (width - 215) / 2.0, height - 78, width=215, height=56, preserveAspectRatio=True, mask='auto')
                 else:
                     c.saveState()
                     c.setFillColor(MAIN_COL)
-                    c.setFont(font_bld, 14)
+                    c.setFont(font_bld, 15.5)
                     c.drawCentredString(width / 2.0, height - 48, p_cfg["header_title"])
                     c.setFillColor(colors.HexColor("#444444"))
-                    c.setFont(font_reg, 8.5)
-                    c.drawCentredString(width / 2.0, height - 62, p_cfg["header_subtitle"])
+                    c.setFont(font_reg, 9.5)
+                    c.drawCentredString(width / 2.0, height - 64, p_cfg["header_subtitle"])
                     c.restoreState()
                 c.saveState()
                 c.setStrokeColor(MAIN_COL)
                 c.setDash(4, 3)
-                c.line(50, height - 78, width - 50, height - 78)
+                c.line(50, height - 84, width - 50, height - 84)
                 c.restoreState()
 
             else:  # georgoulis
                 if p_logo and os.path.exists(p_logo):
-                    c.drawImage(p_logo, 50, height - 80, width=155, height=44, preserveAspectRatio=True, mask='auto')
+                    c.drawImage(p_logo, 50, height - 86, width=205, height=58, preserveAspectRatio=True, mask='auto')
                 else:
                     c.saveState()
                     c.setFillColor(MAIN_COL)
-                    c.setFont(font_bld, 13.5)
+                    c.setFont(font_bld, 15.0)
                     c.drawString(50, height - 52, p_cfg["header_title"])
                     c.setFillColor(colors.HexColor("#333333"))
-                    c.setFont(font_reg, 8.2)
-                    c.drawString(50, height - 65, p_cfg["header_subtitle"])
+                    c.setFont(font_reg, 9.4)
+                    c.drawString(50, height - 68, p_cfg["header_subtitle"])
                     c.restoreState()
 
                 # Διπλή γραμμή κάτω από το header
                 c.saveState()
                 c.setStrokeColor(MAIN_COL)
                 c.setLineWidth(1.6)
-                c.line(50, height - 85, width - 50, height - 85)
+                c.line(50, height - 91, width - 50, height - 91)
                 c.setLineWidth(0.6)
-                c.line(50, height - 88, width - 50, height - 88)
+                c.line(50, height - 94, width - 50, height - 94)
                 c.restoreState()
 
-                c.setFont(font_bld, 9)
+                c.setFont(font_bld, 10.5)
                 c.drawRightString(width - 50, height - 52, f"{'Ημερομηνία' if not is_english else 'Date'}: {offer_date.strftime('%d/%m/%Y')}")
-                c.setFont(font_reg, 8.4)
-                c.drawRightString(width - 50, height - 65, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg.get('city', 'ΘΕΣΣΑΛΟΝΙΚΗ')}")
+                c.setFont(font_reg, 9.8)
+                c.drawRightString(width - 50, height - 67, f"{'Τόπος' if not is_english else 'Place'}: {p_cfg.get('city', 'ΘΕΣΣΑΛΟΝΙΚΗ')}")
 
         # --- FOOTER ---
         if company == "Σούρτζης":
@@ -3182,6 +3216,81 @@ def generate_pdf_bytes(
     c.save()
     with open(pdf_filename, "rb") as f:
         return f.read()
+
+def generate_word_bytes(
+    seller_name, customer_name, customer_addr, customer_afm, customer_phone,
+    offer_date, cart_items, vat_rate, custom_footer_notes=""
+):
+    doc = Document()
+
+    # Τίτλος & Ημερομηνία
+    title = doc.add_heading("ΠΡΟΣΦΟΡΑ", level=1)
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    p_meta = doc.add_paragraph()
+    p_meta.add_run(f"Εταιρεία: {seller_name}\n").bold = True
+    p_meta.add_run(f"Ημερομηνία: {offer_date.strftime('%d/%m/%Y')}\n")
+    p_meta.add_run(f"Προς: {customer_name}\n")
+    if customer_addr:
+        p_meta.add_run(f"Διεύθυνση: {customer_addr}\n")
+    if customer_afm:
+        p_meta.add_run(f"ΑΦΜ / ΔΟΥ: {customer_afm}\n")
+    if customer_phone:
+        p_meta.add_run(f"Τηλέφωνο: {customer_phone}\n")
+
+    # Πίνακας ειδών
+    table = doc.add_table(rows=1, cols=5)
+    table.style = "Table Grid"
+    headers = ["Α/Α", "ΠΕΡΙΓΡΑΦΗ ΕΙΔΟΥΣ", "ΠΟΣ.", "ΤΙΜΗ ΜΟΝ. €", "ΚΑΘΑΡΗ ΑΞΙΑ €"]
+    for i, h in enumerate(headers):
+        cell = table.rows[0].cells[i]
+        cell.text = h
+        for run in cell.paragraphs[0].runs:
+            run.bold = True
+
+    grand_net = 0.0
+    for idx, item in enumerate(cart_items, start=1):
+        qty = item["qty"]
+        price = item["price"]
+        line_net = qty * price
+        grand_net += line_net
+
+        row_cells = table.add_row().cells
+        row_cells[0].text = str(idx)
+        desc = f"{item.get('model', '')}\n{item.get('desc', '')}"
+        if item.get("opt_eq"):
+            desc += f"\nΠροαιρετικός Εξοπλισμός:\n{item['opt_eq']}"
+        row_cells[1].text = desc
+        row_cells[2].text = str(qty)
+        row_cells[3].text = f"{price:,.2f} €"
+        row_cells[4].text = f"{line_net:,.2f} €"
+
+    # Σύνολα
+    grand_vat = grand_net * vat_rate
+    grand_gross = grand_net + grand_vat
+    vat_pct = int(round(vat_rate * 100))
+
+    doc.add_paragraph()
+    p_tot = doc.add_paragraph()
+    p_tot.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p_tot.add_run(f"Καθαρή Αξία: {grand_net:,.2f} €\n")
+    p_tot.add_run(f"Φ.Π.Α. {vat_pct}%: {grand_vat:,.2f} €\n")
+    r_gross = p_tot.add_run(f"ΤΕΛΙΚΟ ΣΥΝΟΛΟ: {grand_gross:,.2f} €")
+    r_gross.bold = True
+    r_gross.font.size = Pt(11.5)
+
+    # Επεξεργάσιμες Βεβαιώσεις / Καταλληλότητα
+    if custom_footer_notes.strip():
+        doc.add_paragraph()
+        p_note = doc.add_paragraph(custom_footer_notes.strip())
+        for run in p_note.runs:
+            run.font.size = Pt(9.5)
+            run.font.color.rgb = RGBColor(0x22, 0x22, 0x22)
+
+    buf = io.BytesIO()
+    doc.save(buf)
+    buf.seek(0)
+    return buf.getvalue()    
     
 # ==============================================================================
 # ΚΥΡΙΩΣ ΕΦΑΡΜΟΓΗ STREAMLIT (ΕΝΙΑΙΟ ΠΑΝΩ ΣΤΟΙΧΕΙΩΝ ΕΚΔΟΤΗ / ΠΩΛΗΤΗ)
@@ -3434,7 +3543,71 @@ with st.container(border=True):
             st.rerun()
 
         st.divider()
+        with st.expander("📝 Βεβαιώσεις & Καταλληλότητα (Επεξεργάσιμα)", expanded=True):
+            col_kat, col_vev = st.columns(2)
+            with col_kat:
+                kat_choice = st.selectbox(
+                    "Καταλληλότητα",
+                    [
+                        "Κείμενο για παρελκόμενα και CE",
+                        "Κείμενο για τρακτέρ & έγκριση τύπου",
+                        "Κείμενο και για τα δύο",
+                        "Κανένα",
+                    ],
+                    index=0,
+                )
+            with col_vev:
+                vev_choice = st.selectbox(
+                    "Βεβαιώσεις",
+                    [
+                        "Κανένα",
+                        "Κείμενο για ψεκαστικά",
+                        "Κείμενο για συρόμενα",
+                        "Κείμενο και για τα δύο",
+                    ],
+                    index=0,
+                )
 
+            KAT_TEXTS = {
+                "Κείμενο για παρελκόμενα και CE": (
+                    "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση CE, "
+                    "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία."
+                ),
+                "Κείμενο για τρακτέρ & έγκριση τύπου": (
+                    "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι καινούριος, αμεταχείριστος, σύγχρονος, "
+                    "νέας τεχνολογίας, με έγκριση τύπου και επίπεδο ρύπων κινητήρα φάσης V."
+                ),
+                "Κείμενο και για τα δύο": (
+                    "*Τα περιγραφόμενα επενδυτικά αγαθά είναι καινούρια και αμεταχείριστα και διαθέτουν σήμανση CE, "
+                    "πιστοποίηση και οτιδήποτε άλλο απαιτείται από την εθνική και ενωσιακή νομοθεσία.\n"
+                    "*Ο περιγραφόμενος γεωργικός ελκυστήρας είναι σύγχρονος, νέας τεχνολογίας, με έγκριση τύπου και επίπεδο ρύπων κινητήρα φάσης V."
+                ),
+                "Κανένα": "",
+            }
+
+            VEV_TEXTS = {
+                "Κανένα": "",
+                "Κείμενο για ψεκαστικά": (
+                    "*Το ψεκαστικό μηχάνημα συνοδεύεται από όλα τα απαραίτητα πιστοποιητικά και πληροί τις προδιαγραφές επιθεώρησης."
+                ),
+                "Κείμενο για συρόμενα": (
+                    "*Το συρόμενο μηχάνημα διαθέτει έγκριση/πιστοποίηση και πληροί τις απαιτήσεις ασφαλείας."
+                ),
+                "Κείμενο και για τα δύο": (
+                    "*Το ψεκαστικό μηχάνημα συνοδεύεται από όλα τα απαραίτητα πιστοποιητικά και πληροί τις προδιαγραφές επιθεώρησης.\n"
+                    "*Το συρόμενο μηχάνημα διαθέτει έγκριση/πιστοποίηση και πληροί τις απαιτήσεις ασφαλείας."
+                ),
+            }
+
+            default_notes = "\n".join(filter(None, [KAT_TEXTS[kat_choice], VEV_TEXTS[vev_choice]]))
+            custom_footer_notes = st.text_area(
+                "Τελικό κείμενο (μπορείτε να το τροποποιήσετε ελεύθερα πριν την εξαγωγή):",
+                value=default_notes,
+                height=115,
+            )
+        
+        
+         
         def _build_cart_for_target_company(target_comp):
             adapted = []
             for item in st.session_state.cart:
@@ -3556,10 +3729,23 @@ with st.container(border=True):
                 )
                 zf.writestr(f"Prosfora_{comp_iter}_{safe_client}_{c_date.strftime('%Y%m%d')}.pdf", comp_pdf)
 
-        col_dl1, col_dl2 = st.columns(2)
+        word_bytes = generate_word_bytes(
+            seller_name=seller_payload["name"] or company,
+            customer_name=client_payload["name"],
+            customer_addr=client_payload["address"],
+            customer_afm=client_payload["afm"],
+            customer_phone=client_payload["mobile"],
+            offer_date=effective_offer_date,
+            cart_items=single_cart,
+            vat_rate=vat_rate,
+            custom_footer_notes=custom_footer_notes,
+        )
+        word_file_name = f"Prosfora_{company}_{safe_client}_{effective_offer_date.strftime('%Y%m%d')}.docx"
+
+        col_dl1, col_dl2, col_dl3 = st.columns(3)
         with col_dl1:
             st.download_button(
-                label=f"📄 Λήψη Προσφοράς ({company})",
+                label=f"📄 PDF ({company})",
                 data=pdf_data,
                 file_name=file_name_out,
                 mime="application/pdf",
@@ -3567,7 +3753,15 @@ with st.container(border=True):
             )
         with col_dl2:
             st.download_button(
-                label=f"📦 Λήψη Όλων ({region}) σε ZIP",
+                label=f"📝 Word ({company})",
+                data=word_bytes,
+                file_name=word_file_name,
+                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                use_container_width=True
+            )
+        with col_dl3:
+            st.download_button(
+                label=f"📦 Όλα ({region}) ZIP",
                 data=zip_buf.getvalue(),
                 file_name=f"Prosfores_{region}_{safe_client}_{base_offer_date.strftime('%Y%m%d')}.zip",
                 mime="application/zip",
