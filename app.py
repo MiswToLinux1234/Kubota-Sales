@@ -3442,7 +3442,7 @@ with st.container(border=True):
 with st.container(border=True):
     st.subheader("➕ Επιλογή Μηχανήματος / Είδους")
 
-    categories = sorted(list(set(v["cat"] for v in database.values())))
+    categories = sorted(list(set(v["cat"] for v in database.values() if isinstance(v, dict) and "cat" in v)))
     selected_cat = st.selectbox("Κατηγορία", categories)
 
     cat_models = [k for k, v in database.items() if v["cat"] == selected_cat]
