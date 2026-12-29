@@ -1485,7 +1485,7 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             style_key = "filis"
         else:
             style_key = "sourtzis"
-            
+
     ID_NAMIC_SPECS = {
         "CR-XS-14-D": {"type_gr": "μονό", "blade": "49 cm", "row": "≥ 1,50 m", "kg": "420 kg", "hp": "30 hp", "dim": "1,20 × 0,90 × 1,30 m"},
         "CR-S-14-D":  {"type_gr": "μονό", "blade": "55 cm", "row": "≥ 1,85 m", "kg": "470 kg", "hp": "40 hp", "dim": "1,30 × 1,05 × 1,30 m"},
@@ -3520,7 +3520,7 @@ with st.container(border=True):
     selected_model = st.selectbox("Μοντέλο", cat_models)
 
     item_info = database[selected_model]
-    st.info(f"**{selected_model}** — {translate_info(item_info['info'], is_english)} | Ενδεικτική Τιμή: **{item_info['price']:,.2f} €**")
+    st.info(f"**{selected_model}** — {translate_info(item_info.get('info', item_info.get('desc', '')), is_english)} | Ενδεικτική Τιμή: **{item_info.get('price', 0.0):,.2f} €**")
 
     col_q, col_p, col_fl, col_ex = st.columns([1, 1.3, 1.3, 1.4])
     with col_q:
