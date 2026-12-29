@@ -3526,7 +3526,7 @@ with st.container(border=True):
     with col_q:
         qty = st.number_input("Ποσότητα", min_value=1, value=1, step=1)
     with col_p:
-        custom_price = st.number_input("Τιμή Μονάδας (€)", min_value=0.0, value=float(item_info["price"]), step=100.0, format="%.2f")
+        custom_price = st.number_input("Τιμή Μονάδας (€)", min_value=0.0, value=float(item_info.get("price", 0.0)), step=100.0, format="%.2f")
     with col_fl:
         has_front_linkage = st.checkbox("Εμπρόσθια ανάρτηση", value=False)
     with col_ex:
