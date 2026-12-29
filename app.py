@@ -703,6 +703,16 @@ database = {
             "περιλαμβάνει αυτόνομη υδραυλική μονάδα με ψυγείο λαδιού και βάση προσαρμογής.\n"
             "Το μηχάνημα διαθέτει πιστοποίηση CE και είναι σύμφωνο με όλες τις ευρωπαϊκές και ελληνικές διατάξεις."
         ),
+    "ID-DAVID ID-NAMIC CR-XS-14-D": {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-XS-14-D), μονό, γραμμή ≥ 1,50 m, 420 kg, 30 hp."},
+    "ID-DAVID ID-NAMIC CR-S-14-D":  {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-S-14-D), μονό, γραμμή ≥ 1,85 m, 470 kg, 40 hp."},
+    "ID-DAVID ID-NAMIC CR-M-14-D":  {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-M-14-D), μονό, γραμμή ≥ 2,45 m, 480 kg, 40 hp."},
+    "ID-DAVID ID-NAMIC CR-L-14-D":  {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-L-14-D), μονό, γραμμή ≥ 2,90 m, 520 kg, 45 hp."},
+    "ID-DAVID ID-NAMIC CR-XXS-14-P":{"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-XXS-14-P), διπλό, γραμμή 1,40–1,70 m, 500 kg, 35 hp."},
+    "ID-DAVID ID-NAMIC CR-XS-14-P": {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-XS-14-P), διπλό, γραμμή 1,60–2,05 m, 520 kg, 35 hp."},
+    "ID-DAVID ID-NAMIC CR-S-14-P":  {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-S-14-P), διπλό, γραμμή 1,95–2,60 m, 550 kg, 40 hp."},
+    "ID-DAVID ID-NAMIC CR-M-14-P":  {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-M-14-P), διπλό, γραμμή 2,55–3,20 m, 560 kg, 45 hp."},
+    "ID-DAVID ID-NAMIC CR-L-14-P":  {"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-L-14-P), διπλό, γραμμή 3,00–4,00 m, 600 kg, 50 hp."},
+    "ID-DAVID ID-NAMIC CR-MAX-14-P":{"cat": "ID-DAVID", "desc": "Αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID DAVID (CR-MAX-14-P), διπλό, γραμμή 3,60–5,10 m, 720 kg, 50 hp."},      
 }
     
 
@@ -1475,6 +1485,52 @@ def generate_auto_description(model_key, item_data, company_gr="Πετρόπου
             style_key = "filis"
         else:
             style_key = "sourtzis"
+            
+    ID_NAMIC_SPECS = {
+        "CR-XS-14-D": {"type_gr": "μονό", "blade": "49 cm", "row": "≥ 1,50 m", "kg": "420 kg", "hp": "30 hp", "dim": "1,20 × 0,90 × 1,30 m"},
+        "CR-S-14-D":  {"type_gr": "μονό", "blade": "55 cm", "row": "≥ 1,85 m", "kg": "470 kg", "hp": "40 hp", "dim": "1,30 × 1,05 × 1,30 m"},
+        "CR-M-14-D":  {"type_gr": "μονό", "blade": "55 cm", "row": "≥ 2,45 m", "kg": "480 kg", "hp": "40 hp", "dim": "1,15 × 1,60 × 1,30 m"},
+        "CR-L-14-D":  {"type_gr": "μονό", "blade": "65 cm", "row": "≥ 2,90 m", "kg": "520 kg", "hp": "45 hp", "dim": "1,15 × 1,90 × 1,30 m"},
+        "CR-XXS-14-P":{"type_gr": "διπλό", "blade": "49 cm", "row": "1,40–1,70 m", "kg": "500 kg", "hp": "35 hp", "dim": "1,45 × 0,80 × 1,30 m"},
+        "CR-XS-14-P": {"type_gr": "διπλό", "blade": "49 cm", "row": "1,60–2,05 m", "kg": "520 kg", "hp": "35 hp", "dim": "1,20 × 1,00 × 1,30 m"},
+        "CR-S-14-P":  {"type_gr": "διπλό", "blade": "55 cm", "row": "1,95–2,60 m", "kg": "550 kg", "hp": "40 hp", "dim": "1,30 × 1,35 × 1,30 m"},
+        "CR-M-14-P":  {"type_gr": "διπλό", "blade": "55 cm", "row": "2,55–3,20 m", "kg": "560 kg", "hp": "45 hp", "dim": "1,15 × 1,90 × 1,30 m"},
+        "CR-L-14-P":  {"type_gr": "διπλό", "blade": "65 cm", "row": "3,00–4,00 m", "kg": "600 kg", "hp": "50 hp", "dim": "1,15 × 2,20 × 1,30 m"},
+        "CR-MAX-14-P":{"type_gr": "διπλό", "blade": "65 cm", "row": "3,60–5,10 m", "kg": "720 kg", "hp": "50 hp", "dim": "1,15 × 2,85 × 1,30 m"},
+    }
+
+    for code, sp in ID_NAMIC_SPECS.items():
+        if code in str(model_key):
+            if style_key == "petropoulos":
+                base = (
+                    f"Ένα καινούργιο και αμεταχείριστο αναρτώμενο πολυμηχάνημα μηχανικής ζιζανιοκτονίας "
+                    f"εργοστασίου κατασκευής ID DAVID Ισπανίας. Τύπου ID NAMIC ({code}), {sp['type_gr']} για "
+                    f"κατεργασία πάνω στην γραμμή, με σύστημα αυτόματης ευαισθησίας με επαγωγικό αισθητήρα. "
+                    f"Ελάχιστη απαιτούμενη ισχύς {sp['hp']}."
+                )
+            elif style_key == "filis":
+                base = (
+                    f"Πολυμηχάνημα μηχανικής ζιζανιοκτονίας ID-DAVID, σειρά ID-NAMIC (κωδικός: {code}) — "
+                    f"καινούργιο, αμεταχείριστο, ισπανικής κατασκευής. Αναρτώμενο {sp['type_gr']} για εργασία "
+                    f"επί της γραμμής, εξοπλισμένο με σύστημα αυτόματης ευαισθησίας/επαγωγικό αισθητήρα και "
+                    f"υδραυλική ρύθμιση (MyFlow).\n"
+                    f"Πλάτος γραμμής: {sp['row']} | Λεπίδα: {sp['blade']} | Βάρος: {sp['kg']} | "
+                    f"Διαστάσεις (Μ×Π×Υ): {sp['dim']} | Ελάχιστη ισχύς: {sp['hp']}."
+                )
+            elif style_key == "sourtzis":
+                base = (
+                    f"Καινούριο αναρτώμενο μηχάνημα μηχανικής καταπολέμησης ζιζανίων ID-DAVID ID-NAMIC {code} "
+                    f"(Ισπανίας), {sp['type_gr']} για κατεργασία στη σειρά. Διαθέτει επαγωγικό αισθητήρα αυτόματης "
+                    f"ευαισθησίας και προορίζεται για γραμμές {sp['row']} (ελάχιστη ισχύς τρακτέρ {sp['hp']}, βάρος {sp['kg']})."
+                )
+            else:
+                base = item_data.get("desc", "")
+
+            if has_front_linkage:
+                base += f" {get_front_linkage_text(company_gr, is_en=is_en)}"
+            if include_extras_block:
+                base += f"\n{get_includes_block_text(False, is_en=is_en)}"
+            return base        
 
     harvester_includes_gr = (
         "Περιλαμβάνει:\n"
@@ -3201,6 +3257,21 @@ def generate_pdf_bytes(
             y -= 12
             c.setFont(font_reg, 8.5)
             c.drawString(50, y, seller_data['title'])
+    elif company == "Φίλης":
+        filis_sig = _find_first_asset([
+            "filis_sig.png", "filis_sig.jpg", "filis_sig.jpeg",
+            "filis_signature.png", "filis_ypografh.png", "filis_ypografh.jpg",
+            "filis ypografh.png", "filis ypografh.jpg", "sig_filis.png", "sig_filis.jpg"
+        ])
+        if filis_sig and os.path.exists(filis_sig):
+            c.drawImage(filis_sig, width - 220, y - 68, width=170, height=65, preserveAspectRatio=True, mask='auto')
+            y -= 72
+        c.setFont(font_bld, 9.5)
+        c.drawRightString(width - 50, y, seller_data['name'] or "ΦΙΛΗΣ ΒΑΣΙΛΕΙΟΣ")
+        if seller_data['title']:
+            y -= 12
+            c.setFont(font_reg, 8.5)
+            c.drawRightString(width - 50, y, seller_data['title'])       
     else:
         if company == "Πετρόπουλος":
             if petropoulos_stamp_path and os.path.exists(petropoulos_stamp_path):
@@ -3665,8 +3736,27 @@ with st.container(border=True):
 
         zip_buf = io.BytesIO()
         all_region_companies = ATHENS_COMPANIES if region == "Αθήνα" else THESSALONIKI_PARTNERS
+        ordered_companies = (
+            ["Πετρόπουλος"] + [c for c in all_region_companies if c != "Πετρόπουλος"]
+            if "Πετρόπουλος" in all_region_companies
+            else list(all_region_companies)
+        )
+
         with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
-            for comp_iter in all_region_companies:
+            markup_step = 0
+            for comp_iter in ordered_companies:
+                if comp_iter == "Πετρόπουλος":
+                    extra_amount = 0.0
+                else:
+                    markup_step += 1
+                    extra_amount = 500.0 * markup_step
+
+                # Δημιουργούμε το καλάθι για τη συγκεκριμένη εταιρεία με την προσαύξηση
+                comp_cart = _build_cart_for_target_company(comp_iter)
+                if extra_amount > 0:
+                    for it in comp_cart:
+                        it["price"] = float(it.get("price", 0.0)) + extra_amount
+
                 if comp_iter == company:
                     c_seller = seller_payload
                     c_date = effective_offer_date
@@ -3718,7 +3808,7 @@ with st.container(border=True):
                 comp_pdf = generate_pdf_bytes(
                     client_data=client_payload,
                     seller_data=c_seller,
-                    cart_items=_build_cart_for_target_company(comp_iter),
+                    cart_items=comp_cart,
                     region=region,
                     company=comp_iter,
                     is_english=is_english,
