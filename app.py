@@ -3753,9 +3753,21 @@ with st.container(border=True):
 
                 # Δημιουργούμε το καλάθι για τη συγκεκριμένη εταιρεία με την προσαύξηση
                 comp_cart = _build_cart_for_target_company(comp_iter)
-                if extra_amount > 0:
-                    for it in comp_cart:
+                for it in comp_cart:
+                    if extra_amount > 0:
                         it["price"] = float(it.get("price", 0.0)) + extra_amount
+                    # Επαναϋπολογίζουμε το κείμενο ειδικά για την τρέχουσα εταιρεία (comp_iter)
+                    m_key = it.get("model", "")
+                    if m_key in database and isinstance(database[m_key], dict):
+                        it["desc"] = generate_auto_description(
+                            model_key=m_key,
+                            item_data=database[m_key],
+                            company_gr=comp_iter,
+                            has_front_linkage=it.get("has_front_linkage", False),
+                            include_extras_block=it.get("include_extras_block", False),
+                            is_en=is_english,
+                            region_gr=region
+                        )
 
                 if comp_iter == company:
                     c_seller = seller_payload
